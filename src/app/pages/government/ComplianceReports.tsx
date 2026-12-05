@@ -23,9 +23,9 @@ export default function ComplianceReports() {
   const [viewCase, setViewCase] = useState<typeof disputes[0] | null>(null);
   
   const fraudData = [
-    { name: 'Resolved', value: 156, color: '#12B76A' },
-    { name: 'Under Investigation', value: 12, color: '#F1C40F' },
-    { name: 'False Alarms', value: 32, color: '#94A3B8' },
+    { name: 'Resolved', value: 156, color: '#2FA39F' },
+    { name: 'Under Investigation', value: 12, color: '#D39A3B' },
+    { name: 'False Alarms', value: 32, color: '#8FA1AC' },
   ];
 
   const disputesByCategory = [
@@ -80,7 +80,7 @@ export default function ComplianceReports() {
             <img 
               src="https://images.unsplash.com/photo-1554224311-beee811f6d3b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxnb3Zlcm5tZW50JTIwY29tcGxpYW5jZSUyMHNoaWVsZHxlbnwxfHx8fDE3NDA3MDgzODR8MA&ixlib=rb-4.1.0&q=80&w=400"
               alt="Compliance"
-              className="h-32 w-48 object-cover rounded-lg opacity-40"
+              className="h-32 w-48 object-cover rounded-2xl opacity-40"
             />
           </div>
         </div>
@@ -90,7 +90,7 @@ export default function ComplianceReports() {
       <div className="grid md:grid-cols-4 gap-6">
         <Card className="p-6">
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 bg-success/10 rounded-lg flex items-center justify-center">
+            <div className="w-10 h-10 bg-success/10 rounded-2xl flex items-center justify-center">
               <CheckCircle2 className="w-5 h-5 text-success" />
             </div>
           </div>
@@ -101,7 +101,7 @@ export default function ComplianceReports() {
 
         <Card className="p-6">
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
+            <div className="w-10 h-10 bg-primary/10 rounded-2xl flex items-center justify-center">
               <Shield className="w-5 h-5 text-primary" />
             </div>
           </div>
@@ -112,7 +112,7 @@ export default function ComplianceReports() {
 
         <Card className="p-6">
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 bg-destructive/10 rounded-lg flex items-center justify-center">
+            <div className="w-10 h-10 bg-destructive/10 rounded-2xl flex items-center justify-center">
               <AlertTriangle className="w-5 h-5 text-destructive" />
             </div>
           </div>
@@ -123,7 +123,7 @@ export default function ComplianceReports() {
 
         <Card className="p-6">
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 bg-accent/10 rounded-lg flex items-center justify-center">
+            <div className="w-10 h-10 bg-accent/10 rounded-2xl flex items-center justify-center">
               <FileText className="w-5 h-5 text-accent" />
             </div>
           </div>
@@ -146,7 +146,7 @@ export default function ComplianceReports() {
                 labelLine={false}
                 label={({ name, value }) => `${name}: ${value}`}
                 outerRadius={100}
-                fill="#8884d8"
+                fill="#8FA1AC"
                 dataKey="value"
               >
                 {fraudData.map((entry, index) => (
@@ -254,7 +254,7 @@ export default function ComplianceReports() {
                         <DialogHeader><DialogTitle>Investigation: {viewCase?.id}</DialogTitle></DialogHeader>
                         {viewCase && (
                           <div className="space-y-3 text-sm">
-                            <div className="grid grid-cols-2 gap-3 p-4 bg-muted/30 rounded-lg">
+                            <div className="grid grid-cols-2 gap-3 p-4 bg-muted/30 rounded-2xl">
                               <div><p className="text-muted-foreground">Customer</p><p className="font-medium">{viewCase.customer}</p></div>
                               <div><p className="text-muted-foreground">Vendor</p><p className="font-medium">{viewCase.vendor}</p></div>
                               <div><p className="text-muted-foreground">Amount</p><p className="font-bold">${viewCase.amount.toFixed(2)}</p></div>
@@ -281,7 +281,7 @@ export default function ComplianceReports() {
         <h3 className="font-bold mb-6">Regulatory Compliance Checklist</h3>
         <div className="grid md:grid-cols-2 gap-6">
           <div className="space-y-4">
-            <div className="flex items-start gap-3 p-4 bg-success/5 border border-success/20 rounded-lg">
+            <div className="flex items-start gap-3 p-4 bg-success/5 border border-success/20 rounded-2xl">
               <CheckCircle2 className="w-5 h-5 text-success flex-shrink-0 mt-0.5" />
               <div>
                 <p className="font-medium mb-1">Data Protection Compliance</p>
@@ -289,7 +289,7 @@ export default function ComplianceReports() {
               </div>
             </div>
 
-            <div className="flex items-start gap-3 p-4 bg-success/5 border border-success/20 rounded-lg">
+            <div className="flex items-start gap-3 p-4 bg-success/5 border border-success/20 rounded-2xl">
               <CheckCircle2 className="w-5 h-5 text-success flex-shrink-0 mt-0.5" />
               <div>
                 <p className="font-medium mb-1">Financial Reporting</p>
@@ -297,7 +297,7 @@ export default function ComplianceReports() {
               </div>
             </div>
 
-            <div className="flex items-start gap-3 p-4 bg-success/5 border border-success/20 rounded-lg">
+            <div className="flex items-start gap-3 p-4 bg-success/5 border border-success/20 rounded-2xl">
               <CheckCircle2 className="w-5 h-5 text-success flex-shrink-0 mt-0.5" />
               <div>
                 <p className="font-medium mb-1">AML/CFT Measures</p>
@@ -307,7 +307,7 @@ export default function ComplianceReports() {
           </div>
 
           <div className="space-y-4">
-            <div className="flex items-start gap-3 p-4 bg-success/5 border border-success/20 rounded-lg">
+            <div className="flex items-start gap-3 p-4 bg-success/5 border border-success/20 rounded-2xl">
               <CheckCircle2 className="w-5 h-5 text-success flex-shrink-0 mt-0.5" />
               <div>
                 <p className="font-medium mb-1">Consumer Protection</p>
@@ -315,7 +315,7 @@ export default function ComplianceReports() {
               </div>
             </div>
 
-            <div className="flex items-start gap-3 p-4 bg-success/5 border border-success/20 rounded-lg">
+            <div className="flex items-start gap-3 p-4 bg-success/5 border border-success/20 rounded-2xl">
               <CheckCircle2 className="w-5 h-5 text-success flex-shrink-0 mt-0.5" />
               <div>
                 <p className="font-medium mb-1">Tax Compliance</p>
@@ -323,7 +323,7 @@ export default function ComplianceReports() {
               </div>
             </div>
 
-            <div className="flex items-start gap-3 p-4 bg-success/5 border border-success/20 rounded-lg">
+            <div className="flex items-start gap-3 p-4 bg-success/5 border border-success/20 rounded-2xl">
               <CheckCircle2 className="w-5 h-5 text-success flex-shrink-0 mt-0.5" />
               <div>
                 <p className="font-medium mb-1">Security Standards</p>

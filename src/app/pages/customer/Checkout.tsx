@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { Card } from '../../components/ui/card';
 import { Button } from '../../components/ui/button';
@@ -43,7 +42,7 @@ export default function Checkout() {
           amount: total,
           currency: 'USD',
         });
-        toast.success(`Successfully paid $${total.toFixed(2)} from your AVN Wallet.`);
+        toast.success(`Successfully paid $${total.toFixed(2)} from your Usizo Wallet.`);
         navigate('/customer/payment-success');
       } catch (err: any) {
         toast.error(err.message || 'Payment failed');
@@ -59,7 +58,7 @@ export default function Checkout() {
 
 
   return (
-    <div className="space-y-6 max-w-4xl">
+    <div className="space-y-6 max-w-4xl mx-auto">
       <div>
         <h1 className="text-3xl font-bold mb-2">Checkout</h1>
         <p className="text-muted-foreground">Complete your purchase securely</p>
@@ -101,23 +100,23 @@ export default function Checkout() {
             <h3 className="font-bold mb-4">Payment Method</h3>
             <RadioGroup value={paymentMethod} onValueChange={setPaymentMethod}>
               <div className="space-y-3">
-                <div className="flex items-center space-x-3 border rounded-lg p-4 cursor-pointer hover:bg-muted/50">
+                <div className="flex items-center space-x-3 border rounded-2xl p-4 cursor-pointer hover:bg-muted/50">
                   <RadioGroupItem value="wallet" id="wallet" />
                   <Label htmlFor="wallet" className="flex-1 cursor-pointer flex items-center gap-3">
-                    <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
+                    <div className="w-10 h-10 bg-primary/10 rounded-2xl flex items-center justify-center">
                       <Wallet className="w-5 h-5 text-primary" />
                     </div>
                     <div>
-                      <p className="font-medium">AVN Wallet</p>
+                      <p className="font-medium">Usizo Wallet</p>
                       <p className="text-sm text-muted-foreground">Balance: ${usdWallet.balance.toFixed(2)}</p>
                     </div>
                   </Label>
                 </div>
 
-                <div className="flex items-center space-x-3 border rounded-lg p-4 cursor-pointer hover:bg-muted/50">
+                <div className="flex items-center space-x-3 border rounded-2xl p-4 cursor-pointer hover:bg-muted/50">
                   <RadioGroupItem value="mobile" id="mobile" />
                   <Label htmlFor="mobile" className="flex-1 cursor-pointer flex items-center gap-3">
-                    <div className="w-10 h-10 bg-accent/10 rounded-lg flex items-center justify-center">
+                    <div className="w-10 h-10 bg-accent/10 rounded-2xl flex items-center justify-center">
                       <Smartphone className="w-5 h-5 text-accent" />
                     </div>
                     <div>
@@ -127,10 +126,10 @@ export default function Checkout() {
                   </Label>
                 </div>
 
-                <div className="flex items-center space-x-3 border rounded-lg p-4 cursor-pointer hover:bg-muted/50">
+                <div className="flex items-center space-x-3 border rounded-2xl p-4 cursor-pointer hover:bg-muted/50">
                   <RadioGroupItem value="card" id="card" />
                   <Label htmlFor="card" className="flex-1 cursor-pointer flex items-center gap-3">
-                    <div className="w-10 h-10 bg-success/10 rounded-lg flex items-center justify-center">
+                    <div className="w-10 h-10 bg-success/10 rounded-2xl flex items-center justify-center">
                       <CreditCard className="w-5 h-5 text-success" />
                     </div>
                     <div>
@@ -146,7 +145,7 @@ export default function Checkout() {
           {/* Escrow Protection */}
           <Card className="p-6 border-accent">
             <div className="flex items-start gap-4">
-              <div className="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center flex-shrink-0">
+              <div className="w-12 h-12 bg-accent/10 rounded-2xl flex items-center justify-center flex-shrink-0">
                 <Shield className="w-6 h-6 text-accent" />
               </div>
               <div className="flex-1">
@@ -196,7 +195,7 @@ export default function Checkout() {
             </Button>
             <div className="flex items-center justify-center gap-2 text-xs text-muted-foreground">
               <Shield className="w-3 h-3" />
-              <span>Secured by AVN SmartTrade</span>
+              <span>Secured by Usizo Nexus</span>
             </div>
           </div>
         </Card>

@@ -79,7 +79,7 @@ export default function IzyPayWallet() {
           <div className="flex items-center justify-between">
             <div>
               <div className="flex items-center gap-3 mb-3">
-                <div className="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center">
+                <div className="w-12 h-12 bg-white/20 rounded-2xl flex items-center justify-center">
                   <Wallet className="w-6 h-6" />
                 </div>
                 <div>
@@ -101,7 +101,7 @@ export default function IzyPayWallet() {
             <img 
               src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxBZnJpY2FuJTIwd29tYW4lMjBtb2JpbGUlMjBwYXltZW50fGVufDB8fHx8MTc0MTAwNjI4N3ww&ixlib=rb-4.1.0&q=80&w=300"
               alt="Wallet"
-              className="hidden lg:block h-24 w-32 object-cover rounded-lg"
+              className="hidden lg:block h-24 w-32 object-cover rounded-2xl"
             />
           </div>
         </div>
@@ -279,7 +279,7 @@ export default function IzyPayWallet() {
                     <span>$1,150 to go</span>
                   </div>
                 </div>
-                <div className="p-3 bg-muted/50 rounded-lg">
+                <div className="p-3 bg-muted/50 rounded-2xl">
                   <div className="flex justify-between text-sm">
                     <span className="text-muted-foreground">Interest Rate</span>
                     <span className="font-bold text-success">5.5% APY</span>
@@ -310,7 +310,7 @@ export default function IzyPayWallet() {
                     <span>$3,800 to go</span>
                   </div>
                 </div>
-                <div className="p-3 bg-muted/50 rounded-lg">
+                <div className="p-3 bg-muted/50 rounded-2xl">
                   <div className="flex justify-between text-sm">
                     <span className="text-muted-foreground">Interest Rate</span>
                     <span className="font-bold text-success">6.0% APY</span>
@@ -330,7 +330,7 @@ export default function IzyPayWallet() {
           <Card className="p-6">
             <div className="text-center mb-6">
               <h3 className="font-bold mb-4">Your Trust Score</h3>
-              <div className="inline-flex items-center justify-center w-32 h-32 rounded-full bg-gradient-to-br from-primary to-secondary mb-4">
+              <div className="inline-flex items-center justify-center w-32 h-32 rounded-full bg-brand-deep mb-4">
                 <div className="text-center">
                   <p className="text-4xl font-bold text-white">{trustScore.score}</p>
                   <p className="text-xs text-white/80">/ {trustScore.maxScore}</p>
@@ -343,7 +343,7 @@ export default function IzyPayWallet() {
 
             <div className="grid md:grid-cols-5 gap-4 mb-6">
               {trustScore.factors.map((factor, idx) => (
-                <div key={idx} className="text-center p-4 bg-muted/50 rounded-lg">
+                <div key={idx} className="text-center p-4 bg-muted/50 rounded-2xl">
                   <p className="text-2xl font-bold text-primary mb-1">{factor.score}</p>
                   <p className="text-xs text-muted-foreground">{factor.name}</p>
                   <p className="text-xs text-muted-foreground mt-1">{factor.weight}% weight</p>
@@ -357,7 +357,7 @@ export default function IzyPayWallet() {
               <h4 className="font-bold mb-4">Trust Score Benefits</h4>
               <div className="grid md:grid-cols-2 gap-3">
                 {trustScore.benefits.map((benefit, idx) => (
-                  <div key={idx} className="flex items-center gap-2 p-3 bg-success/10 border border-success/20 rounded-lg">
+                  <div key={idx} className="flex items-center gap-2 p-3 bg-success/10 border border-success/20 rounded-2xl">
                     <Shield className="w-5 h-5 text-success flex-shrink-0" />
                     <span className="text-sm">{benefit}</span>
                   </div>

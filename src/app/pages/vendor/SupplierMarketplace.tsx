@@ -68,7 +68,7 @@ export default function SupplierMarketplace() {
       <div className="grid md:grid-cols-4 gap-6">
         <Card className="p-6">
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
+            <div className="w-10 h-10 bg-primary/10 rounded-2xl flex items-center justify-center">
               <Store className="w-5 h-5 text-primary" />
             </div>
           </div>
@@ -78,7 +78,7 @@ export default function SupplierMarketplace() {
 
         <Card className="p-6">
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 bg-success/10 rounded-lg flex items-center justify-center">
+            <div className="w-10 h-10 bg-success/10 rounded-2xl flex items-center justify-center">
               <Package className="w-5 h-5 text-success" />
             </div>
           </div>
@@ -88,7 +88,7 @@ export default function SupplierMarketplace() {
 
         <Card className="p-6">
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 bg-secondary/10 rounded-lg flex items-center justify-center">
+            <div className="w-10 h-10 bg-secondary/10 rounded-2xl flex items-center justify-center">
               <TrendingUp className="w-5 h-5 text-secondary" />
             </div>
           </div>
@@ -98,7 +98,7 @@ export default function SupplierMarketplace() {
 
         <Card className="p-6">
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
+            <div className="w-10 h-10 bg-primary/10 rounded-2xl flex items-center justify-center">
               <ShoppingCart className="w-5 h-5 text-primary" />
             </div>
           </div>
@@ -120,7 +120,7 @@ export default function SupplierMarketplace() {
           <img 
             src="https://images.unsplash.com/photo-1604719312566-8912e9227c6a?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxBZnJpY2FuJTIwd2hvbGVzYWxlJTIwbWFya2V0JTIwYnVzaW5lc3N8ZW58MXx8fHwxNzQwNzExOTMzfDA&ixlib=rb-4.1.0&q=80&w=400"
             alt="Marketplace"
-            className="hidden lg:block h-32 w-48 object-cover rounded-lg"
+            className="hidden lg:block h-32 w-48 object-cover rounded-2xl"
           />
         </div>
       </Card>
@@ -134,7 +134,7 @@ export default function SupplierMarketplace() {
         ) : filteredSuppliers.map((supplier) => (
           <Card key={supplier.id} className="p-6 hover:shadow-lg transition-shadow">
             <div className="flex items-start justify-between mb-4">
-              <div className="w-16 h-16 bg-primary/10 rounded-xl flex items-center justify-center">
+              <div className="w-16 h-16 bg-primary/10 rounded-3xl flex items-center justify-center">
                 <Store className="w-8 h-8 text-primary" />
               </div>
               {supplier.verified && (

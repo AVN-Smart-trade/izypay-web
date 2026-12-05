@@ -162,7 +162,7 @@ export default function WalletManagement() {
           <div className="relative z-10">
             <div className="flex items-center justify-between mb-8">
               <div className="flex items-center gap-3">
-                <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center">
+                <div className="w-12 h-12 bg-white/20 rounded-3xl flex items-center justify-center">
                   <Wallet className="w-6 h-6" />
                 </div>
                 <div>
@@ -298,7 +298,7 @@ export default function WalletManagement() {
         <div className="space-y-6">
           <Card className="p-6">
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 bg-success/10 rounded-lg flex items-center justify-center">
+              <div className="w-10 h-10 bg-success/10 rounded-2xl flex items-center justify-center">
                 <ArrowDownRight className="w-5 h-5 text-success" />
               </div>
               <div>
@@ -311,7 +311,7 @@ export default function WalletManagement() {
 
           <Card className="p-6">
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 bg-destructive/10 rounded-lg flex items-center justify-center">
+              <div className="w-10 h-10 bg-destructive/10 rounded-2xl flex items-center justify-center">
                 <ArrowUpRight className="w-5 h-5 text-destructive" />
               </div>
               <div>
@@ -338,7 +338,7 @@ export default function WalletManagement() {
             <XAxis dataKey="date" />
             <YAxis />
             <Tooltip formatter={(v: number) => [`$${v.toFixed(2)}`, 'Balance']} />
-            <Line type="monotone" dataKey="balance" stroke="#006B3F" strokeWidth={3} dot={{ fill: '#006B3F', r: 4 }} />
+            <Line type="monotone" dataKey="balance" stroke="#11656A" strokeWidth={3} dot={{ fill: '#11656A', r: 4 }} />
           </LineChart>
         </ResponsiveContainer>
       </Card>
@@ -366,10 +366,10 @@ export default function WalletManagement() {
       <Card className="p-6">
         <h3 className="font-bold mb-6">Payment Methods</h3>
         <div className="grid md:grid-cols-2 gap-4 mb-6">
-          <div className="p-4 border-2 border-primary rounded-lg bg-primary/5">
+          <div className="p-4 border-2 border-primary rounded-2xl bg-primary/5">
             <div className="flex items-start justify-between mb-3">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
+                <div className="w-10 h-10 bg-primary/10 rounded-2xl flex items-center justify-center">
                   <CreditCard className="w-5 h-5 text-primary" />
                 </div>
                 <div>
@@ -382,9 +382,9 @@ export default function WalletManagement() {
             <p className="text-xs text-muted-foreground">Expires 12/26</p>
           </div>
 
-          <div className="p-4 border rounded-lg">
+          <div className="p-4 border rounded-2xl">
             <div className="flex items-center gap-3 mb-3">
-              <div className="w-10 h-10 bg-muted rounded-lg flex items-center justify-center">
+              <div className="w-10 h-10 bg-muted rounded-2xl flex items-center justify-center">
                 <Building2 className="w-5 h-5 text-muted-foreground" />
               </div>
               <div>

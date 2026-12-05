@@ -37,7 +37,7 @@ export default function RevenueSplit() {
     setConfigName('');
   };
 
-  const COLORS = ['#0F6F5C', '#C7A246', '#12B76A', '#3B82F6'];
+  const COLORS = ['#11656A', '#55707D', '#2FA39F', '#4F86A6'];
 
   return (
     <div className="space-y-6">
@@ -49,7 +49,7 @@ export default function RevenueSplit() {
       {/* Feature Banner */}
       <Card className="p-6 bg-gradient-to-r from-secondary/20 to-primary/20 border-secondary/30">
         <div className="flex items-center gap-3">
-          <div className="w-12 h-12 bg-white rounded-lg flex items-center justify-center">
+          <div className="w-12 h-12 bg-white rounded-2xl flex items-center justify-center">
             <DollarSign className="w-6 h-6 text-primary" />
           </div>
           <div>
@@ -63,7 +63,7 @@ export default function RevenueSplit() {
       <div className="grid md:grid-cols-4 gap-6">
         <Card className="p-6">
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
+            <div className="w-10 h-10 bg-primary/10 rounded-2xl flex items-center justify-center">
               <DollarSign className="w-5 h-5 text-primary" />
             </div>
           </div>
@@ -74,7 +74,7 @@ export default function RevenueSplit() {
 
         <Card className="p-6">
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 bg-success/10 rounded-lg flex items-center justify-center">
+            <div className="w-10 h-10 bg-success/10 rounded-2xl flex items-center justify-center">
               <TrendingUp className="w-5 h-5 text-success" />
             </div>
           </div>
@@ -85,7 +85,7 @@ export default function RevenueSplit() {
 
         <Card className="p-6">
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 bg-secondary/10 rounded-lg flex items-center justify-center">
+            <div className="w-10 h-10 bg-secondary/10 rounded-2xl flex items-center justify-center">
               <Users className="w-5 h-5 text-secondary" />
             </div>
           </div>
@@ -96,7 +96,7 @@ export default function RevenueSplit() {
 
         <Card className="p-6">
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
+            <div className="w-10 h-10 bg-primary/10 rounded-2xl flex items-center justify-center">
               <PieChartIcon className="w-5 h-5 text-primary" />
             </div>
           </div>
@@ -118,7 +118,7 @@ export default function RevenueSplit() {
 
           <div className="space-y-4">
             {standardSplit.splits.map((split, idx) => (
-              <div key={idx} className="p-4 border rounded-lg">
+              <div key={idx} className="p-4 border rounded-2xl">
                 <div className="flex items-center justify-between mb-3">
                   <div className="flex items-center gap-3">
                     <div 
@@ -148,7 +148,7 @@ export default function RevenueSplit() {
 
           <Separator className="my-6" />
 
-          <div className="p-4 bg-primary/5 border border-primary/20 rounded-lg">
+          <div className="p-4 bg-primary/5 border border-primary/20 rounded-2xl">
             <div className="flex justify-between items-center mb-2">
               <span className="font-medium">Total Distribution</span>
               <span className="text-xl font-bold text-primary">100%</span>
@@ -170,7 +170,7 @@ export default function RevenueSplit() {
                 labelLine={false}
                 label={({ name, percentage }) => `${name}: ${percentage}%`}
                 outerRadius={100}
-                fill="#8884d8"
+                fill="#8FA1AC"
                 dataKey="value"
               >
                 {pieData.map((entry, index) => (
@@ -182,7 +182,7 @@ export default function RevenueSplit() {
             </PieChart>
           </ResponsiveContainer>
           
-          <div className="mt-6 p-4 bg-muted/50 rounded-lg">
+          <div className="mt-6 p-4 bg-muted/50 rounded-2xl">
             <p className="text-sm font-medium mb-2">Example: $100 Transaction</p>
             <div className="space-y-2 text-sm">
               {standardSplit.splits.map((split, idx) => (
@@ -234,7 +234,7 @@ export default function RevenueSplit() {
           </div>
 
           <div className="space-y-4">
-            <div className="p-6 bg-secondary/10 border border-secondary/20 rounded-lg">
+            <div className="p-6 bg-secondary/10 border border-secondary/20 rounded-2xl">
               <h4 className="font-medium mb-4">Split Preview</h4>
               <div className="space-y-3">
                 <div className="flex justify-between p-3 bg-white rounded">

@@ -1,4 +1,4 @@
-// Extended data for AVN SmartTrade advanced features
+// Extended data for Usizo Nexus advanced features
 
 // SUPPLIERS - Multi-supplier basket system
 export const suppliers = [

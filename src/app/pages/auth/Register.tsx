@@ -1,11 +1,10 @@
-import { ArrowLeft, Briefcase, Store, User } from 'lucide-react';
+import { Briefcase, Lock, Mail, MapPin, Phone, Store, User } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { toast } from 'sonner';
 import { register } from '../../api/account';
 import { Button } from '../../components/ui/button';
-import { Card } from '../../components/ui/card';
-import { Input } from '../../components/ui/input';
+import AuthShell, { AuthInput } from '../../components/layout/AuthShell';
 import { Label } from '../../components/ui/label';
 import { Tabs, TabsList, TabsTrigger } from '../../components/ui/tabs';
 
@@ -54,141 +53,134 @@ export default function Register() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-primary/5 via-white to-accent/5 flex items-center justify-center p-4">
-      <div className="w-full max-w-md">
-        <Link to="/" className="inline-flex items-center gap-2 text-sm text-muted-foreground mb-6 hover:text-foreground">
-          <ArrowLeft className="w-4 h-4" />
-          Back to home
-        </Link>
+    <AuthShell
+      wide
+      title="Create your account"
+      subtitle="Choose how you will use Usizo Nexus. You can add another role later."
+      footer={
+        <>
+          Already have an account?{' '}
+          <Link to="/login" className="text-[#8ADAD4] hover:underline font-semibold">
+            Log in
+          </Link>
+        </>
+      }
+    >
+      <Tabs value={userType} onValueChange={(v) => setUserType(v as any)} className="mb-6">
+        <TabsList className="grid w-full grid-cols-3 h-12 rounded-xl bg-white/[0.08] p-1">
+          <TabsTrigger value="customer" className="gap-2 rounded-lg text-white/70 data-[state=active]:bg-[#11656A] data-[state=active]:text-white dark:data-[state=active]:bg-[#11656A] dark:data-[state=active]:text-white">
+            <User className="w-4 h-4" />
+            Customer
+          </TabsTrigger>
+          <TabsTrigger value="vendor" className="gap-2 rounded-lg text-white/70 data-[state=active]:bg-[#11656A] data-[state=active]:text-white dark:data-[state=active]:bg-[#11656A] dark:data-[state=active]:text-white">
+            <Store className="w-4 h-4" />
+            Vendor
+          </TabsTrigger>
+          <TabsTrigger value="agent" className="gap-2 rounded-lg text-white/70 data-[state=active]:bg-[#11656A] data-[state=active]:text-white dark:data-[state=active]:bg-[#11656A] dark:data-[state=active]:text-white">
+            <Briefcase className="w-4 h-4" />
+            Agent
+          </TabsTrigger>
+        </TabsList>
+      </Tabs>
 
-        <Card className="p-8">
-          <div className="text-center mb-8">
-            <div className="w-16 h-16 bg-primary rounded-2xl flex items-center justify-center mx-auto mb-4">
-              <span className="text-white font-bold text-2xl">AVN</span>
-            </div>
-            <h1 className="text-3xl font-bold mb-2">Create Account</h1>
-            <p className="text-muted-foreground">Join Zimbabwe's digital commerce platform</p>
+      <form onSubmit={handleRegister} className="space-y-4">
+        <div className="space-y-1.5">
+          <Label htmlFor="fullName">Full name</Label>
+          <AuthInput
+            icon={User}
+            id="fullName"
+            placeholder="Tendai Moyo"
+            required
+            value={fullName}
+            onChange={(e) => setFullName(e.target.value)}
+            autoComplete="name"
+          />
+        </div>
+
+        <div className="grid sm:grid-cols-2 gap-4">
+          <div className="space-y-1.5">
+            <Label htmlFor="login">Phone or username</Label>
+            <AuthInput
+              icon={Phone}
+              id="login"
+              type="text"
+              placeholder="+263 77 123 4567"
+              required
+              value={login}
+              onChange={(e) => setLogin(e.target.value)}
+              autoComplete="username"
+              />
           </div>
 
-          <Tabs value={userType} onValueChange={(v) => setUserType(v as any)} className="mb-6">
-            <TabsList className="grid w-full grid-cols-3">
-              <TabsTrigger value="customer" className="gap-2">
-                <User className="w-4 h-4" />
-                Customer
-              </TabsTrigger>
-              <TabsTrigger value="vendor" className="gap-2">
-                <Store className="w-4 h-4" />
-                Vendor
-              </TabsTrigger>
-              <TabsTrigger value="agent" className="gap-2">
-                <Briefcase className="w-4 h-4" />
-                Agent
-              </TabsTrigger>
-            </TabsList>
-          </Tabs>
-
-          <form onSubmit={handleRegister} className="space-y-4">
-            <div>
-              <Label htmlFor="fullName">Full Name</Label>
-              <Input
-                id="fullName"
-                placeholder="Tendai Moyo"
-                required
-                value={fullName}
-                onChange={(e) => setFullName(e.target.value)}
-                autoComplete="name"
+          <div className="space-y-1.5">
+            <Label htmlFor="email">Email address</Label>
+            <AuthInput
+              icon={Mail}
+              id="email"
+              type="email"
+              placeholder="tendai@example.com"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              autoComplete="email"
               />
-            </div>
-
-            <div>
-              <Label htmlFor="login">Phone / Username</Label>
-              <Input
-                id="login"
-                type="text"
-                placeholder="+263 77 123 4567"
-                required
-                value={login}
-                onChange={(e) => setLogin(e.target.value)}
-                autoComplete="username"
-              />
-            </div>
-
-            <div>
-              <Label htmlFor="email">Email Address</Label>
-              <Input
-                id="email"
-                type="email"
-                placeholder="john.doe@example.com"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                autoComplete="email"
-              />
-            </div>
-
-            {userType === 'vendor' && (
-              <>
-                <div>
-                  <Label htmlFor="businessName">Business Name</Label>
-                  <Input id="businessName" placeholder="Mbare Fresh Produce" required />
-                </div>
-                <div>
-                  <Label htmlFor="location">Location</Label>
-                  <Input id="location" placeholder="Mbare, Harare" required />
-                </div>
-              </>
-            )}
-
-            <div>
-              <Label htmlFor="password">Password</Label>
-              <Input
-                id="password"
-                type="password"
-                placeholder="••••••••"
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                autoComplete="new-password"
-              />
-            </div>
-
-            <div>
-              <Label htmlFor="confirmPassword">Confirm Password</Label>
-              <Input
-                id="confirmPassword"
-                type="password"
-                placeholder="••••••••"
-                required
-                value={confirmPassword}
-                onChange={(e) => setConfirmPassword(e.target.value)}
-                autoComplete="new-password"
-              />
-            </div>
-
-            <div className="flex items-start gap-2">
-              <input type="checkbox" id="terms" className="mt-1" required />
-              <Label htmlFor="terms" className="text-sm text-muted-foreground">
-                I agree to the Terms of Service and Privacy Policy
-              </Label>
-            </div>
-
-            <Button type="submit" className="w-full" size="lg" disabled={submitting}>
-              {submitting ? 'Creating account…' : 'Create Account'}
-            </Button>
-          </form>
-
-          <div className="mt-6 text-center text-sm text-muted-foreground">
-            Already have an account?{' '}
-            <Link to="/login" className="text-primary hover:underline font-medium">
-              Login
-            </Link>
           </div>
-        </Card>
+        </div>
 
-        <p className="text-center text-xs text-muted-foreground mt-6">
-          Protected by SentryID biometric verification
-        </p>
-      </div>
-    </div>
+        {userType === 'vendor' && (
+          <div className="grid sm:grid-cols-2 gap-4">
+            <div className="space-y-1.5">
+              <Label htmlFor="businessName">Business name</Label>
+              <AuthInput icon={Store} id="businessName" placeholder="Mbare Fresh Produce" required />
+            </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="location">Location</Label>
+              <AuthInput icon={MapPin} id="location" placeholder="Mbare, Harare" required />
+            </div>
+          </div>
+        )}
+
+        <div className="grid sm:grid-cols-2 gap-4">
+          <div className="space-y-1.5">
+            <Label htmlFor="password">Password</Label>
+            <AuthInput
+              icon={Lock}
+              id="password"
+              type="password"
+              placeholder="••••••••"
+              required
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              autoComplete="new-password"
+              />
+          </div>
+
+          <div className="space-y-1.5">
+            <Label htmlFor="confirmPassword">Confirm password</Label>
+            <AuthInput
+              icon={Lock}
+              id="confirmPassword"
+              type="password"
+              placeholder="••••••••"
+              required
+              value={confirmPassword}
+              onChange={(e) => setConfirmPassword(e.target.value)}
+              autoComplete="new-password"
+              />
+          </div>
+        </div>
+
+        <div className="flex items-start gap-2 pt-1">
+          <input type="checkbox" id="terms" className="mt-1 w-4 h-4 accent-[#3FA9A5]" required />
+          <Label htmlFor="terms" className="text-sm font-normal text-white/65">
+            I agree to the Terms of Service and Privacy Policy
+          </Label>
+        </div>
+
+        <Button type="submit" className="w-full h-12 rounded-xl text-base bg-gradient-to-b from-[#3FA9A5] to-[#11656A] hover:from-[#4DB8B3] hover:to-[#15757A] shadow-[0_12px_30px_-10px_rgba(63,169,165,0.7)]" disabled={submitting}>
+          {submitting ? 'Creating account…' : 'Create account'}
+        </Button>
+      </form>
+    </AuthShell>
   );
 }

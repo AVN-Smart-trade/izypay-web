@@ -44,7 +44,7 @@ export default function SmartBarter() {
           <div className="flex items-center justify-between">
             <div>
               <div className="flex items-center gap-3 mb-3">
-                <div className="w-12 h-12 bg-secondary/20 rounded-lg flex items-center justify-center">
+                <div className="w-12 h-12 bg-secondary/20 rounded-2xl flex items-center justify-center">
                   <Repeat className="w-6 h-6 text-secondary" />
                 </div>
                 <div>
@@ -70,7 +70,7 @@ export default function SmartBarter() {
             <img 
               src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxBZnJpY2FuJTIwZmFybWVyJTIwZ3JhaW4lMjBoYXJ2ZXN0fGVufDB8fHx8MTc0MTAwNzAxMnww&ixlib=rb-4.1.0&q=80&w=300"
               alt="Assets"
-              className="hidden lg:block h-24 w-40 object-cover rounded-lg"
+              className="hidden lg:block h-24 w-40 object-cover rounded-2xl"
             />
           </div>
         </div>
@@ -80,7 +80,7 @@ export default function SmartBarter() {
       <div className="grid md:grid-cols-4 gap-6">
         <Card className="p-6">
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 bg-secondary/10 rounded-lg flex items-center justify-center">
+            <div className="w-10 h-10 bg-secondary/10 rounded-2xl flex items-center justify-center">
               <PieChart className="w-5 h-5 text-secondary" />
             </div>
           </div>
@@ -91,7 +91,7 @@ export default function SmartBarter() {
 
         <Card className="p-6">
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 bg-success/10 rounded-lg flex items-center justify-center">
+            <div className="w-10 h-10 bg-success/10 rounded-2xl flex items-center justify-center">
               <DollarSign className="w-5 h-5 text-success" />
             </div>
           </div>
@@ -102,7 +102,7 @@ export default function SmartBarter() {
 
         <Card className="p-6">
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
+            <div className="w-10 h-10 bg-primary/10 rounded-2xl flex items-center justify-center">
               <Package className="w-5 h-5 text-primary" />
             </div>
           </div>
@@ -113,7 +113,7 @@ export default function SmartBarter() {
 
         <Card className="p-6">
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 bg-secondary/10 rounded-lg flex items-center justify-center">
+            <div className="w-10 h-10 bg-secondary/10 rounded-2xl flex items-center justify-center">
               <Repeat className="w-5 h-5 text-secondary" />
             </div>
           </div>
@@ -186,7 +186,7 @@ export default function SmartBarter() {
                     </div>
                   </div>
 
-                  <div className="p-3 bg-muted/50 rounded-lg mb-4">
+                  <div className="p-3 bg-muted/50 rounded-2xl mb-4">
                     <div className="flex items-center justify-between text-xs mb-1">
                       <span className="text-muted-foreground">Quality</span>
                       <span className="font-medium">{asset.quality}</span>
@@ -271,7 +271,7 @@ export default function SmartBarter() {
             <h3 className="font-bold mb-6">Asset Exchange History</h3>
             <div className="space-y-4">
               {assetExchanges.map((exchange, idx) => (
-                <div key={idx} className="p-4 border rounded-lg">
+                <div key={idx} className="p-4 border rounded-2xl">
                   <div className="flex items-start justify-between mb-3">
                     <div>
                       <Badge variant="secondary" className="mb-2">
@@ -380,7 +380,7 @@ export default function SmartBarter() {
                     </div>
                   </div>
 
-                  <div className="p-3 bg-muted/50 rounded-lg mb-4">
+                  <div className="p-3 bg-muted/50 rounded-2xl mb-4">
                     <p className="text-xs text-muted-foreground mb-1">Barcode</p>
                     <p className="font-mono text-xs">{receipt.barcode}</p>
                   </div>
@@ -405,19 +405,19 @@ export default function SmartBarter() {
       <Card className="p-6">
         <h3 className="font-bold mb-6">SmartBarter Platform Statistics</h3>
         <div className="grid md:grid-cols-4 gap-6">
-          <div className="text-center p-4 bg-primary/10 rounded-lg">
+          <div className="text-center p-4 bg-primary/10 rounded-2xl">
             <p className="text-3xl font-bold text-primary">{smartBarterStats.totalAssetsRegistered.toLocaleString()}</p>
             <p className="text-sm text-muted-foreground mt-2">Assets Registered</p>
           </div>
-          <div className="text-center p-4 bg-secondary/10 rounded-lg">
+          <div className="text-center p-4 bg-secondary/10 rounded-2xl">
             <p className="text-3xl font-bold text-secondary">{smartBarterStats.totalDACsIssued.toLocaleString()}</p>
             <p className="text-sm text-muted-foreground mt-2">Total DACs Issued</p>
           </div>
-          <div className="text-center p-4 bg-success/10 rounded-lg">
+          <div className="text-center p-4 bg-success/10 rounded-2xl">
             <p className="text-3xl font-bold text-success">${smartBarterStats.totalValueLocked.toLocaleString()}</p>
             <p className="text-sm text-muted-foreground mt-2">Value Locked</p>
           </div>
-          <div className="text-center p-4 bg-muted rounded-lg">
+          <div className="text-center p-4 bg-muted rounded-2xl">
             <p className="text-3xl font-bold">{smartBarterStats.completedExchanges.toLocaleString()}</p>
             <p className="text-sm text-muted-foreground mt-2">Completed Exchanges</p>
           </div>

@@ -86,7 +86,7 @@ export default function DisputeResolution() {
 
   const handleSendReply = (disputeId: string) => {
     if (!replyMessage.trim()) { toast.error('Please type a message'); return; }
-    toast.success('Reply sent to AVN support team');
+    toast.success('Reply sent to Usizo Nexus support team');
     setReplyMessage('');
   };
 
@@ -149,7 +149,7 @@ export default function DisputeResolution() {
               </div>
               <div className="space-y-2">
                 <Label>Upload Evidence (Optional)</Label>
-                <div className="border-2 border-dashed rounded-lg p-6 text-center">
+                <div className="border-2 border-dashed rounded-2xl p-6 text-center">
                   <Upload className="w-8 h-8 text-muted-foreground mx-auto mb-2" />
                   <p className="text-sm text-muted-foreground mb-2">
                     Drag and drop files here, or click to browse
@@ -179,7 +179,7 @@ export default function DisputeResolution() {
       <div className="grid md:grid-cols-4 gap-6">
         <Card className="p-6">
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 bg-destructive/10 rounded-lg flex items-center justify-center">
+            <div className="w-10 h-10 bg-destructive/10 rounded-2xl flex items-center justify-center">
               <AlertCircle className="w-5 h-5 text-destructive" />
             </div>
           </div>
@@ -189,7 +189,7 @@ export default function DisputeResolution() {
 
         <Card className="p-6">
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 bg-accent/10 rounded-lg flex items-center justify-center">
+            <div className="w-10 h-10 bg-accent/10 rounded-2xl flex items-center justify-center">
               <Clock className="w-5 h-5 text-accent" />
             </div>
           </div>
@@ -199,7 +199,7 @@ export default function DisputeResolution() {
 
         <Card className="p-6">
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 bg-success/10 rounded-lg flex items-center justify-center">
+            <div className="w-10 h-10 bg-success/10 rounded-2xl flex items-center justify-center">
               <CheckCircle2 className="w-5 h-5 text-success" />
             </div>
           </div>
@@ -209,7 +209,7 @@ export default function DisputeResolution() {
 
         <Card className="p-6">
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
+            <div className="w-10 h-10 bg-primary/10 rounded-2xl flex items-center justify-center">
               <Shield className="w-5 h-5 text-primary" />
             </div>
           </div>
@@ -355,7 +355,7 @@ export default function DisputeResolution() {
                                     Communication Thread
                                   </h4>
                                   <div className="space-y-4">
-                                    <div className="p-3 bg-muted/50 rounded-lg">
+                                    <div className="p-3 bg-muted/50 rounded-2xl">
                                       <div className="flex items-start gap-3 mb-2">
                                         <div className="w-8 h-8 bg-primary rounded-full flex items-center justify-center text-white text-xs font-medium">
                                           {dispute.customer.split(' ').map(n => n[0]).join('')}
@@ -373,14 +373,14 @@ export default function DisputeResolution() {
                                       </div>
                                     </div>
 
-                                    <div className="p-3 bg-accent/10 rounded-lg border border-accent/20">
+                                    <div className="p-3 bg-accent/10 rounded-2xl border border-accent/20">
                                       <div className="flex items-start gap-3 mb-2">
                                         <div className="w-8 h-8 bg-accent rounded-full flex items-center justify-center text-white text-xs font-medium">
-                                          AVN
+                                          UN
                                         </div>
                                         <div className="flex-1">
                                           <div className="flex items-center gap-2 mb-1">
-                                            <p className="font-medium text-sm">AVN Support Team</p>
+                                            <p className="font-medium text-sm">Usizo Nexus Support Team</p>
                                             <Badge variant="secondary" className="text-xs bg-accent/10 text-accent">System</Badge>
                                           </div>
                                           <p className="text-sm text-muted-foreground mb-1">
@@ -419,7 +419,7 @@ export default function DisputeResolution() {
                                   </h4>
                                   <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
                                     {['Photo 1.jpg', 'Receipt.pdf'].map(file => (
-                                      <div key={file} className="border rounded-lg p-3 text-center">
+                                      <div key={file} className="border rounded-2xl p-3 text-center">
                                         <FileText className="w-8 h-8 text-muted-foreground mx-auto mb-2" />
                                         <p className="text-xs font-medium mb-1">{file}</p>
                                         <Button
@@ -522,7 +522,7 @@ export default function DisputeResolution() {
             <h3 className="font-bold mb-6">All Disputes</h3>
             <div className="space-y-3">
               {disputes.map(dispute => (
-                <div key={dispute.id} className="flex items-center justify-between p-4 border rounded-lg hover:bg-muted/30 transition-colors">
+                <div key={dispute.id} className="flex items-center justify-between p-4 border rounded-2xl hover:bg-muted/30 transition-colors">
                   <div>
                     <p className="font-medium">{dispute.id} — {dispute.orderId}</p>
                     <p className="text-sm text-muted-foreground">{dispute.reason}</p>

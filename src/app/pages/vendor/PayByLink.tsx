@@ -64,7 +64,7 @@ export default function PayByLink() {
       {/* Feature Banner */}
       <Card className="p-6 bg-gradient-to-r from-secondary/20 to-primary/20 border-secondary/30">
         <div className="flex items-center gap-3">
-          <div className="w-12 h-12 bg-white rounded-lg flex items-center justify-center">
+          <div className="w-12 h-12 bg-white rounded-2xl flex items-center justify-center">
             <Link2 className="w-6 h-6 text-primary" />
           </div>
           <div>
@@ -106,7 +106,7 @@ export default function PayByLink() {
               </div>
             </div>
 
-            <div className="p-4 bg-muted/50 rounded-lg">
+            <div className="p-4 bg-muted/50 rounded-2xl">
               <p className="text-sm font-medium mb-2">Link Preview</p>
               <div className="flex items-center gap-2 p-3 bg-white rounded border">
                 <Link2 className="w-4 h-4 text-primary flex-shrink-0" />
@@ -280,7 +280,7 @@ export default function PayByLink() {
         <h3 className="font-bold mb-4">Benefits of Pay-by-Link</h3>
         <div className="grid md:grid-cols-3 gap-6">
           <div className="flex items-start gap-3">
-            <div className="w-10 h-10 bg-success/10 rounded-lg flex items-center justify-center flex-shrink-0">
+            <div className="w-10 h-10 bg-success/10 rounded-2xl flex items-center justify-center flex-shrink-0">
               <Check className="w-5 h-5 text-success" />
             </div>
             <div>
@@ -291,7 +291,7 @@ export default function PayByLink() {
             </div>
           </div>
           <div className="flex items-start gap-3">
-            <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0">
+            <div className="w-10 h-10 bg-primary/10 rounded-2xl flex items-center justify-center flex-shrink-0">
               <Link2 className="w-5 h-5 text-primary" />
             </div>
             <div>
@@ -302,7 +302,7 @@ export default function PayByLink() {
             </div>
           </div>
           <div className="flex items-start gap-3">
-            <div className="w-10 h-10 bg-secondary/10 rounded-lg flex items-center justify-center flex-shrink-0">
+            <div className="w-10 h-10 bg-secondary/10 rounded-2xl flex items-center justify-center flex-shrink-0">
               <DollarSign className="w-5 h-5 text-secondary" />
             </div>
             <div>

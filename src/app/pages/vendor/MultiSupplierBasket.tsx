@@ -52,7 +52,7 @@ export default function MultiSupplierBasket() {
       {/* Innovation Banner */}
       <Card className="p-6 bg-gradient-to-r from-primary to-primary/80 text-white">
         <div className="flex items-center gap-3 mb-3">
-          <div className="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center">
+          <div className="w-12 h-12 bg-white/20 rounded-2xl flex items-center justify-center">
             <ShoppingCart className="w-6 h-6" />
           </div>
           <div>
@@ -72,7 +72,7 @@ export default function MultiSupplierBasket() {
               <Card key={supplier.supplierId} className="p-6">
                 <div className="flex items-center justify-between mb-4">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
+                    <div className="w-10 h-10 bg-primary/10 rounded-2xl flex items-center justify-center">
                       <Package className="w-5 h-5 text-primary" />
                     </div>
                     <div>
@@ -89,7 +89,7 @@ export default function MultiSupplierBasket() {
                     return (
                       <div key={globalIdx} className="flex items-start justify-between gap-4">
                         <div className="flex gap-4 flex-1">
-                          <div className="w-20 h-20 bg-muted rounded-lg flex items-center justify-center">
+                          <div className="w-20 h-20 bg-muted rounded-2xl flex items-center justify-center">
                             <Package className="w-8 h-8 text-muted-foreground" />
                           </div>
                           <div className="flex-1">
@@ -160,7 +160,7 @@ export default function MultiSupplierBasket() {
             </h3>
             <div className="space-y-3">
               {supplierBreakdown.map((supplier, idx) => (
-                <div key={idx} className="flex justify-between items-center p-3 bg-muted/50 rounded-lg">
+                <div key={idx} className="flex justify-between items-center p-3 bg-muted/50 rounded-2xl">
                   <div>
                     <p className="font-medium text-sm">{supplier.supplierName}</p>
                     <p className="text-xs text-muted-foreground">{supplier.itemCount} items</p>

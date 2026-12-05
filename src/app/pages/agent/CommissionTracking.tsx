@@ -29,7 +29,7 @@ export default function CommissionTracking() {
       <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
         <Card className="p-6 bg-gradient-to-br from-primary to-primary/80 text-white">
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center">
+            <div className="w-10 h-10 bg-white/20 rounded-2xl flex items-center justify-center">
               <DollarSign className="w-5 h-5" />
             </div>
           </div>
@@ -40,7 +40,7 @@ export default function CommissionTracking() {
 
         <Card className="p-6">
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 bg-success/10 rounded-lg flex items-center justify-center">
+            <div className="w-10 h-10 bg-success/10 rounded-2xl flex items-center justify-center">
               <TrendingUp className="w-5 h-5 text-success" />
             </div>
           </div>
@@ -51,7 +51,7 @@ export default function CommissionTracking() {
 
         <Card className="p-6">
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 bg-accent/10 rounded-lg flex items-center justify-center">
+            <div className="w-10 h-10 bg-accent/10 rounded-2xl flex items-center justify-center">
               <Clock className="w-5 h-5 text-accent" />
             </div>
           </div>
@@ -62,7 +62,7 @@ export default function CommissionTracking() {
 
         <Card className="p-6">
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
+            <div className="w-10 h-10 bg-primary/10 rounded-2xl flex items-center justify-center">
               <Award className="w-5 h-5 text-primary" />
             </div>
           </div>
@@ -93,21 +93,21 @@ export default function CommissionTracking() {
         </div>
 
         <div className="grid md:grid-cols-3 gap-4">
-          <div className="p-4 bg-muted/50 rounded-lg text-center">
+          <div className="p-4 bg-muted/50 rounded-2xl text-center">
             <p className="text-2xl font-bold mb-1">$480</p>
             <p className="text-xs text-muted-foreground">January</p>
           </div>
-          <div className="p-4 bg-muted/50 rounded-lg text-center">
+          <div className="p-4 bg-muted/50 rounded-2xl text-center">
             <p className="text-2xl font-bold mb-1">$480</p>
             <p className="text-xs text-muted-foreground">February</p>
           </div>
-          <div className="p-4 bg-primary/10 rounded-lg text-center border border-primary/20">
+          <div className="p-4 bg-primary/10 rounded-2xl text-center border border-primary/20">
             <p className="text-2xl font-bold mb-1 text-primary">$500</p>
             <p className="text-xs text-muted-foreground">March (Current)</p>
           </div>
         </div>
 
-        <div className="mt-6 p-4 bg-success/10 border border-success/20 rounded-lg">
+        <div className="mt-6 p-4 bg-success/10 border border-success/20 rounded-2xl">
           <p className="text-sm font-medium text-success mb-1">
             🎯 You're on track to earn a $100 bonus!
           </p>
@@ -130,9 +130,9 @@ export default function CommissionTracking() {
               <Line 
                 type="monotone" 
                 dataKey="commission" 
-                stroke="#006B3F" 
+                stroke="#11656A" 
                 strokeWidth={3}
-                dot={{ fill: '#006B3F', r: 4 }}
+                dot={{ fill: '#11656A', r: 4 }}
               />
             </LineChart>
           </ResponsiveContainer>
@@ -146,7 +146,7 @@ export default function CommissionTracking() {
               <XAxis dataKey="month" />
               <YAxis />
               <Tooltip />
-              <Bar dataKey="vendors" fill="#006B3F" />
+              <Bar dataKey="vendors" fill="#11656A" />
             </BarChart>
           </ResponsiveContainer>
         </Card>
@@ -156,7 +156,7 @@ export default function CommissionTracking() {
       <Card className="p-6">
         <h3 className="font-bold mb-6">Commission Breakdown</h3>
         <div className="space-y-4">
-          <div className="flex items-center justify-between p-4 border rounded-lg">
+          <div className="flex items-center justify-between p-4 border rounded-2xl">
             <div>
               <p className="font-medium mb-1">Base Commission</p>
               <p className="text-sm text-muted-foreground">$20 per verified vendor</p>
@@ -164,7 +164,7 @@ export default function CommissionTracking() {
             <p className="text-xl font-bold">$5,200</p>
           </div>
 
-          <div className="flex items-center justify-between p-4 border rounded-lg">
+          <div className="flex items-center justify-between p-4 border rounded-2xl">
             <div>
               <p className="font-medium mb-1">Target Achievement Bonus</p>
               <p className="text-sm text-muted-foreground">10% for reaching quarterly targets</p>
@@ -172,7 +172,7 @@ export default function CommissionTracking() {
             <p className="text-xl font-bold">$300</p>
           </div>
 
-          <div className="flex items-center justify-between p-4 border rounded-lg">
+          <div className="flex items-center justify-between p-4 border rounded-2xl">
             <div>
               <p className="font-medium mb-1">Quality Bonus</p>
               <p className="text-sm text-muted-foreground">96% first-time approval rate</p>
@@ -180,7 +180,7 @@ export default function CommissionTracking() {
             <p className="text-xl font-bold">$200</p>
           </div>
 
-          <div className="flex items-center justify-between p-4 border rounded-lg">
+          <div className="flex items-center justify-between p-4 border rounded-2xl">
             <div>
               <p className="font-medium mb-1">Retention Bonus</p>
               <p className="text-sm text-muted-foreground">$5 per active vendor/month</p>
@@ -199,7 +199,7 @@ export default function CommissionTracking() {
         <div className="grid md:grid-cols-2 gap-6">
           <div>
             <p className="text-sm text-muted-foreground mb-4">Next Payment</p>
-            <div className="p-4 bg-primary/5 border border-primary/20 rounded-lg">
+            <div className="p-4 bg-primary/5 border border-primary/20 rounded-2xl">
               <p className="text-2xl font-bold text-primary mb-1">$500.00</p>
               <p className="text-sm text-muted-foreground mb-3">February 2025 Commission</p>
               <Badge variant="secondary" className="bg-success/10 text-success">
@@ -211,14 +211,14 @@ export default function CommissionTracking() {
           <div>
             <p className="text-sm text-muted-foreground mb-4">Payment History</p>
             <div className="space-y-2">
-              <div className="flex items-center justify-between p-3 bg-muted/50 rounded-lg">
+              <div className="flex items-center justify-between p-3 bg-muted/50 rounded-2xl">
                 <div>
                   <p className="font-medium text-sm">January 2025</p>
                   <p className="text-xs text-muted-foreground">Paid: Feb 5, 2025</p>
                 </div>
                 <p className="font-bold">$480.00</p>
               </div>
-              <div className="flex items-center justify-between p-3 bg-muted/50 rounded-lg">
+              <div className="flex items-center justify-between p-3 bg-muted/50 rounded-2xl">
                 <div>
                   <p className="font-medium text-sm">December 2024</p>
                   <p className="text-xs text-muted-foreground">Paid: Jan 5, 2025</p>

@@ -1,12 +1,19 @@
-import { ArrowLeft } from 'lucide-react';
+import { Lock, UserRound } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { toast } from 'sonner';
-import { login } from '../../api/auth';
+// import { login } from '../../api/auth'; // TODO(auth): restore with the login call below
+import AuthShell, { AuthInput } from '../../components/layout/AuthShell';
 import { Button } from '../../components/ui/button';
-import { Card } from '../../components/ui/card';
-import { Input } from '../../components/ui/input';
 import { Label } from '../../components/ui/label';
+
+const PORTALS = [
+  { label: 'Customer', path: '/customer' },
+  { label: 'Vendor', path: '/vendor' },
+  { label: 'Agent', path: '/agent' },
+  { label: 'Admin', path: '/admin' },
+  { label: 'Government', path: '/government' },
+];
 
 export default function Login() {
   const navigate = useNavigate();
@@ -14,6 +21,9 @@ export default function Login() {
   const [password, setPassword] = useState('');
   const [rememberMe, setRememberMe] = useState(true);
   const [submitting, setSubmitting] = useState(false);
+  // TODO(auth): temporary. While login is unwired there is no account to read a role from,
+  // so the portal is chosen here. Remove this picker when the login call is restored.
+  const [portal, setPortal] = useState(() => sessionStorage.getItem('demoPortal') || '/customer');
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -21,7 +31,9 @@ export default function Login() {
 
     try {
       setSubmitting(true);
-      await login({ username: username.trim(), password, rememberMe });
+      // TODO(auth): login is temporarily unwired from the backend. Restore this call to re-enable it:
+      // await login({ username: username.trim(), password, rememberMe });
+      sessionStorage.setItem('demoPortal', portal);
       toast.success('Login successful');
       navigate('/biometric');
     } catch (err: any) {
@@ -32,81 +44,93 @@ export default function Login() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-primary/5 via-white to-accent/5 flex items-center justify-center p-4">
-      <div className="w-full max-w-md">
-        <Link to="/" className="inline-flex items-center gap-2 text-sm text-muted-foreground mb-6 hover:text-foreground">
-          <ArrowLeft className="w-4 h-4" />
-          Back to home
-        </Link>
+    <AuthShell
+      title="Welcome to Usizo Nexus"
+      footer={
+        <>
+          New to Usizo Nexus?{' '}
+          <Link to="/register" className="text-[#8ADAD4] hover:underline font-semibold">
+            Create an account
+          </Link>
+        </>
+      }
+    >
+      <form onSubmit={handleLogin} className="space-y-5">
+        <div className="space-y-2">
+          <Label htmlFor="username" className="text-base text-white">Sign in</Label>
+          <AuthInput
+            icon={UserRound}
+            id="username"
+            type="text"
+            placeholder="Phone number or username"
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
+            required
+            autoComplete="username"
+          />
+        </div>
 
-        <Card className="p-8">
-          <div className="text-center mb-8">
-            <div className="w-16 h-16 bg-primary rounded-2xl flex items-center justify-center mx-auto mb-4">
-              <span className="text-white font-bold text-2xl">AVN</span>
-            </div>
-            <h1 className="text-3xl font-bold mb-2">Welcome Back</h1>
-            <p className="text-muted-foreground">Login to your AVN SmartTrade account</p>
+        <div className="space-y-2">
+          <Label htmlFor="password" className="text-base text-white">Password</Label>
+          <AuthInput
+            icon={Lock}
+            id="password"
+            type="password"
+            placeholder="Password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+            autoComplete="current-password"
+          />
+        </div>
+
+        <fieldset className="space-y-2">
+          <legend className="text-base font-medium text-white">Open portal</legend>
+          <div className="grid grid-cols-3 gap-2 pt-2">
+            {PORTALS.map((p) => (
+              <button
+                key={p.path}
+                type="button"
+                aria-pressed={portal === p.path}
+                onClick={() => setPortal(p.path)}
+                className={`h-10 rounded-xl text-sm font-medium border transition-colors ${
+                  portal === p.path
+                    ? 'bg-[#11656A] border-[#3FA9A5] text-white'
+                    : 'bg-white/[0.06] border-white/10 text-white/70 hover:text-white hover:bg-white/[0.12]'
+                }`}
+              >
+                {p.label}
+              </button>
+            ))}
           </div>
+        </fieldset>
 
-          <form onSubmit={handleLogin} className="space-y-4">
-            <div>
-              <Label htmlFor="username">Phone / Username</Label>
-              <Input
-                id="username"
-                type="text"
-                placeholder="+263 77 123 4567"
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
-                required
-                autoComplete="username"
-              />
-            </div>
-
-            <div>
-              <Label htmlFor="password">Password</Label>
-              <Input
-                id="password"
-                type="password"
-                placeholder="••••••••"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required
-                autoComplete="current-password"
-              />
-            </div>
-
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <input
-                  type="checkbox"
-                  id="remember"
-                  checked={rememberMe}
-                  onChange={(e) => setRememberMe(e.target.checked)}
-                />
-                <Label htmlFor="remember" className="text-sm">Remember me</Label>
-              </div>
-              <Link to="/forgot-password" className="text-sm text-primary hover:underline">
-                Forgot password?
-              </Link>
-            </div>
-
-            <Button type="submit" className="w-full" size="lg" disabled={submitting}>
-              {submitting ? 'Logging in…' : 'Login'}
-            </Button>
-          </form>
-
-          <div className="mt-6 text-center text-sm text-muted-foreground">
-            Don't have an account?{' '}
-            <Link to="/register" className="text-primary hover:underline font-medium">
-              Register
-            </Link>
+        <div className="flex items-center justify-between gap-4 pt-1">
+          <div className="flex items-center gap-2.5">
+            <input
+              type="checkbox"
+              id="remember"
+              checked={rememberMe}
+              onChange={(e) => setRememberMe(e.target.checked)}
+              className="w-4 h-4 accent-[#3FA9A5]"
+            />
+            <Label htmlFor="remember" className="text-sm font-medium text-white">
+              Remember me
+            </Label>
           </div>
-        </Card>
+          <Link to="/forgot-password" className="text-sm text-white/65 hover:text-white">
+            Forgot password?
+          </Link>
+        </div>
 
-        <p className="text-center text-xs text-muted-foreground mt-6">
-          Protected by SentryID biometric verification
-        </p>
-      </div>
-    </div>
+        <Button
+          type="submit"
+          disabled={submitting}
+          className="w-full h-12 rounded-xl text-base bg-gradient-to-b from-[#3FA9A5] to-[#11656A] hover:from-[#4DB8B3] hover:to-[#15757A] shadow-[0_12px_30px_-10px_rgba(63,169,165,0.7)]"
+        >
+          {submitting ? 'Signing in…' : 'Sign in'}
+        </Button>
+      </form>
+    </AuthShell>
   );
 }

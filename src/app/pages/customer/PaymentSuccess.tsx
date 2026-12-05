@@ -17,7 +17,7 @@ export default function PaymentSuccess() {
           Your order has been placed successfully
         </p>
 
-        <div className="bg-muted/50 rounded-lg p-6 mb-6 space-y-3">
+        <div className="bg-muted/50 rounded-2xl p-6 mb-6 space-y-3">
           <div className="flex justify-between">
             <span className="text-muted-foreground">Transaction ID</span>
             <span className="font-mono font-medium">TXN-2025-001239</span>
@@ -28,7 +28,7 @@ export default function PaymentSuccess() {
           </div>
           <div className="flex justify-between">
             <span className="text-muted-foreground">Payment Method</span>
-            <span className="font-medium">AVN Wallet</span>
+            <span className="font-medium">Usizo Wallet</span>
           </div>
           <div className="flex justify-between">
             <span className="text-muted-foreground">Status</span>
@@ -36,7 +36,7 @@ export default function PaymentSuccess() {
           </div>
         </div>
 
-        <div className="flex items-start gap-3 p-4 bg-accent/10 border border-accent/20 rounded-lg mb-6 text-left">
+        <div className="flex items-start gap-3 p-4 bg-accent/10 border border-accent/20 rounded-2xl mb-6 text-left">
           <Package className="w-5 h-5 text-accent mt-0.5" />
           <div className="text-sm">
             <p className="font-medium text-accent mb-1">Escrow Protection Active</p>

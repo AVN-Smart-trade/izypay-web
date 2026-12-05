@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import { Card } from '../../components/ui/card';
 import { Button } from '../../components/ui/button';
 import { Input } from '../../components/ui/input';
@@ -10,7 +10,6 @@ import { Separator } from '../../components/ui/separator';
 import { Send, Users, ArrowRight, Shield, Zap, CheckCircle2, ArrowUpRight, ArrowDownLeft } from 'lucide-react';
 import { p2pTransfers } from '../../lib/wallet-barter-data';
 import { toast } from 'sonner';
-import { useEffect, useState, useCallback } from 'react';
 import { useAuth } from '../../context/AuthContext';
 import { getWallets, transferWallet, getTransactions, WalletResponse, TransactionResponse } from '../../api/wallet';
 
@@ -76,10 +75,10 @@ export default function P2PTransfer() {
       </div>
 
       {/* Feature Banner */}
-      <Card className="p-6 bg-gradient-to-r from-primary to-secondary text-white">
+      <Card className="p-6 bg-brand-deep text-white">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center">
+            <div className="w-12 h-12 bg-white/20 rounded-2xl flex items-center justify-center">
               <Send className="w-6 h-6" />
             </div>
             <div>
@@ -90,7 +89,7 @@ export default function P2PTransfer() {
           <img 
             src="https://images.unsplash.com/photo-1556742044-3c52d6e88c62?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwyfHxBZnJpY2FuJTIwbW9iaWxlJTIwcGF5bWVudHxlbnwwfHx8fDE3NDEwMDY3Mzh8MA&ixlib=rb-4.1.0&q=80&w=300"
             alt="Transfer"
-            className="hidden lg:block h-24 w-32 object-cover rounded-lg"
+            className="hidden lg:block h-24 w-32 object-cover rounded-2xl"
           />
         </div>
       </Card>
@@ -162,7 +161,7 @@ export default function P2PTransfer() {
 
               <Separator />
 
-              <div className="p-4 bg-muted/50 rounded-lg space-y-2">
+              <div className="p-4 bg-muted/50 rounded-2xl space-y-2">
                 <div className="flex justify-between text-sm">
                   <span className="text-muted-foreground">Amount</span>
                   <span className="font-medium">${amount || '0.00'}</span>
@@ -227,7 +226,7 @@ export default function P2PTransfer() {
                   <p>No recent transfers</p>
                 </div>
               ) : transactions.map((transfer, idx) => (
-                <div key={transfer.id || idx} className="p-4 border rounded-lg hover:shadow-md transition-shadow">
+                <div key={transfer.id || idx} className="p-4 border rounded-2xl hover:shadow-md transition-shadow">
                   <div className="flex items-start justify-between mb-3">
                     <div className="flex items-center gap-3">
                       <div className={`w-10 h-10 rounded-full flex items-center justify-center ${
@@ -309,19 +308,19 @@ export default function P2PTransfer() {
           <Card className="p-6">
             <h3 className="font-bold mb-4">Your P2P Stats</h3>
             <div className="grid grid-cols-2 gap-4">
-              <div className="text-center p-4 bg-primary/10 rounded-lg">
+              <div className="text-center p-4 bg-primary/10 rounded-2xl">
                 <p className="text-2xl font-bold text-primary">$240</p>
                 <p className="text-xs text-muted-foreground">Sent This Month</p>
               </div>
-              <div className="text-center p-4 bg-success/10 rounded-lg">
+              <div className="text-center p-4 bg-success/10 rounded-2xl">
                 <p className="text-2xl font-bold text-success">$185</p>
                 <p className="text-xs text-muted-foreground">Received</p>
               </div>
-              <div className="text-center p-4 bg-secondary/10 rounded-lg">
+              <div className="text-center p-4 bg-secondary/10 rounded-2xl">
                 <p className="text-2xl font-bold text-secondary">24</p>
                 <p className="text-xs text-muted-foreground">Transfers</p>
               </div>
-              <div className="text-center p-4 bg-muted rounded-lg">
+              <div className="text-center p-4 bg-muted rounded-2xl">
                 <p className="text-2xl font-bold">$0</p>
                 <p className="text-xs text-muted-foreground">Total Fees</p>
               </div>

@@ -14,7 +14,7 @@ export default function Cart() {
   const total = cartTotal + deliveryFee;
 
   return (
-    <div className="space-y-6 max-w-5xl">
+    <div className="space-y-6 max-w-5xl mx-auto">
       <div>
         <h1 className="text-3xl font-bold mb-2">Shopping Cart</h1>
         <p className="text-muted-foreground">{cart.length} item{cart.length !== 1 ? 's' : ''} in your cart</p>
@@ -38,7 +38,7 @@ export default function Cart() {
                   <img
                     src="https://images.unsplash.com/photo-1759344114577-b6c32e4d68c8?w=200"
                     alt={item.product.name}
-                    className="w-24 h-24 rounded-lg object-cover flex-shrink-0"
+                    className="w-24 h-24 rounded-2xl object-cover flex-shrink-0"
                     onError={(e) => { (e.target as HTMLImageElement).src = 'https://placehold.co/96x96?text=Item'; }}
                   />
                   <div className="flex-1 min-w-0">

@@ -121,7 +121,7 @@ export default function Settings() {
   };
 
   return (
-    <div className="space-y-6 max-w-5xl">
+    <div className="space-y-6 max-w-5xl mx-auto">
       <div>
         <h1 className="text-3xl font-bold mb-2">Settings</h1>
         <p className="text-muted-foreground">Manage your account settings and preferences</p>
@@ -290,7 +290,7 @@ export default function Settings() {
               <Switch checked={biometricEnabled} onCheckedChange={setBiometricEnabled} />
             </div>
             {biometricEnabled && (
-              <div className="p-4 bg-success/10 border border-success/20 rounded-lg flex items-start gap-3">
+              <div className="p-4 bg-success/10 border border-success/20 rounded-2xl flex items-start gap-3">
                 <CheckCircle2 className="w-5 h-5 text-success flex-shrink-0 mt-0.5" />
                 <div>
                   <p className="font-medium text-success mb-1">Biometric authentication active</p>
@@ -307,7 +307,7 @@ export default function Settings() {
               <Shield className="w-5 h-5" />
               Two-Factor Authentication (2FA)
             </h3>
-            <div className="p-4 bg-muted/50 rounded-lg mb-4">
+            <div className="p-4 bg-muted/50 rounded-2xl mb-4">
               <p className="font-medium mb-2">SMS Authentication</p>
               <p className="text-sm text-muted-foreground mb-4">
                 Receive a verification code via SMS when logging in from a new device
@@ -323,7 +323,7 @@ export default function Settings() {
           <Card className="p-6">
             <h3 className="font-bold mb-6">Active Sessions</h3>
             <div className="space-y-4">
-              <div className="p-4 border rounded-lg flex items-start justify-between">
+              <div className="p-4 border rounded-2xl flex items-start justify-between">
                 <div>
                   <p className="font-medium mb-1">Chrome on Windows</p>
                   <p className="text-sm text-muted-foreground">Harare, Zimbabwe • Current session</p>
@@ -331,7 +331,7 @@ export default function Settings() {
                 </div>
                 <Badge variant="secondary" className="bg-success/10 text-success">Current</Badge>
               </div>
-              <div className="p-4 border rounded-lg flex items-start justify-between">
+              <div className="p-4 border rounded-2xl flex items-start justify-between">
                 <div>
                   <p className="font-medium mb-1">Mobile App on Android</p>
                   <p className="text-sm text-muted-foreground">Harare, Zimbabwe</p>
@@ -357,17 +357,17 @@ export default function Settings() {
             </div>
 
             <div className="grid md:grid-cols-3 gap-4 mb-6">
-              <div className="p-4 bg-success/5 border border-success/20 rounded-lg text-center">
+              <div className="p-4 bg-success/5 border border-success/20 rounded-2xl text-center">
                 <CheckCircle2 className="w-8 h-8 text-success mx-auto mb-2" />
                 <p className="font-medium mb-1">Identity Verified</p>
                 <p className="text-xs text-muted-foreground">National ID confirmed</p>
               </div>
-              <div className="p-4 bg-success/5 border border-success/20 rounded-lg text-center">
+              <div className="p-4 bg-success/5 border border-success/20 rounded-2xl text-center">
                 <CheckCircle2 className="w-8 h-8 text-success mx-auto mb-2" />
                 <p className="font-medium mb-1">Address Verified</p>
                 <p className="text-xs text-muted-foreground">Proof of address approved</p>
               </div>
-              <div className="p-4 bg-accent/5 border border-accent/20 rounded-lg text-center">
+              <div className="p-4 bg-accent/5 border border-accent/20 rounded-2xl text-center">
                 <Clock className="w-8 h-8 text-accent mx-auto mb-2" />
                 <p className="font-medium mb-1">Business Pending</p>
                 <p className="text-xs text-muted-foreground">Under review</p>
@@ -379,18 +379,18 @@ export default function Settings() {
             <h3 className="font-bold mb-6">Uploaded Documents</h3>
             <div className="space-y-4">
               {kycDocuments.map((doc) => (
-                <div key={doc.id} className="p-4 border rounded-lg flex items-center justify-between">
+                <div key={doc.id} className="p-4 border rounded-2xl flex items-center justify-between">
                   <div className="flex items-center gap-3">
                     {doc.status === 'verified' ? (
-                      <div className="w-10 h-10 bg-success/10 rounded-lg flex items-center justify-center">
+                      <div className="w-10 h-10 bg-success/10 rounded-2xl flex items-center justify-center">
                         <CheckCircle2 className="w-5 h-5 text-success" />
                       </div>
                     ) : doc.status === 'pending' ? (
-                      <div className="w-10 h-10 bg-accent/10 rounded-lg flex items-center justify-center">
+                      <div className="w-10 h-10 bg-accent/10 rounded-2xl flex items-center justify-center">
                         <Clock className="w-5 h-5 text-accent" />
                       </div>
                     ) : (
-                      <div className="w-10 h-10 bg-destructive/10 rounded-lg flex items-center justify-center">
+                      <div className="w-10 h-10 bg-destructive/10 rounded-2xl flex items-center justify-center">
                         <AlertCircle className="w-5 h-5 text-destructive" />
                       </div>
                     )}
@@ -423,7 +423,7 @@ export default function Settings() {
 
             <Separator className="my-6" />
 
-            <div className="p-6 border-2 border-dashed rounded-lg text-center">
+            <div className="p-6 border-2 border-dashed rounded-2xl text-center">
               <Upload className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
               <p className="font-medium mb-2">Upload Additional Documents</p>
               <p className="text-sm text-muted-foreground mb-4">

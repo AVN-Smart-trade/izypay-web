@@ -154,7 +154,7 @@ export default function GroupBuying() {
       <Card className="p-6 bg-gradient-to-r from-secondary/20 to-primary/20 border-secondary/30">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 bg-white rounded-lg flex items-center justify-center">
+            <div className="w-12 h-12 bg-white rounded-2xl flex items-center justify-center">
               <Users className="w-6 h-6 text-primary" />
             </div>
             <div>
@@ -165,7 +165,7 @@ export default function GroupBuying() {
           <img
             src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=300"
             alt="Group"
-            className="hidden lg:block h-24 w-32 object-cover rounded-lg"
+            className="hidden lg:block h-24 w-32 object-cover rounded-2xl"
           />
         </div>
       </Card>
@@ -211,7 +211,7 @@ export default function GroupBuying() {
         </div>
 
         {/* Organizer Info */}
-        <div className="p-4 bg-muted/50 rounded-lg mb-6">
+        <div className="p-4 bg-muted/50 rounded-2xl mb-6">
           <p className="text-sm text-muted-foreground mb-1">Organized by</p>
           <p className="font-medium">{activeGroup.organizer}</p>
         </div>
@@ -274,7 +274,7 @@ export default function GroupBuying() {
         <h3 className="font-bold mb-6">Recent Contributors</h3>
         <div className="space-y-4">
           {(activeGroup.contributions || []).map((contribution, idx) => (
-            <div key={idx} className="flex items-center justify-between p-4 bg-muted/30 rounded-lg">
+            <div key={idx} className="flex items-center justify-between p-4 bg-muted/30 rounded-2xl">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center">
                   <Users className="w-5 h-5 text-primary" />
@@ -301,10 +301,10 @@ export default function GroupBuying() {
         <h3 className="font-bold mb-6">Browse Group Purchases</h3>
         <div className="grid md:grid-cols-2 gap-6">
           {groups.map((group) => (
-            <div key={group.id} className="p-6 border rounded-lg hover:shadow-lg transition-shadow">
+            <div key={group.id} className="p-6 border rounded-2xl hover:shadow-lg transition-shadow">
               <div className="flex items-start justify-between mb-4">
                 <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
+                  <div className="w-12 h-12 bg-primary/10 rounded-2xl flex items-center justify-center">
                     <Target className="w-6 h-6 text-primary" />
                   </div>
                   <div>

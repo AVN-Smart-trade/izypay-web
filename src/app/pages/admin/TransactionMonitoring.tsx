@@ -17,7 +17,7 @@ export default function TransactionMonitoring() {
       <div className="grid md:grid-cols-4 gap-6">
         <Card className="p-6">
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 bg-success/10 rounded-lg flex items-center justify-center">
+            <div className="w-10 h-10 bg-success/10 rounded-2xl flex items-center justify-center">
               <Activity className="w-5 h-5 text-success" />
             </div>
           </div>
@@ -27,7 +27,7 @@ export default function TransactionMonitoring() {
 
         <Card className="p-6">
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
+            <div className="w-10 h-10 bg-primary/10 rounded-2xl flex items-center justify-center">
               <Activity className="w-5 h-5 text-primary" />
             </div>
           </div>
@@ -37,7 +37,7 @@ export default function TransactionMonitoring() {
 
         <Card className="p-6 border-destructive">
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 bg-destructive/10 rounded-lg flex items-center justify-center">
+            <div className="w-10 h-10 bg-destructive/10 rounded-2xl flex items-center justify-center">
               <AlertTriangle className="w-5 h-5 text-destructive" />
             </div>
           </div>
@@ -47,7 +47,7 @@ export default function TransactionMonitoring() {
 
         <Card className="p-6">
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 bg-accent/10 rounded-lg flex items-center justify-center">
+            <div className="w-10 h-10 bg-accent/10 rounded-2xl flex items-center justify-center">
               <Activity className="w-5 h-5 text-accent" />
             </div>
           </div>

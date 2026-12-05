@@ -75,7 +75,7 @@ export default function VendorPayments() {
       <div className="grid md:grid-cols-4 gap-6">
         <Card className="p-6">
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 bg-success/10 rounded-lg flex items-center justify-center">
+            <div className="w-10 h-10 bg-success/10 rounded-2xl flex items-center justify-center">
               <DollarSign className="w-5 h-5 text-success" />
             </div>
           </div>
@@ -176,7 +176,7 @@ export default function VendorPayments() {
                       <DialogHeader><DialogTitle>Settlement {viewSettlement?.id}</DialogTitle></DialogHeader>
                       {viewSettlement && (
                         <div className="space-y-3 text-sm">
-                          <div className="grid grid-cols-2 gap-3 p-4 bg-muted/30 rounded-lg">
+                          <div className="grid grid-cols-2 gap-3 p-4 bg-muted/30 rounded-2xl">
                             <div><p className="text-muted-foreground">Amount</p><p className="font-bold text-lg">${viewSettlement.amount.toFixed(2)}</p></div>
                             <div><p className="text-muted-foreground">Method</p><p className="font-medium">{viewSettlement.method}</p></div>
                             <div><p className="text-muted-foreground">Date</p><p className="font-medium">{viewSettlement.date}</p></div>

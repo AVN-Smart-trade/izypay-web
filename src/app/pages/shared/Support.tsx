@@ -32,7 +32,7 @@ export default function Support() {
       category: 'Getting Started',
       questions: [
         {
-          q: 'How do I create an account on AVN SmartTrade?',
+          q: 'How do I create an account on Usizo Nexus?',
           a: 'Click "Get Started" on the homepage, choose your account type (Customer or Vendor), complete the registration form with your details, verify your phone number via OTP, and set up biometric authentication for secure access.'
         },
         {
@@ -41,7 +41,7 @@ export default function Support() {
         },
         {
           q: 'Which currencies are supported?',
-          a: 'AVN SmartTrade supports both USD and ZIG (Zimbabwe Gold). You can view prices and make payments in either currency, with real-time conversion rates.'
+          a: 'Usizo Nexus supports both USD and ZIG (Zimbabwe Gold). You can view prices and make payments in either currency, with real-time conversion rates.'
         }
       ]
     },
@@ -54,7 +54,7 @@ export default function Support() {
         },
         {
           q: 'What payment methods are accepted?',
-          a: 'We accept mobile money (EcoCash, OneMoney), bank transfers, debit/credit cards (Mastercard, Visa), and wallet-to-wallet transfers within AVN SmartTrade.'
+          a: 'We accept mobile money (EcoCash, OneMoney), bank transfers, debit/credit cards (Mastercard, Visa), and wallet-to-wallet transfers within Usizo Nexus.'
         },
         {
           q: 'How long does it take to receive payments?',
@@ -71,7 +71,7 @@ export default function Support() {
         },
         {
           q: 'What is the refund process?',
-          a: 'If a dispute is resolved in your favor, refunds are processed immediately to your AVN wallet. You can then withdraw to your bank account or use for future purchases.'
+          a: 'If a dispute is resolved in your favor, refunds are processed immediately to your Usizo wallet. You can then withdraw to your bank account or use for future purchases.'
         }
       ]
     },
@@ -83,7 +83,7 @@ export default function Support() {
           a: 'From your vendor dashboard, go to "Product Management", click "Add Product", fill in product details, upload photos, set pricing, and publish. Your products will be live immediately after review.'
         },
         {
-          q: 'What commission does AVN SmartTrade charge?',
+          q: 'What commission does Usizo Nexus charge?',
           a: 'We charge a 3.5% platform fee on each successful transaction. There are no monthly fees or listing charges.'
         }
       ]
@@ -131,7 +131,7 @@ export default function Support() {
       {/* Quick Contact Options */}
       <div className="grid md:grid-cols-3 gap-6">
         <Card className="p-6 hover:shadow-lg transition-shadow cursor-pointer">
-          <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mb-4">
+          <div className="w-12 h-12 bg-primary/10 rounded-2xl flex items-center justify-center mb-4">
             <MessageCircle className="w-6 h-6 text-primary" />
           </div>
           <h3 className="font-bold mb-2">Live Chat</h3>
@@ -142,7 +142,7 @@ export default function Support() {
         </Card>
 
         <Card className="p-6 hover:shadow-lg transition-shadow cursor-pointer">
-          <div className="w-12 h-12 bg-success/10 rounded-lg flex items-center justify-center mb-4">
+          <div className="w-12 h-12 bg-success/10 rounded-2xl flex items-center justify-center mb-4">
             <Phone className="w-6 h-6 text-success" />
           </div>
           <h3 className="font-bold mb-2">Phone Support</h3>
@@ -153,7 +153,7 @@ export default function Support() {
         </Card>
 
         <Card className="p-6 hover:shadow-lg transition-shadow cursor-pointer">
-          <div className="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center mb-4">
+          <div className="w-12 h-12 bg-accent/10 rounded-2xl flex items-center justify-center mb-4">
             <Mail className="w-6 h-6 text-accent" />
           </div>
           <h3 className="font-bold mb-2">Email Support</h3>
@@ -183,7 +183,7 @@ export default function Support() {
               </h3>
               <Accordion type="single" collapsible className="space-y-2">
                 {category.questions.map((item, qIdx) => (
-                  <AccordionItem key={qIdx} value={`item-${idx}-${qIdx}`} className="border rounded-lg px-4">
+                  <AccordionItem key={qIdx} value={`item-${idx}-${qIdx}`} className="border rounded-2xl px-4">
                     <AccordionTrigger className="hover:no-underline">
                       <span className="text-left">{item.q}</span>
                     </AccordionTrigger>
@@ -295,7 +295,7 @@ export default function Support() {
 
               <div className="space-y-2">
                 <Label>Attachments (Optional)</Label>
-                <div className="border-2 border-dashed rounded-lg p-6 text-center">
+                <div className="border-2 border-dashed rounded-2xl p-6 text-center">
                   <FileText className="w-8 h-8 text-muted-foreground mx-auto mb-2" />
                   <p className="text-sm text-muted-foreground mb-2">
                     Drag and drop files here, or click to browse
@@ -323,14 +323,14 @@ export default function Support() {
           <div className="grid md:grid-cols-2 gap-6">
             <Card className="p-6">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
+                <div className="w-10 h-10 bg-primary/10 rounded-2xl flex items-center justify-center">
                   <Video className="w-5 h-5 text-primary" />
                 </div>
                 <h3 className="font-bold">Video Tutorials</h3>
               </div>
               <div className="space-y-3">
                 <Button variant="ghost" className="w-full justify-start">
-                  Getting Started with AVN SmartTrade
+                  Getting Started with Usizo Nexus
                 </Button>
                 <Button variant="ghost" className="w-full justify-start">
                   How to Create Your First Listing
@@ -346,7 +346,7 @@ export default function Support() {
 
             <Card className="p-6">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 bg-success/10 rounded-lg flex items-center justify-center">
+                <div className="w-10 h-10 bg-success/10 rounded-2xl flex items-center justify-center">
                   <Book className="w-5 h-5 text-success" />
                 </div>
                 <h3 className="font-bold">Documentation</h3>
@@ -369,7 +369,7 @@ export default function Support() {
 
             <Card className="p-6">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 bg-accent/10 rounded-lg flex items-center justify-center">
+                <div className="w-10 h-10 bg-accent/10 rounded-2xl flex items-center justify-center">
                   <FileText className="w-5 h-5 text-accent" />
                 </div>
                 <h3 className="font-bold">Guides & Articles</h3>
@@ -392,7 +392,7 @@ export default function Support() {
 
             <Card className="p-6">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
+                <div className="w-10 h-10 bg-primary/10 rounded-2xl flex items-center justify-center">
                   <HelpCircle className="w-5 h-5 text-primary" />
                 </div>
                 <h3 className="font-bold">Quick Links</h3>

@@ -204,7 +204,7 @@ export default function ProductManagement() {
                 <TableRow key={product.id}>
                   <TableCell>
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 bg-muted rounded-lg flex items-center justify-center">
+                      <div className="w-10 h-10 bg-muted rounded-2xl flex items-center justify-center">
                         <Package className="w-5 h-5 text-muted-foreground" />
                       </div>
                       <div>

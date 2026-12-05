@@ -23,7 +23,7 @@ export default function VendorAnalytics() {
     { name: 'Others', value: 10 },
   ];
 
-  const COLORS = ['#006B3F', '#F1C40F', '#12B76A', '#3B82F6'];
+  const COLORS = ['#11656A', '#D39A3B', '#2FA39F', '#4F86A6'];
 
   return (
     <div className="space-y-6">
@@ -46,7 +46,7 @@ export default function VendorAnalytics() {
       <div className="grid md:grid-cols-4 gap-6">
         <Card className="p-6">
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
+            <div className="w-10 h-10 bg-primary/10 rounded-2xl flex items-center justify-center">
               <DollarSign className="w-5 h-5 text-primary" />
             </div>
           </div>
@@ -56,7 +56,7 @@ export default function VendorAnalytics() {
 
         <Card className="p-6">
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 bg-success/10 rounded-lg flex items-center justify-center">
+            <div className="w-10 h-10 bg-success/10 rounded-2xl flex items-center justify-center">
               <Users className="w-5 h-5 text-success" />
             </div>
           </div>
@@ -66,7 +66,7 @@ export default function VendorAnalytics() {
 
         <Card className="p-6">
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 bg-accent/10 rounded-lg flex items-center justify-center">
+            <div className="w-10 h-10 bg-accent/10 rounded-2xl flex items-center justify-center">
               <Package className="w-5 h-5 text-accent" />
             </div>
           </div>
@@ -76,7 +76,7 @@ export default function VendorAnalytics() {
 
         <Card className="p-6">
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
+            <div className="w-10 h-10 bg-primary/10 rounded-2xl flex items-center justify-center">
               <TrendingUp className="w-5 h-5 text-primary" />
             </div>
           </div>
@@ -92,15 +92,15 @@ export default function VendorAnalytics() {
             <AreaChart data={salesChartData}>
               <defs>
                 <linearGradient id="colorRevenue" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#006B3F" stopOpacity={0.3}/>
-                  <stop offset="95%" stopColor="#006B3F" stopOpacity={0}/>
+                  <stop offset="5%" stopColor="#11656A" stopOpacity={0.3}/>
+                  <stop offset="95%" stopColor="#11656A" stopOpacity={0}/>
                 </linearGradient>
               </defs>
               <CartesianGrid strokeDasharray="3 3" />
               <XAxis dataKey="month" />
               <YAxis />
               <Tooltip />
-              <Area type="monotone" dataKey="sales" stroke="#006B3F" strokeWidth={2} fill="url(#colorRevenue)" />
+              <Area type="monotone" dataKey="sales" stroke="#11656A" strokeWidth={2} fill="url(#colorRevenue)" />
             </AreaChart>
           </ResponsiveContainer>
         </Card>
@@ -116,7 +116,7 @@ export default function VendorAnalytics() {
                 labelLine={false}
                 label={(entry) => `${entry.name}: ${entry.value}%`}
                 outerRadius={100}
-                fill="#8884d8"
+                fill="#8FA1AC"
                 dataKey="value"
               >
                 {categoryData.map((entry, index) => (
@@ -138,8 +138,8 @@ export default function VendorAnalytics() {
             <YAxis />
             <Tooltip />
             <Legend />
-            <Bar dataKey="sales" fill="#006B3F" name="Units Sold" />
-            <Bar dataKey="revenue" fill="#F1C40F" name="Revenue ($)" />
+            <Bar dataKey="sales" fill="#11656A" name="Units Sold" />
+            <Bar dataKey="revenue" fill="#D39A3B" name="Revenue ($)" />
           </BarChart>
         </ResponsiveContainer>
       </Card>

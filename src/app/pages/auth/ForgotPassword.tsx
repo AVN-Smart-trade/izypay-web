@@ -1,11 +1,10 @@
-import { ArrowLeft, Mail } from 'lucide-react';
+import { Mail } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { toast } from 'sonner';
 import { resetPasswordInit } from '../../api/account';
 import { Button } from '../../components/ui/button';
-import { Card } from '../../components/ui/card';
-import { Input } from '../../components/ui/input';
+import AuthShell, { AuthInput } from '../../components/layout/AuthShell';
 import { Label } from '../../components/ui/label';
 
 export default function ForgotPassword() {
@@ -29,49 +28,38 @@ export default function ForgotPassword() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-primary/5 via-white to-accent/5 flex items-center justify-center p-4">
-      <div className="w-full max-w-md">
-        <Link to="/login" className="inline-flex items-center gap-2 text-sm text-muted-foreground mb-6 hover:text-foreground">
-          <ArrowLeft className="w-4 h-4" />
-          Back to login
-        </Link>
-
-        <Card className="p-8">
-          <div className="text-center mb-8">
-            <div className="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
-              <Mail className="w-8 h-8 text-primary" />
-            </div>
-            <h1 className="text-3xl font-bold mb-2">Reset Password</h1>
-            <p className="text-muted-foreground">Enter your email address to receive a reset link</p>
-          </div>
-
-          <form className="space-y-4" onSubmit={handleSubmit}>
-            <div>
-              <Label htmlFor="email">Email Address</Label>
-              <Input
-                id="email"
-                type="email"
-                placeholder="john.doe@example.com"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                autoComplete="email"
+    <AuthShell
+      title="Reset your password"
+      subtitle="Enter the email on your account and we will send you a reset link."
+      backTo="/login"
+      backLabel="Back to login"
+      footer={
+        <>
+          Remembered it?{' '}
+          <Link to="/login" className="text-[#8ADAD4] hover:underline font-semibold">
+            Log in
+          </Link>
+        </>
+      }
+    >
+      <form className="space-y-5" onSubmit={handleSubmit}>
+        <div className="space-y-1.5">
+          <Label htmlFor="email">Email address</Label>
+          <AuthInput icon={Mail}
+              id="email"
+              type="email"
+              placeholder="tendai@example.com"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              autoComplete="email"
               />
-            </div>
+        </div>
 
-            <Button type="submit" className="w-full" size="lg" disabled={submitting}>
-              {submitting ? 'Sending…' : 'Send Reset Email'}
-            </Button>
-          </form>
-
-          <div className="mt-6 text-center text-sm text-muted-foreground">
-            Remember your password?{' '}
-            <Link to="/login" className="text-primary hover:underline font-medium">
-              Login
-            </Link>
-          </div>
-        </Card>
-      </div>
-    </div>
+        <Button type="submit" className="w-full h-12 rounded-xl text-base bg-gradient-to-b from-[#3FA9A5] to-[#11656A] hover:from-[#4DB8B3] hover:to-[#15757A] shadow-[0_12px_30px_-10px_rgba(63,169,165,0.7)]" disabled={submitting}>
+          {submitting ? 'Sending…' : 'Send reset link'}
+        </Button>
+      </form>
+    </AuthShell>
   );
 }

@@ -18,7 +18,7 @@ export default function TerritoryManagement() {
       <div className="grid md:grid-cols-4 gap-6">
         <Card className="p-6">
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
+            <div className="w-10 h-10 bg-primary/10 rounded-2xl flex items-center justify-center">
               <MapPin className="w-5 h-5 text-primary" />
             </div>
           </div>
@@ -28,7 +28,7 @@ export default function TerritoryManagement() {
 
         <Card className="p-6">
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 bg-success/10 rounded-lg flex items-center justify-center">
+            <div className="w-10 h-10 bg-success/10 rounded-2xl flex items-center justify-center">
               <Users className="w-5 h-5 text-success" />
             </div>
           </div>
@@ -38,7 +38,7 @@ export default function TerritoryManagement() {
 
         <Card className="p-6">
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 bg-accent/10 rounded-lg flex items-center justify-center">
+            <div className="w-10 h-10 bg-accent/10 rounded-2xl flex items-center justify-center">
               <Target className="w-5 h-5 text-accent" />
             </div>
           </div>
@@ -48,7 +48,7 @@ export default function TerritoryManagement() {
 
         <Card className="p-6">
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center">
+            <div className="w-10 h-10 bg-primary/10 rounded-2xl flex items-center justify-center">
               <Award className="w-5 h-5 text-primary" />
             </div>
           </div>
@@ -164,7 +164,7 @@ export default function TerritoryManagement() {
       <Card className="p-6">
         <h3 className="font-bold mb-6">Agent Leaderboard (National)</h3>
         <div className="space-y-4">
-          <div className="flex items-center justify-between p-4 bg-accent/5 border border-accent/20 rounded-lg">
+          <div className="flex items-center justify-between p-4 bg-accent/5 border border-accent/20 rounded-2xl">
             <div className="flex items-center gap-4">
               <div className="w-10 h-10 bg-accent rounded-full flex items-center justify-center font-bold text-white">
                 1
@@ -180,7 +180,7 @@ export default function TerritoryManagement() {
             </div>
           </div>
 
-          <div className="flex items-center justify-between p-4 bg-muted/50 rounded-lg">
+          <div className="flex items-center justify-between p-4 bg-muted/50 rounded-2xl">
             <div className="flex items-center gap-4">
               <div className="w-10 h-10 bg-muted rounded-full flex items-center justify-center font-bold">
                 2
@@ -196,7 +196,7 @@ export default function TerritoryManagement() {
             </div>
           </div>
 
-          <div className="flex items-center justify-between p-4 bg-primary/5 border-2 border-primary rounded-lg">
+          <div className="flex items-center justify-between p-4 bg-primary/5 border-2 border-primary rounded-2xl">
             <div className="flex items-center gap-4">
               <div className="w-10 h-10 bg-primary rounded-full flex items-center justify-center font-bold text-white">
                 3

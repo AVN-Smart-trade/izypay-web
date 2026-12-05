@@ -1,4 +1,4 @@
-// Zimbabwe-specific dummy data for AVN SmartTrade
+// Zimbabwe-specific dummy data for Usizo Nexus
 
 export const zimbabweUsers = {
   customers: [

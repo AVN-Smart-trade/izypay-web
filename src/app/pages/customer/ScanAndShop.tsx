@@ -46,10 +46,10 @@ export default function ScanAndShop() {
       </div>
 
       {/* Feature Banner */}
-      <Card className="p-6 bg-gradient-to-r from-primary to-secondary text-white relative overflow-hidden">
+      <Card className="p-6 bg-brand-deep text-white relative overflow-hidden">
         <div className="relative z-10">
           <div className="flex items-center gap-3 mb-3">
-            <div className="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center">
+            <div className="w-12 h-12 bg-white/20 rounded-2xl flex items-center justify-center">
               <Zap className="w-6 h-6" />
             </div>
             <div>
@@ -73,7 +73,7 @@ export default function ScanAndShop() {
             
             {!scanning && !scannedProduct && (
               <div 
-                className="aspect-square bg-gradient-to-br from-primary/10 to-secondary/10 rounded-xl flex flex-col items-center justify-center cursor-pointer hover:from-primary/20 hover:to-secondary/20 transition-all border-2 border-dashed border-primary/30"
+                className="aspect-square bg-gradient-to-br from-primary/10 to-secondary/10 rounded-3xl flex flex-col items-center justify-center cursor-pointer hover:from-primary/20 hover:to-secondary/20 transition-all border-2 border-dashed border-primary/30"
                 onClick={handleScan}
               >
                 <QrCode className="w-24 h-24 text-primary mb-4" />
@@ -85,10 +85,10 @@ export default function ScanAndShop() {
             )}
 
             {scanning && (
-              <div className="aspect-square bg-gradient-to-br from-primary/20 to-secondary/20 rounded-xl flex flex-col items-center justify-center">
+              <div className="aspect-square bg-gradient-to-br from-primary/20 to-secondary/20 rounded-3xl flex flex-col items-center justify-center">
                 <div className="relative">
                   <Camera className="w-24 h-24 text-primary mb-4 animate-pulse" />
-                  <div className="absolute inset-0 border-4 border-primary rounded-lg animate-pulse"></div>
+                  <div className="absolute inset-0 border-4 border-primary rounded-2xl animate-pulse"></div>
                 </div>
                 <p className="font-medium text-lg">Scanning...</p>
                 <p className="text-sm text-muted-foreground">Hold steady</p>
@@ -97,7 +97,7 @@ export default function ScanAndShop() {
 
             {scannedProduct && (
               <div className="space-y-4">
-                <div className="aspect-square bg-muted rounded-xl flex items-center justify-center relative">
+                <div className="aspect-square bg-muted rounded-3xl flex items-center justify-center relative">
                   <Package className="w-24 h-24 text-muted-foreground" />
                   <Badge className="absolute top-4 right-4 bg-success text-white">
                     <Check className="w-3 h-3 mr-1" />
@@ -105,7 +105,7 @@ export default function ScanAndShop() {
                   </Badge>
                 </div>
                 
-                <div className="p-4 bg-success/10 border border-success/20 rounded-lg">
+                <div className="p-4 bg-success/10 border border-success/20 rounded-2xl">
                   <div className="flex items-start justify-between mb-3">
                     <div className="flex-1">
                       <h4 className="font-bold text-lg mb-1">{scannedProduct.name}</h4>
@@ -139,7 +139,7 @@ export default function ScanAndShop() {
               </div>
             )}
 
-            <div className="mt-6 p-4 bg-muted/50 rounded-lg">
+            <div className="mt-6 p-4 bg-muted/50 rounded-2xl">
               <p className="text-xs text-muted-foreground">
                 💡 Tip: Align the barcode within the camera frame for faster scanning
               </p>
@@ -166,9 +166,9 @@ export default function ScanAndShop() {
             ) : (
               <div className="space-y-4">
                 {cart.map((item, idx) => (
-                  <div key={idx} className="flex items-center justify-between p-4 border rounded-lg">
+                  <div key={idx} className="flex items-center justify-between p-4 border rounded-2xl">
                     <div className="flex items-center gap-3">
-                      <div className="w-12 h-12 bg-muted rounded-lg flex items-center justify-center">
+                      <div className="w-12 h-12 bg-muted rounded-2xl flex items-center justify-center">
                         <Package className="w-6 h-6 text-muted-foreground" />
                       </div>
                       <div>

@@ -19,6 +19,8 @@ import { Button } from '../../components/ui/button';
 import { zimbabweTransactions } from '../../lib/data';
 import { toast } from 'sonner';
 import { useAuth } from '../../context/AuthContext';
+import { BentoIntro, PhotoBand } from '../../components/dashboard/Bento';
+import StatCard from '../../components/dashboard/StatCard';
 
 const statCards = [
   {
@@ -26,32 +28,32 @@ const statCards = [
     value: '$245.50',
     sub: 'ZiG 1,847',
     badge: 'Active',
-    icon: <Wallet className="w-6 h-6 text-white" />,
-    gradient: 'linear-gradient(135deg, #0F6F5C, #12B76A)',
+    icon: <Wallet className="w-6 h-6" />,
+    gradient: 'linear-gradient(135deg, #11656A, #2FA39F)',
   },
   {
     label: 'Trust Score',
     value: '92/100',
     sub: 'Excellent standing',
     badge: '+2 pts',
-    icon: <Shield className="w-6 h-6 text-white" />,
-    gradient: 'linear-gradient(135deg, #C7A246, #e8c06a)',
+    icon: <Shield className="w-6 h-6" />,
+    gradient: 'linear-gradient(135deg, #55707D, #8FA1AC)',
   },
   {
     label: 'Total Orders',
     value: '47',
     sub: '3 pending delivery',
     badge: 'Active',
-    icon: <ShoppingBag className="w-6 h-6 text-white" />,
-    gradient: 'linear-gradient(135deg, #12B76A, #0F6F5C)',
+    icon: <ShoppingBag className="w-6 h-6" />,
+    gradient: 'linear-gradient(135deg, #2FA39F, #11656A)',
   },
   {
     label: 'Escrow Balance',
     value: '$120.00',
     sub: '2 transactions pending',
     badge: 'Protected',
-    icon: <Shield className="w-6 h-6 text-white" />,
-    gradient: 'linear-gradient(135deg, #3B82F6, #0F6F5C)',
+    icon: <Shield className="w-6 h-6" />,
+    gradient: 'linear-gradient(135deg, #4F86A6, #11656A)',
   },
 ];
 
@@ -80,32 +82,32 @@ export default function CustomerOverview() {
       value: `$${usdWallet.balance.toFixed(2)}`,
       sub: `ZiG ${zigWallet.balance.toFixed(2)}`,
       badge: 'Active',
-      icon: <Wallet className="w-6 h-6 text-white" />,
-      gradient: 'linear-gradient(135deg, #0F6F5C, #12B76A)',
+      icon: <Wallet className="w-6 h-6" />,
+      gradient: 'linear-gradient(135deg, #11656A, #2FA39F)',
     },
     {
       label: 'Trust Score',
       value: '92/100',
       sub: 'Excellent standing',
       badge: '+2 pts',
-      icon: <Shield className="w-6 h-6 text-white" />,
-      gradient: 'linear-gradient(135deg, #C7A246, #e8c06a)',
+      icon: <Shield className="w-6 h-6" />,
+      gradient: 'linear-gradient(135deg, #55707D, #8FA1AC)',
     },
     {
       label: 'Total Orders',
       value: '47',
       sub: '3 pending delivery',
       badge: 'Active',
-      icon: <ShoppingBag className="w-6 h-6 text-white" />,
-      gradient: 'linear-gradient(135deg, #12B76A, #0F6F5C)',
+      icon: <ShoppingBag className="w-6 h-6" />,
+      gradient: 'linear-gradient(135deg, #2FA39F, #11656A)',
     },
     {
       label: 'Escrow Balance',
       value: `$${(usdWallet.reservedBalance || 0).toFixed(2)}`,
       sub: 'Protected funds',
       badge: 'Protected',
-      icon: <Shield className="w-6 h-6 text-white" />,
-      gradient: 'linear-gradient(135deg, #3B82F6, #0F6F5C)',
+      icon: <Shield className="w-6 h-6" />,
+      gradient: 'linear-gradient(135deg, #4F86A6, #11656A)',
     },
   ];
 
@@ -128,81 +130,68 @@ export default function CustomerOverview() {
 
   return (
     <div className="space-y-6">
-      {/* Page Header */}
-      <div className="flex items-start justify-between">
-        <div>
-          <h1 className="text-2xl font-black text-gray-900 mb-1">
-            Welcome back, {user?.firstName || user?.login || 'User'}! 👋
-          </h1>
-          <p className="text-gray-400 text-sm">Here's what's happening with your account today</p>
-        </div>
-        <span
-          className="hidden sm:flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-full"
-          style={{ background: 'rgba(15,111,92,0.1)', color: '#0F6F5C' }}
-        >
-          <Sparkles className="w-3 h-3" /> {today}
-        </span>
-      </div>
-
       {/* Stats Cards */}
-      <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {statCards.map(s => (
-          <div
+      <div className="grid sm:grid-cols-2 xl:grid-cols-4 gap-5">
+        {statCards.map((s, i) => (
+          <StatCard
             key={s.label}
-            className="rounded-2xl p-5 text-white relative overflow-hidden shadow-lg cursor-pointer hover:opacity-90 transition-opacity"
-            style={{ background: s.gradient }}
+            label={s.label}
+            value={s.value}
+            sub={s.sub}
+            badge={s.badge}
+            icon={s.icon}
+            bars={i === 0}
+            tint={i === 1}
+            filled={i === statCards.length - 1}
             onClick={() => {
               if (s.label === 'Wallet Balance') navigate('/customer/wallet');
               else if (s.label === 'Total Orders') navigate('/customer/transactions');
               else if (s.label === 'Escrow Balance') navigate('/customer/disputes');
             }}
-          >
-            <div className="absolute top-0 right-0 w-24 h-24 rounded-full opacity-10 -translate-y-6 translate-x-6 bg-white" />
-            <div className="flex items-start justify-between mb-4">
-              <div className="w-11 h-11 rounded-xl flex items-center justify-center bg-white/20">{s.icon}</div>
-              <span className="text-[10px] font-bold px-2 py-1 rounded-full bg-white/20">{s.badge}</span>
-            </div>
-            <p className="text-white/70 text-xs font-medium mb-1">{s.label}</p>
-            <p className="text-2xl font-black">{s.value}</p>
-            <p className="text-white/60 text-xs mt-1">{s.sub}</p>
-          </div>
+          />
         ))}
       </div>
 
-      {/* Quick Actions */}
-      <div className="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
-        <h3 className="font-black text-gray-900 mb-4 text-sm uppercase tracking-wide">Quick Actions</h3>
-        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-3">
-          {[
-            { label: 'Marketplace', icon: <Store className="w-5 h-5" />, to: '/customer/marketplace', color: '#0F6F5C' },
-            { label: 'Scan & Pay', icon: <QrCode className="w-5 h-5" />, to: '/customer/scan-and-shop', color: '#C7A246' },
-            { label: 'Top Up', icon: <Wallet className="w-5 h-5" />, to: '/customer/izypay-wallet', color: '#12B76A' },
-            { label: 'P2P Send', icon: <ArrowLeftRight className="w-5 h-5" />, to: '/customer/p2p-transfer', color: '#3B82F6' },
-            { label: 'SmartBarter', icon: <Repeat className="w-5 h-5" />, to: '/customer/smartbarter', color: '#8B5CF6' },
-            { label: 'Group Buy', icon: <Users className="w-5 h-5" />, to: '/customer/group-buying', color: '#C7A246' },
-          ].map(a => (
-            <Link key={a.label} to={a.to}>
-              <div className="flex flex-col items-center gap-2 p-3 rounded-xl border border-gray-100 hover:border-gray-200 hover:shadow-md transition-all cursor-pointer group">
-                <div
-                  className="w-10 h-10 rounded-xl flex items-center justify-center transition-transform group-hover:scale-110"
-                  style={{ background: `${a.color}15`, color: a.color }}
-                >
-                  {a.icon}
-                </div>
-                <span className="text-xs font-semibold text-gray-600 text-center leading-tight">{a.label}</span>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </div>
+      {/* Intro cards and shortcuts */}
+      <BentoIntro
+        stat={{
+          label: 'Wallet balance',
+          value: `$${usdWallet.balance.toFixed(2)}`,
+          note: `ZiG ${zigWallet.balance.toFixed(2)}`,
+          icon: <Wallet className="w-5 h-5" />,
+        }}
+        title="IzyPay Wallet"
+        text="Hold USD, ZiG and DAC in one account and pay any vendor on the network."
+        image="https://images.unsplash.com/photo-1563013544-824ae1b704d3?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1200"
+        cta={{ label: 'Open wallet', to: '/customer/izypay-wallet' }}
+        panelTitle="Shop with escrow on your side"
+        panelText="Every payment is held safely and only released to the vendor once you confirm your order has arrived."
+        eyebrow="Quick actions"
+        actions={[
+            { label: 'Marketplace', icon: <Store className="w-5 h-5" />, to: '/customer/marketplace', color: '#11656A' },
+            { label: 'Scan & Pay', icon: <QrCode className="w-5 h-5" />, to: '/customer/scan-and-shop', color: '#55707D' },
+            { label: 'Top Up', icon: <Wallet className="w-5 h-5" />, to: '/customer/izypay-wallet', color: '#2FA39F' },
+            { label: 'P2P Send', icon: <ArrowLeftRight className="w-5 h-5" />, to: '/customer/p2p-transfer', color: '#4F86A6' },
+            { label: 'SmartBarter', icon: <Repeat className="w-5 h-5" />, to: '/customer/smartbarter', color: '#D39A3B' },
+            { label: 'Group Buy', icon: <Users className="w-5 h-5" />, to: '/customer/group-buying', color: '#55707D' },
+          ]}
+      />
+
+      <PhotoBand
+        title="Discover Zimbabwe's best vendors"
+        text="Shop from verified local businesses across all 10 provinces."
+        image="https://images.unsplash.com/photo-1751130562241-3323a0362831?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1200"
+        imageAlt="A market vendor at her stall"
+        cta={{ label: 'Explore marketplace', to: '/customer/marketplace' }}
+      />
 
       <div className="grid lg:grid-cols-2 gap-5">
         {/* Recent Transactions */}
-        <div className="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
+        <div className="dash-card">
           <div className="flex items-center justify-between mb-5">
-            <h3 className="font-black text-gray-900">Recent Transactions</h3>
+            <h3 className="font-display font-semibold text-xl">Recent Transactions</h3>
             <Link to="/customer/transactions">
-              <Button variant="ghost" size="sm" className="gap-1 text-xs font-semibold rounded-lg" style={{ color: '#0F6F5C' }}>
+              <Button variant="ghost" size="sm" className="gap-1 text-xs font-semibold" style={{ color: '#11656A' }}>
                 View All <ArrowRight className="w-3 h-3" />
               </Button>
             </Link>
@@ -211,11 +200,11 @@ export default function CustomerOverview() {
             {zimbabweTransactions.slice(0, 4).map((txn) => (
               <div
                 key={txn.id}
-                className="flex items-center justify-between p-3 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors cursor-pointer"
+                className="flex items-center justify-between p-3 bg-gray-50 rounded-3xl hover:bg-gray-100 transition-colors cursor-pointer"
                 onClick={() => navigate('/customer/transactions')}
               >
                 <div className="flex items-center gap-3">
-                  <div className={`w-9 h-9 rounded-xl flex items-center justify-center ${
+                  <div className={`w-9 h-9 rounded-full flex items-center justify-center ${
                     txn.status === 'completed' ? 'bg-green-100' :
                     txn.status === 'escrow' ? 'bg-yellow-100' : 'bg-blue-100'
                   }`}>
@@ -229,7 +218,7 @@ export default function CustomerOverview() {
                   </div>
                 </div>
                 <div className="text-right">
-                  <p className="font-black text-gray-900">${txn.amount.toFixed(2)}</p>
+                  <p className="font-display font-semibold text-gray-900">${txn.amount.toFixed(2)}</p>
                   <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
                     txn.status === 'completed' ? 'bg-green-100 text-green-700' :
                     txn.status === 'escrow' ? 'bg-yellow-100 text-yellow-700' :
@@ -242,12 +231,12 @@ export default function CustomerOverview() {
         </div>
 
         {/* Pending Escrow */}
-        <div className="bg-white rounded-2xl p-5 border border-gray-100 shadow-sm">
+        <div className="dash-card">
           <div className="flex items-center justify-between mb-5">
-            <h3 className="font-black text-gray-900">Pending Escrow</h3>
+            <h3 className="font-display font-semibold text-xl">Pending Escrow</h3>
             <span
               className="text-[10px] font-bold px-2 py-1 rounded-full"
-              style={{ background: 'rgba(199,162,70,0.12)', color: '#C7A246' }}
+              style={{ background: 'rgba(85,112,125,0.12)', color: '#55707D' }}
             >
               {escrowItems.length} Active
             </span>
@@ -261,13 +250,13 @@ export default function CustomerOverview() {
           ) : (
             <div className="space-y-4">
               {escrowItems.map((txn) => (
-                <div key={txn.id} className="border border-gray-100 rounded-xl p-4 space-y-3 hover:border-gray-200 transition-colors">
+                <div key={txn.id} className="bg-gray-50 rounded-3xl p-4 space-y-3 transition-colors">
                   <div className="flex items-center justify-between">
                     <div>
                       <p className="font-bold text-gray-900">{txn.vendor}</p>
                       <p className="text-xs text-gray-400">{txn.id}</p>
                     </div>
-                    <p className="font-black text-lg text-gray-900">${txn.amount.toFixed(2)}</p>
+                    <p className="font-display font-semibold text-lg text-gray-900">${txn.amount.toFixed(2)}</p>
                   </div>
                   <div className="flex items-center gap-2 text-xs text-gray-400">
                     <Shield className="w-3.5 h-3.5 text-yellow-500" />
@@ -276,8 +265,8 @@ export default function CustomerOverview() {
                   <div className="flex gap-2">
                     <Button
                       size="sm"
-                      className="flex-1 rounded-xl text-xs font-bold"
-                      style={{ background: '#0F6F5C' }}
+                      className="flex-1 text-xs font-bold"
+                      style={{ background: '#11656A' }}
                       onClick={() => handleConfirmDelivery(txn)}
                     >
                       Confirm Delivery
@@ -285,7 +274,7 @@ export default function CustomerOverview() {
                     <Button
                       size="sm"
                       variant="outline"
-                      className="flex-1 rounded-xl text-xs font-bold"
+                      className="flex-1 text-xs font-bold"
                       onClick={() => handleDispute(txn)}
                     >
                       Dispute
@@ -297,41 +286,15 @@ export default function CustomerOverview() {
           )}
 
           <div
-            className="mt-4 p-3 rounded-xl flex items-start gap-3"
-            style={{ background: 'rgba(199,162,70,0.08)', border: '1px solid rgba(199,162,70,0.2)' }}
+            className="mt-4 p-3 rounded-3xl flex items-start gap-3"
+            style={{ background: 'rgba(85,112,125,0.08)', border: '1px solid rgba(85,112,125,0.2)' }}
           >
-            <AlertCircle className="w-4 h-4 mt-0.5 flex-shrink-0" style={{ color: '#C7A246' }} />
+            <AlertCircle className="w-4 h-4 mt-0.5 flex-shrink-0" style={{ color: '#55707D' }} />
             <div className="text-xs">
-              <p className="font-bold mb-0.5" style={{ color: '#C7A246' }}>Escrow Protection Active</p>
+              <p className="font-bold mb-0.5" style={{ color: '#55707D' }}>Escrow Protection Active</p>
               <p className="text-gray-400">Your payment is held securely until you confirm receipt of goods.</p>
             </div>
           </div>
-        </div>
-      </div>
-
-      {/* Banner */}
-      <div className="rounded-2xl overflow-hidden relative" style={{ background: 'linear-gradient(135deg, #0a2e26, #0F6F5C)' }}>
-        <div className="absolute top-0 right-0 w-64 h-64 rounded-full blur-3xl opacity-20" style={{ background: '#C7A246' }} />
-        <div className="relative z-10 p-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
-          <div>
-            <span
-              className="inline-block text-[10px] font-bold tracking-widest uppercase px-3 py-1 rounded-full mb-3"
-              style={{ background: 'rgba(199,162,70,0.2)', color: '#C7A246' }}
-            >
-              Featured
-            </span>
-            <h3 className="text-xl font-black text-white mb-1">Discover Zimbabwe's Best Vendors</h3>
-            <p className="text-white/60 text-sm">Shop from verified local businesses across all 10 provinces</p>
-          </div>
-          <Link to="/customer/marketplace">
-            <Button
-              size="lg"
-              className="rounded-xl font-bold px-6 whitespace-nowrap flex-shrink-0"
-              style={{ background: 'linear-gradient(135deg, #C7A246, #e8c06a)', color: '#1a1a1a' }}
-            >
-              Explore Marketplace <ArrowRight className="w-4 h-4 ml-2" />
-            </Button>
-          </Link>
         </div>
       </div>
     </div>

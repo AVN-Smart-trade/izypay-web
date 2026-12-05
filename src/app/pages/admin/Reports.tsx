@@ -21,7 +21,7 @@ export default function Reports() {
       <div className="grid md:grid-cols-3 gap-6">
         <Card className="p-6 hover:shadow-lg transition-shadow cursor-pointer">
           <div className="flex items-center justify-between mb-4">
-            <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
+            <div className="w-12 h-12 bg-primary/10 rounded-2xl flex items-center justify-center">
               <FileText className="w-6 h-6 text-primary" />
             </div>
             <Download className="w-5 h-5 text-muted-foreground" />
@@ -33,7 +33,7 @@ export default function Reports() {
 
         <Card className="p-6 hover:shadow-lg transition-shadow cursor-pointer">
           <div className="flex items-center justify-between mb-4">
-            <div className="w-12 h-12 bg-success/10 rounded-lg flex items-center justify-center">
+            <div className="w-12 h-12 bg-success/10 rounded-2xl flex items-center justify-center">
               <TrendingUp className="w-6 h-6 text-success" />
             </div>
             <Download className="w-5 h-5 text-muted-foreground" />
@@ -45,7 +45,7 @@ export default function Reports() {
 
         <Card className="p-6 hover:shadow-lg transition-shadow cursor-pointer">
           <div className="flex items-center justify-between mb-4">
-            <div className="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center">
+            <div className="w-12 h-12 bg-accent/10 rounded-2xl flex items-center justify-center">
               <FileText className="w-6 h-6 text-accent" />
             </div>
             <Download className="w-5 h-5 text-muted-foreground" />
@@ -64,8 +64,8 @@ export default function Reports() {
             <XAxis dataKey="province" />
             <YAxis />
             <Tooltip />
-            <Bar dataKey="volume" fill="#006B3F" />
-            <Bar dataKey="vendors" fill="#F1C40F" />
+            <Bar dataKey="volume" fill="#11656A" />
+            <Bar dataKey="vendors" fill="#D39A3B" />
           </BarChart>
         </ResponsiveContainer>
       </Card>
@@ -73,17 +73,17 @@ export default function Reports() {
       <Card className="p-6">
         <h3 className="font-bold mb-6">Key Performance Indicators</h3>
         <div className="grid md:grid-cols-3 gap-6">
-          <div className="p-6 bg-muted/50 rounded-lg">
+          <div className="p-6 bg-muted/50 rounded-2xl">
             <p className="text-sm text-muted-foreground mb-2">Financial Inclusion Rate</p>
             <p className="text-4xl font-bold text-primary mb-2">{systemStats.financialInclusion}%</p>
             <p className="text-xs text-muted-foreground">Target: 80% by Dec 2025</p>
           </div>
-          <div className="p-6 bg-muted/50 rounded-lg">
+          <div className="p-6 bg-muted/50 rounded-2xl">
             <p className="text-sm text-muted-foreground mb-2">Women-Owned Businesses</p>
             <p className="text-4xl font-bold text-success mb-2">{systemStats.womenOwnedBusinesses}%</p>
             <p className="text-xs text-muted-foreground">+5% from last quarter</p>
           </div>
-          <div className="p-6 bg-muted/50 rounded-lg">
+          <div className="p-6 bg-muted/50 rounded-2xl">
             <p className="text-sm text-muted-foreground mb-2">Youth Participation</p>
             <p className="text-4xl font-bold text-accent mb-2">{systemStats.youthParticipation}%</p>
             <p className="text-xs text-muted-foreground">Ages 18-35</p>

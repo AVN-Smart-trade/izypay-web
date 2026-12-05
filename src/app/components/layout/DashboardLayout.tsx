@@ -1,20 +1,12 @@
-﻿import {
-    Bell,
-    ChevronRight,
-    LogOut,
-    Menu,
-    Search,
-    Sparkles
-} from 'lucide-react';
-import { ReactNode, useState } from 'react';
+﻿import { Bell, LogOut, Menu, MessageSquare, Search, X } from 'lucide-react';
+import { ReactNode, useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router';
 import { logout } from '../../api/auth';
+import { UsizoLogo, UsizoMark } from '../brand/Logo';
 import {
-    DropdownMenu,
-    DropdownMenuContent,
-    DropdownMenuItem,
-    DropdownMenuSeparator,
-    DropdownMenuTrigger,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuTrigger,
 } from '../../components/ui/dropdown-menu';
 
 interface DashboardLayoutProps {
@@ -26,205 +18,217 @@ interface DashboardLayoutProps {
 }
 
 const userTypeConfig = {
-  customer: { label: 'Customer Portal', accent: '#0F6F5C', badge: 'Customer' },
-  vendor:   { label: 'Vendor Portal',   accent: '#C7A246', badge: 'Vendor' },
-  agent:    { label: 'Agent Portal',    accent: '#12B76A', badge: 'Field Agent' },
-  admin:    { label: 'Admin Portal',    accent: '#0F6F5C', badge: 'Administrator' },
-  government: { label: 'Government Portal', accent: '#0F6F5C', badge: 'Gov. Observer' },
+  customer: { label: 'Customer portal', home: '/customer', intro: "Here's what's happening with your account today" },
+  vendor: { label: 'Vendor portal', home: '/vendor', intro: 'See how your shop is performing' },
+  agent: { label: 'Agent portal', home: '/agent', intro: 'Vendor onboarding and KYC in your territory' },
+  admin: { label: 'Admin portal', home: '/admin', intro: 'Platform activity and alerts at a glance' },
+  government: { label: 'Government portal', home: '/government', intro: 'Financial inclusion and digital commerce monitoring' },
 };
 
+const notifications = [
+  { title: 'Payment received', desc: '$25.50 from Tendai Moyo', time: '2m ago', dot: 'var(--brand-teal)' },
+  { title: 'New order placed', desc: 'Order #ORD-001235 pending', time: '1h ago', dot: 'var(--warning)' },
+  { title: 'KYC approved', desc: 'Your identity was verified', time: '3h ago', dot: 'var(--success)' },
+];
+
 function getInitials(name: string) {
-  return name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
+  return name.split(' ').map((n) => n[0]).join('').toUpperCase().slice(0, 2);
 }
 
-export default function DashboardLayout({ 
-  children, 
-  userType, 
+const roundButton =
+  'relative w-12 h-12 rounded-full bg-card flex items-center justify-center text-foreground shadow-[0_6px_20px_-10px_rgba(14,42,46,0.25)] hover:text-primary transition-colors flex-shrink-0';
+
+export default function DashboardLayout({
+  children,
+  userType,
   navigation,
-  userName = "Tendai Moyo",
-  userPhone = "+263 77 123 4567"
+  userName = 'Tendai Moyo',
+  userPhone = '+263 77 123 4567',
 }: DashboardLayoutProps) {
   const location = useLocation();
   const navigate = useNavigate();
-  const [sidebarOpen, setSidebarOpen] = useState(true);
+  // Only used below the lg breakpoint, where the rail becomes a drawer.
+  const [drawerOpen, setDrawerOpen] = useState(false);
   const cfg = userTypeConfig[userType];
+
+  useEffect(() => {
+    setDrawerOpen(false);
+  }, [location.pathname]);
 
   const handleLogout = async () => {
     await logout();
     navigate('/');
   };
 
+  const isHome = location.pathname === cfg.home;
+  const current = navigation.find((n) => n.path === location.pathname);
+  const supportPath = navigation.find((n) => n.label === 'Support')?.path;
+  const title = isHome ? `Hello, ${userName.split(' ')[0]}!` : current?.label ?? cfg.label;
+  const subtitle = isHome ? cfg.intro : cfg.label;
+
+  // Labels are hidden on the desktop rail until it is hovered or focused.
+  const labelClass = `whitespace-nowrap text-sm font-medium transition-opacity duration-200 ${
+    drawerOpen ? 'opacity-100' : 'opacity-0'
+  } lg:opacity-0 lg:group-hover/rail:opacity-100 lg:group-focus-within/rail:opacity-100`;
+
   return (
-    <div className="min-h-screen bg-[#f5f6fa] flex">
-      {/* â”€â”€ SIDEBAR â”€â”€ */}
-      <aside
-        className={`fixed left-0 top-0 h-full z-40 flex flex-col transition-all duration-300 ${sidebarOpen ? 'w-64' : 'w-0 overflow-hidden'}`}
-        style={{ background: 'linear-gradient(180deg, #0a2e26 0%, #0d3d30 60%, #0a2e26 100%)' }}
-      >
-        {/* Brand */}
-        <div className="px-5 py-5 border-b border-white/10 flex-shrink-0">
-          <Link to="/" className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
-              style={{ background: 'linear-gradient(135deg, #0F6F5C, #12B76A)' }}>
-              <span className="text-white font-black text-sm">AVN</span>
-            </div>
+    <div className="min-h-screen bg-background">
+      {/* Header */}
+      <header className="sticky top-0 z-30 h-[88px] lg:h-[104px] bg-background/85 backdrop-blur-md">
+        <div className="h-full flex items-center justify-between gap-4 px-4 lg:px-6">
+          <div className="flex items-center gap-4 min-w-0">
+            <button
+              aria-label="Open menu"
+              onClick={() => setDrawerOpen(true)}
+              className={`${roundButton} lg:hidden`}
+            >
+              <Menu className="w-5 h-5" />
+            </button>
+            <Link
+              to="/"
+              aria-label="Usizo Nexus home"
+              className="hidden lg:flex w-[72px] justify-center flex-shrink-0"
+            >
+              <UsizoMark className="h-11 w-auto" />
+            </Link>
             <div className="min-w-0">
-              <h1 className="font-black text-white text-base leading-none">AVN SmartTrade</h1>
-              <p className="text-[11px] font-medium mt-0.5" style={{ color: cfg.accent }}>{cfg.label}</p>
+              <h1 className="text-2xl lg:text-[2rem] font-semibold leading-tight truncate">{title}</h1>
+              <p className="text-sm lg:text-base text-muted-foreground truncate">{subtitle}</p>
             </div>
-          </Link>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <div className="relative hidden md:block">
+              <input
+                type="search"
+                placeholder="Search…"
+                aria-label="Search transactions, vendors and products"
+                className="w-64 xl:w-96 h-14 pl-6 pr-16 rounded-full bg-card text-sm placeholder:text-muted-foreground shadow-[0_6px_20px_-10px_rgba(14,42,46,0.25)] focus:outline-none focus:ring-2 focus:ring-primary/30"
+              />
+              <span className="absolute right-1.5 top-1.5 w-11 h-11 rounded-full bg-brand-deep text-white flex items-center justify-center pointer-events-none">
+                <Search className="w-4 h-4" />
+              </span>
+            </div>
+
+            {supportPath && (
+              <Link to={supportPath} aria-label="Support messages" className={`${roundButton} hidden sm:flex`}>
+                <MessageSquare className="w-5 h-5" />
+              </Link>
+            )}
+
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <button aria-label="Notifications" className={roundButton}>
+                  <Bell className="w-5 h-5" />
+                  <span className="absolute top-3 right-3 w-2.5 h-2.5 rounded-full bg-destructive ring-2 ring-card" />
+                </button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-80 rounded-3xl shadow-xl p-0 border-0">
+                <div className="px-5 py-4 border-b border-border flex items-center justify-between">
+                  <h4 className="font-display font-semibold">Notifications</h4>
+                  <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-primary/10 text-primary">3 new</span>
+                </div>
+                <div className="p-2">
+                  {notifications.map((n) => (
+                    <div
+                      key={n.title}
+                      className="flex gap-3 px-3 py-3 rounded-2xl hover:bg-muted cursor-pointer transition-colors"
+                    >
+                      <span className="w-1 h-9 rounded-full flex-shrink-0" style={{ background: n.dot }} />
+                      <div className="flex-1 min-w-0">
+                        <p className="text-sm font-semibold">{n.title}</p>
+                        <p className="text-xs text-muted-foreground">{n.desc}</p>
+                      </div>
+                      <span className="text-xs text-muted-foreground flex-shrink-0">{n.time}</span>
+                    </div>
+                  ))}
+                </div>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
+        </div>
+      </header>
+
+      {/* Drawer backdrop (below lg only) */}
+      {drawerOpen && (
+        <button
+          aria-label="Close menu"
+          onClick={() => setDrawerOpen(false)}
+          className="fixed inset-0 z-40 bg-brand-ink/40 backdrop-blur-[2px] lg:hidden"
+        />
+      )}
+
+      {/* Navigation rail: an icon pill on desktop that widens to show labels on hover */}
+      <aside
+        className={`group/rail peer fixed z-50 left-4 lg:left-6 top-4 lg:top-[104px] bottom-4 lg:bottom-6 flex flex-col bg-card rounded-[36px] overflow-hidden shadow-[0_12px_40px_-16px_rgba(14,42,46,0.3)] transition-[width,transform] duration-300 ease-out ${
+          drawerOpen ? 'w-64 translate-x-0' : 'w-64 -translate-x-[120%]'
+        } lg:translate-x-0 lg:w-[72px] lg:hover:w-64 lg:focus-within:w-64`}
+      >
+        <div className="lg:hidden flex items-center justify-between pl-5 pr-3 pt-4 pb-1">
+          <UsizoLogo size={11} />
+          <button
+            aria-label="Close menu"
+            onClick={() => setDrawerOpen(false)}
+            className="w-9 h-9 rounded-full flex items-center justify-center text-muted-foreground hover:bg-muted"
+          >
+            <X className="w-4 h-4" />
+          </button>
         </div>
 
-        {/* Nav badge */}
-        <div className="px-5 pt-4 pb-2 flex-shrink-0">
-          <span className="inline-flex items-center gap-1.5 text-[10px] font-bold tracking-widest uppercase px-3 py-1 rounded-full"
-            style={{ background: 'rgba(255,255,255,0.08)', color: 'rgba(255,255,255,0.5)' }}>
-            <Sparkles className="w-2.5 h-2.5" /> {cfg.badge}
-          </span>
-        </div>
-
-        {/* Nav items */}
-        <nav className="flex-1 overflow-y-auto px-3 py-2 space-y-0.5 scrollbar-thin">
+        <nav className="flex-1 overflow-y-auto overflow-x-hidden p-3 space-y-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {navigation.map((item) => {
             const Icon = item.icon;
             const isActive = location.pathname === item.path;
             return (
-              <Link key={item.path} to={item.path}>
-                <div className={`flex items-center gap-3 px-3 py-2.5 rounded-xl cursor-pointer transition-all duration-200 group ${
-                  isActive
-                    ? 'text-white shadow-lg'
-                    : 'text-white/50 hover:text-white hover:bg-white/8'
+              <Link
+                key={item.path}
+                to={item.path}
+                title={item.label}
+                aria-current={isActive ? 'page' : undefined}
+                className={`flex items-center gap-3 rounded-full transition-colors ${
+                  isActive ? 'text-foreground' : 'text-muted-foreground hover:bg-muted hover:text-foreground'
                 }`}
-                  style={isActive ? { background: `linear-gradient(135deg, ${cfg.accent}cc, ${cfg.accent}88)` } : {}}>
-                  <Icon className={`w-4 h-4 flex-shrink-0 transition-transform group-hover:scale-110 ${isActive ? 'text-white' : ''}`} />
-                  <span className="text-sm font-medium flex-1 truncate">{item.label}</span>
-                  {isActive && <ChevronRight className="w-3 h-3 opacity-70 flex-shrink-0" />}
-                </div>
+              >
+                <span
+                  className={`w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0 transition-colors ${
+                    isActive ? 'bg-brand-deep text-white' : ''
+                  }`}
+                >
+                  <Icon className="w-5 h-5" />
+                </span>
+                <span className={`${labelClass} ${isActive ? 'font-semibold' : ''}`}>{item.label}</span>
               </Link>
             );
           })}
         </nav>
 
-        {/* User footer */}
-        <div className="px-4 py-4 border-t border-white/10 flex-shrink-0"
-          style={{ background: 'rgba(0,0,0,0.2)' }}>
-          <div className="flex items-center gap-3 mb-3">
-            <div className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 font-black text-sm text-white"
-              style={{ background: `linear-gradient(135deg, ${cfg.accent}, ${cfg.accent}99)` }}>
-              {getInitials(userName)}
-            </div>
-            <div className="flex-1 min-w-0">
-              <p className="font-semibold text-white text-sm truncate">{userName}</p>
-              <p className="text-[11px] truncate" style={{ color: 'rgba(255,255,255,0.45)' }}>{userPhone}</p>
-            </div>
-          </div>
-          <button onClick={handleLogout}
-            className="w-full flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-medium transition-colors hover:bg-white/10 text-white/50 hover:text-white">
-            <LogOut className="w-4 h-4" />
-            Sign Out
+        <div className="p-3 space-y-1 border-t border-border flex-shrink-0">
+          <button
+            onClick={handleLogout}
+            title="Sign out"
+            className="w-full flex items-center gap-3 rounded-full text-muted-foreground hover:bg-muted hover:text-foreground transition-colors"
+          >
+            <span className="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0">
+              <LogOut className="w-5 h-5" />
+            </span>
+            <span className={labelClass}>Sign out</span>
           </button>
+          <div className="flex items-center gap-3">
+            <span className="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0 font-display font-bold text-sm bg-primary text-primary-foreground">
+              {getInitials(userName)}
+            </span>
+            <span className={`${labelClass} min-w-0`}>
+              <span className="block font-semibold text-foreground truncate">{userName}</span>
+              <span className="block text-xs text-muted-foreground truncate">{userPhone}</span>
+            </span>
+          </div>
         </div>
       </aside>
 
-      {/* â”€â”€ MAIN â”€â”€ */}
-      <div className={`flex-1 flex flex-col min-h-screen transition-all duration-300 ${sidebarOpen ? 'ml-64' : 'ml-0'}`}>
-        {/* Top Header */}
-        <header className="sticky top-0 z-30 bg-white border-b border-gray-100 shadow-sm">
-          <div className="flex items-center justify-between px-6 py-3">
-            <div className="flex items-center gap-4">
-              <button
-                onClick={() => setSidebarOpen(!sidebarOpen)}
-                className="w-9 h-9 rounded-xl flex items-center justify-center text-gray-500 hover:bg-gray-100 transition-colors">
-                <Menu className="w-5 h-5" />
-              </button>
-
-              <div className="relative hidden md:block">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
-                <input
-                  type="search"
-                  placeholder="Search transactions, vendors, products..."
-                  className="w-80 pl-9 pr-4 py-2 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:border-transparent transition-all"
-                  style={{ '--tw-ring-color': cfg.accent } as React.CSSProperties}
-                />
-              </div>
-            </div>
-
-            <div className="flex items-center gap-2">
-              {/* Notifications */}
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <button className="relative w-9 h-9 rounded-xl flex items-center justify-center text-gray-500 hover:bg-gray-100 transition-colors">
-                    <Bell className="w-5 h-5" />
-                    <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full" style={{ background: '#D92D20' }} />
-                  </button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="w-80 rounded-2xl shadow-2xl border-gray-100 p-0">
-                  <div className="px-5 py-4 border-b border-gray-100">
-                    <div className="flex items-center justify-between">
-                      <h4 className="font-bold text-gray-900">Notifications</h4>
-                      <span className="text-xs font-bold px-2 py-0.5 rounded-full text-white" style={{ background: cfg.accent }}>3 new</span>
-                    </div>
-                  </div>
-                  <div className="p-3 space-y-1">
-                    {[
-                      { title: 'Payment received', desc: '$25.50 from Tendai Moyo', time: '2m ago', dot: cfg.accent },
-                      { title: 'New order placed', desc: 'Order #ORD-001235 pending', time: '1h ago', dot: '#C7A246' },
-                      { title: 'KYC approved', desc: 'Your identity was verified', time: '3h ago', dot: '#12B76A' },
-                    ].map((n, i) => (
-                      <div key={i} className="flex gap-3 px-3 py-3 rounded-xl hover:bg-gray-50 cursor-pointer transition-colors">
-                        <div className="w-2 h-2 rounded-full mt-1.5 flex-shrink-0" style={{ background: n.dot }} />
-                        <div className="flex-1 min-w-0">
-                          <p className="text-sm font-semibold text-gray-900">{n.title}</p>
-                          <p className="text-xs text-gray-400">{n.desc}</p>
-                        </div>
-                        <span className="text-[10px] text-gray-400 flex-shrink-0 mt-0.5">{n.time}</span>
-                      </div>
-                    ))}
-                  </div>
-                </DropdownMenuContent>
-              </DropdownMenu>
-
-              {/* User menu */}
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <button className="flex items-center gap-2.5 pl-2 pr-3 py-1.5 rounded-xl hover:bg-gray-100 transition-colors">
-                    <div className="w-8 h-8 rounded-lg flex items-center justify-center text-xs font-black text-white flex-shrink-0"
-                      style={{ background: `linear-gradient(135deg, ${cfg.accent}, ${cfg.accent}99)` }}>
-                      {getInitials(userName)}
-                    </div>
-                    <div className="hidden sm:block text-left">
-                      <p className="text-sm font-semibold text-gray-900 leading-none">{userName.split(' ')[0]}</p>
-                      <p className="text-[10px] text-gray-400 mt-0.5 capitalize">{cfg.badge}</p>
-                    </div>
-                  </button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="w-56 rounded-2xl shadow-2xl border-gray-100">
-                  <div className="px-4 py-3 border-b border-gray-100">
-                    <p className="font-bold text-gray-900">{userName}</p>
-                    <p className="text-xs text-gray-400">{userPhone}</p>
-                  </div>
-                  <div className="p-1.5">
-                    <DropdownMenuItem className="rounded-xl cursor-pointer">Profile Settings</DropdownMenuItem>
-                    <DropdownMenuItem className="rounded-xl cursor-pointer">Security</DropdownMenuItem>
-                    <DropdownMenuItem className="rounded-xl cursor-pointer">Help & Support</DropdownMenuItem>
-                  </div>
-                  <DropdownMenuSeparator />
-                  <div className="p-1.5">
-                    <DropdownMenuItem onClick={handleLogout} className="rounded-xl cursor-pointer text-red-500 focus:text-red-500 focus:bg-red-50">
-                      <LogOut className="w-4 h-4 mr-2" /> Sign Out
-                    </DropdownMenuItem>
-                  </div>
-                </DropdownMenuContent>
-              </DropdownMenu>
-            </div>
-          </div>
-        </header>
-
-        {/* Page Content */}
-        <main className="flex-1 p-6">
-          {children}
-        </main>
-      </div>
+      {/* Page content: slides right to make room when the rail widens */}
+      <main className="px-4 lg:pl-[120px] lg:pr-6 pb-8 transition-[padding] duration-300 ease-out lg:peer-hover:pl-[304px] lg:peer-focus-within:pl-[304px]">
+        {children}
+      </main>
     </div>
   );
 }
