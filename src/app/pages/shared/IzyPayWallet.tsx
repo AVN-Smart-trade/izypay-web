@@ -6,10 +6,13 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '../../components/ui/ta
 import { Separator } from '../../components/ui/separator';
 import { 
   Wallet, ArrowUpRight, ArrowDownLeft, Plus, Send, Download, 
-  TrendingUp, Shield, Eye, EyeOff, RefreshCw, DollarSign, Landmark
+  TrendingUp, Shield, Eye, EyeOff, RefreshCw, DollarSign, Landmark,
+  ReceiptText, PiggyBank, ShieldCheck
 } from 'lucide-react';
 import { walletBalances, walletTransactions, trustScore } from '../../lib/wallet-barter-data';
 import { Link } from 'react-router';
+import CurrencyCard from '../../components/dashboard/CurrencyCard';
+import ActionTiles from '../../components/dashboard/ActionTiles';
 import { toast } from 'sonner';
 import { useAuth } from '../../context/AuthContext';
 import { getWallets, WalletResponse } from '../../api/wallet';
@@ -60,6 +63,8 @@ export default function IzyPayWallet() {
     }
   };
 
+  const holderName = [user?.firstName, user?.lastName].filter(Boolean).join(' ') || user?.login || 'Guest';
+
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
@@ -108,93 +113,61 @@ export default function IzyPayWallet() {
       </Card>
 
       {/* Multi-Currency Balances */}
-      <div className="grid md:grid-cols-3 gap-6">
+      <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
         {walletConfig.map((cfg, idx) => {
           const w = walletData[cfg.currency] || { balance: 0, reservedBalance: 0 };
+          const fmt = (n: number) =>
+            `${cfg.symbol} ${n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
           return (
-            <Card key={idx} className="p-6 relative overflow-hidden">
-              <div className="absolute top-4 right-4 text-4xl opacity-20">
-                {cfg.flag}
-              </div>
-              <div className="relative z-10">
-                <div className="flex items-center justify-between mb-4">
-                  <h3 className="font-medium text-muted-foreground">{cfg.currency}</h3>
-                  {idx === 0 && (
-                    <Button 
-                      variant="ghost" 
-                      size="sm"
-                      onClick={() => setBalanceVisible(!balanceVisible)}
-                    >
-                      {balanceVisible ? <Eye className="w-4 h-4" /> : <EyeOff className="w-4 h-4" />}
-                    </Button>
-                  )}
-                </div>
-                
-                <p className="text-3xl font-bold mb-2">
-                  {balanceVisible ? (
-                    `${cfg.symbol} ${w.balance.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
-                  ) : (
-                    '****.**'
-                  )}
-                </p>
-                
-                <div className="flex items-center justify-between text-sm">
-                  <div>
-                    <p className="text-muted-foreground">Available</p>
-                    <p className="font-medium">
-                      {balanceVisible ? `${cfg.symbol} ${w.balance.toFixed(2)}` : '****.**'}
-                    </p>
-                  </div>
-                  {w.reservedBalance > 0 && (
-                    <div>
-                      <p className="text-muted-foreground">Escrow</p>
-                      <p className="font-medium text-secondary">
-                        {balanceVisible ? `${cfg.symbol} ${w.reservedBalance.toFixed(2)}` : '****.**'}
-                      </p>
-                    </div>
-                  )}
-                </div>
-
-                {cfg.description && (
-                  <p className="text-xs text-muted-foreground mt-2">{cfg.description}</p>
-                )}
-              </div>
-            </Card>
+            <CurrencyCard
+              key={cfg.currency}
+              currency={cfg.currency}
+              balance={fmt(w.balance)}
+              holder={holderName}
+              caption={cfg.description}
+              finish={idx % 2 === 0 ? 'silver' : 'teal'}
+              hidden={!balanceVisible}
+              onToggleHidden={() => setBalanceVisible(!balanceVisible)}
+              details={[
+                { label: 'Available', value: fmt(w.balance) },
+                ...(w.reservedBalance > 0 ? [{ label: 'Escrow', value: fmt(w.reservedBalance) }] : []),
+              ]}
+            />
           );
         })}
       </div>
 
-      {/* Quick Actions */}
-      <Card className="p-6">
-        <h3 className="font-bold mb-4">Quick Actions</h3>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          <Link to="p2p-transfer">
-            <Button variant="outline" className="w-full h-auto py-4 flex flex-col gap-2">
-              <Send className="w-6 h-6 text-primary" />
-              <span className="text-sm">Send Money</span>
-            </Button>
-          </Link>
-          <Button variant="outline" className="w-full h-auto py-4 flex flex-col gap-2" onClick={() => toast.info('Share your IzyPay ID: izypay://tendai.moyo to receive money')}>
-            <Download className="w-6 h-6 text-success" />
-            <span className="text-sm">Receive</span>
-          </Button>
-          <Button variant="outline" className="w-full h-auto py-4 flex flex-col gap-2" onClick={() => toast.info('Top Up: add funds via bank transfer or mobile money')}>
-            <Plus className="w-6 h-6 text-secondary" />
-            <span className="text-sm">Top Up</span>
-          </Button>
-          <Button variant="outline" className="w-full h-auto py-4 flex flex-col gap-2" onClick={() => toast.info('Withdraw to your linked bank account')}>
-            <Landmark className="w-6 h-6 text-primary" />
-            <span className="text-sm">Withdraw</span>
-          </Button>
-        </div>
-      </Card>
+{/* Quick Actions */}
+      <ActionTiles
+        actions={[
+          { title: 'Send money', text: 'Transfer funds quickly', icon: <Send className="w-6 h-6" />, to: '../p2p-transfer' },
+          {
+            title: 'Receive money',
+            text: 'Get money from others',
+            icon: <Download className="w-6 h-6" />,
+            onClick: () => toast.info('Share your IzyPay ID: izypay://tendai.moyo to receive money'),
+          },
+          {
+            title: 'Top up',
+            text: 'Add funds to your wallet',
+            icon: <Plus className="w-6 h-6" />,
+            onClick: () => toast.info('Top Up: add funds via bank transfer or mobile money'),
+          },
+          {
+            title: 'Withdraw',
+            text: 'Access your funds',
+            icon: <Landmark className="w-6 h-6" />,
+            onClick: () => toast.info('Withdraw to your linked bank account'),
+          },
+        ]}
+      />
 
-      {/* Wallet Tabs */}
+{/* Wallet Tabs */}
       <Tabs defaultValue="transactions" className="space-y-6">
         <TabsList className="grid w-full grid-cols-3">
-          <TabsTrigger value="transactions">Transactions</TabsTrigger>
-          <TabsTrigger value="savings">Savings</TabsTrigger>
-          <TabsTrigger value="trust">Trust Score</TabsTrigger>
+          <TabsTrigger value="transactions"><ReceiptText /> Transactions</TabsTrigger>
+          <TabsTrigger value="savings"><PiggyBank /> Savings</TabsTrigger>
+          <TabsTrigger value="trust"><ShieldCheck /> Trust Score</TabsTrigger>
         </TabsList>
 
         {/* Transactions Tab */}

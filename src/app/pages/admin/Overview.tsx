@@ -82,7 +82,7 @@ export default function AdminOverview() {
                 <span className="font-semibold text-sm text-gray-900">Suspicious transaction pattern</span>
                 <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-red-100 text-red-600">High</span>
               </div>
-              <p className="text-xs text-gray-400">TXN-2025-001240 Â· Multiple small transactions</p>
+              <p className="text-xs text-gray-400">TXN-2025-001240 · Multiple small transactions</p>
               <Button size="sm" variant="outline" className="mt-3 text-xs font-bold">Investigate</Button>
             </div>
           </div>
