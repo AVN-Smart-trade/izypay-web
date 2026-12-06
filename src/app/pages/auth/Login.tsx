@@ -14,9 +14,7 @@ export default function Login() {
   const [password, setPassword] = useState('');
   const [rememberMe, setRememberMe] = useState(true);
   const [submitting, setSubmitting] = useState(false);
-  // TODO(auth): temporary. While login is unwired there is no account to read a role from,
-  // so the portal is chosen here. Remove this picker when the login call is restored.
-  const [portal, setPortal] = useState(() => sessionStorage.getItem('demoPortal') || '/customer');
+  const { refreshUser } = useAuth();
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -24,9 +22,9 @@ export default function Login() {
 
     try {
       setSubmitting(true);
-      // TODO(auth): login is temporarily unwired from the backend. Restore this call to re-enable it:
-      // await login({ username: username.trim(), password, rememberMe });
-      sessionStorage.setItem('demoPortal', portal);
+      await login({ username: username.trim(), password, rememberMe });
+      const account = await refreshUser();
+      if (!account) throw new Error('Signed in, but your account could not be loaded. Please try again.');
       toast.success('Login successful');
       navigate('/biometric');
     } catch (err: any) {
@@ -105,6 +103,16 @@ export default function Login() {
         >
           {submitting ? 'Signing in…' : 'Sign in'}
         </Button>
+
+        {import.meta.env.DEV && (
+          <details className="rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-white/70">
+            <summary className="cursor-pointer font-medium text-white/80">Demo accounts</summary>
+            <ul className="mt-2 space-y-1">
+              <li><b>customer</b>, <b>vendor</b>, <b>agent</b>, <b>government</b>: password <code>Usizo@2026</code></li>
+              <li><b>admin</b>: password <code>admin</code></li>
+            </ul>
+          </details>
+        )}
       </form>
     </AuthShell>
   );

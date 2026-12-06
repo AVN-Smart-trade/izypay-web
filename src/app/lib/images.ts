@@ -15,17 +15,24 @@ export interface PhotoSource {
 }
 
 export const PHOTOS = {
-  /** A shopkeeper behind her counter. */
-  shopkeeper: { src: '/images/zim-shopkeeper.jpg', fallback: ABOUT_IMAGE },
-  /** A market trader paying and getting paid by phone. */
-  marketVendor: { src: '/images/zim-market-vendor.jpg', fallback: ABOUT_IMAGE },
-  /** Two traders checking a mobile payment at a stall. */
-  tradersAtStall: { src: '/images/zim-traders-stall.jpg', fallback: HERO_IMAGE },
+  /** Sweet potato and onion stall, Mbare market, Harare. */
+  shopkeeper: { src: '/images/mbare-sweet-potatoes.jpg', fallback: ABOUT_IMAGE },
+  /** Women selling spices, Mbare market, Harare. */
+  marketVendor: { src: '/images/mbare-spice-sellers.jpg', fallback: ABOUT_IMAGE },
+  /** A street vendor in Harare. */
+  tradersAtStall: { src: '/images/harare-street-vendor.jpg', fallback: HERO_IMAGE },
   /** The Harare skyline. */
   harare: { src: '/images/harare-skyline.jpg', fallback: HERO_IMAGE },
 } satisfies Record<string, PhotoSource>;
 
 export type PhotoName = keyof typeof PHOTOS;
+
+/** Credits the licences require (see public/images/CREDITS.md). Shown wherever the photo is the main background. */
+export const PHOTO_CREDITS: Partial<Record<PhotoName, string>> = {
+  shopkeeper: 'Photo: Shack Dwellers International, CC BY 2.0',
+  marketVendor: 'Photo: Shack Dwellers International, CC BY 2.0',
+  tradersAtStall: 'Photo: Ben Chanz Chanditeya, CC BY-SA 4.0',
+};
 
 /** Which photo each portal's home banner uses. */
 export const PORTAL_PHOTO: Record<string, PhotoName> = {

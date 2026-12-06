@@ -67,7 +67,7 @@ const portals = [
   { icon: ShoppingBasket, title: 'Customers', path: '/customer', desc: 'Shop the marketplace, join group deals and pay by QR.' },
   { icon: Store, title: 'Vendors', path: '/vendor', desc: 'Run a storefront, manage orders and buy from suppliers.' },
   { icon: Bike, title: 'Field agents', path: '/agent', desc: 'Onboard vendors, manage a territory and track commission.' },
-  { icon: Landmark, title: 'Government', path: '/government', desc: 'Monitor activity, review alerts and download reports.' },
+  { icon: Landmark, title: 'Econet', path: '/government', desc: 'Monitor activity, review alerts and download reports.' },
 ];
 
 const stats = [

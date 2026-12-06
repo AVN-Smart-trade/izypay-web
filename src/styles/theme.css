@@ -328,3 +328,25 @@
     animation: none;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Auth screens: light theme. The pages were written white-on-dark; these rules
+   flip only the exact utility classes they use, and only inside .auth-light.
+   --------------------------------------------------------------------------- */
+.auth-light .text-white { color: #12343A; }
+.auth-light .text-white\/80,
+.auth-light .text-white\/70 { color: #2B4A50; }
+.auth-light .text-white\/65,
+.auth-light .text-white\/60,
+.auth-light .text-white\/55 { color: #4A6369; }
+.auth-light .text-white\/40,
+.auth-light .text-white\/30 { color: #7A8E92; }
+.auth-light .text-\[\#8ADAD4\] { color: #11656A; }
+.auth-light .border-white\/10,
+.auth-light .border-white\/15 { border-color: rgba(10, 58, 62, 0.15); }
+.auth-light .bg-white\/\[0\.04\],
+.auth-light .bg-white\/\[0\.06\],
+.auth-light .bg-white\/\[0\.07\],
+.auth-light .bg-white\/\[0\.08\] { background-color: rgba(255, 255, 255, 0.7); }
+.auth-light summary { color: #2B4A50; }
+.auth-light input[type='checkbox'] { accent-color: #11656A; }

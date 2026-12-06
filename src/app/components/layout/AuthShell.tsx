@@ -2,7 +2,7 @@ import { ArrowLeft, Eye, EyeOff, type LucideIcon } from 'lucide-react';
 import { useMemo, useState, type ComponentProps, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { UsizoMark } from '../brand/Logo';
-import { PHOTOS, type PhotoName } from '../../lib/images';
+import { PHOTOS, PHOTO_CREDITS, type PhotoName } from '../../lib/images';
 import { NamedPhoto } from '../ui/photo';
 import { Input } from '../ui/input';
 import { cn } from '../ui/utils';
@@ -118,12 +118,12 @@ export function AuthInput({ icon: Icon, type, className, ...props }: AuthInputPr
   return (
     <div className="relative">
       {Icon && (
-        <Icon className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-white/55 pointer-events-none" />
+        <Icon className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-foreground/55 pointer-events-none" />
       )}
       <Input
         type={isPassword && visible ? 'text' : type}
         className={cn(
-          'h-12 rounded-xl border-white/10 bg-white/[0.08] text-white placeholder:text-white/45 focus-visible:border-[#7FD0CB] focus-visible:ring-[#7FD0CB]/25',
+          'h-12 rounded-xl border-black/10 bg-white/80 text-foreground placeholder:text-foreground/45 focus-visible:border-[#11656A] focus-visible:ring-[#11656A]/20',
           Icon && 'pl-11',
           isPassword && 'pr-12',
           className,
@@ -136,7 +136,7 @@ export function AuthInput({ icon: Icon, type, className, ...props }: AuthInputPr
           onClick={() => setVisible((v) => !v)}
           aria-label={visible ? 'Hide password' : 'Show password'}
           aria-pressed={visible}
-          className="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-lg flex items-center justify-center text-white/55 hover:text-white hover:bg-white/10 transition-colors"
+          className="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-lg flex items-center justify-center text-foreground/55 hover:text-foreground hover:bg-black/5 transition-colors"
         >
           {visible ? <Eye className="w-4 h-4" /> : <EyeOff className="w-4 h-4" />}
         </button>
@@ -163,11 +163,11 @@ export default function AuthShell({
   const backClass = 'inline-flex items-center gap-2 text-sm text-white/60 hover:text-white transition-colors';
 
   return (
-    // "dark" switches every themed control inside to the dark palette.
-    <div className="dark relative min-h-screen overflow-hidden text-foreground bg-[radial-gradient(120%_80%_at_50%_0%,#0C4347_0%,#06262A_45%,#031517_100%)]">
-      {/* Real photograph, tinted with the same teal so the card and globe stay legible */}
-      <NamedPhoto photo={PHOTOS[photo]} className="absolute inset-0 h-full w-full object-cover opacity-45 mix-blend-luminosity" />
-      <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgba(6,38,42,0.55)_0%,rgba(6,38,42,0.78)_55%,rgba(3,21,23,0.95)_100%)]" />
+    // "auth-light" flips the white-on-dark text used by the individual auth pages (see styles/theme.css).
+    <div className="auth-light relative min-h-screen overflow-hidden bg-white text-foreground">
+      {/* Real photograph in its natural colours, under a white veil so the dark text stays readable */}
+      <NamedPhoto photo={PHOTOS[photo]} className="absolute inset-0 h-full w-full object-cover" />
+      <div aria-hidden="true" className="absolute inset-0 bg-white/65" />
       <NetworkGlobe />
 
       <div className="relative z-10 min-h-screen flex flex-col px-4 sm:px-8 py-6">
@@ -194,13 +194,13 @@ export default function AuthShell({
               aria-label="Usizo Nexus home"
               className="absolute left-1/2 -translate-x-1/2 -top-11 z-10 drop-shadow-[0_10px_24px_rgba(63,169,165,0.45)]"
             >
-              <UsizoMark animated barColor="#DFF5F3" className="h-[88px] w-auto" />
+              <UsizoMark animated barColor="#11656A" className="h-[88px] w-auto" />
             </Link>
 
-            <div className="relative overflow-hidden rounded-[32px] border border-white/10 bg-[#0A3A3E]/55 backdrop-blur-xl shadow-[0_40px_120px_-30px_rgba(0,0,0,0.75)] px-6 sm:px-10 pt-20 pb-9">
+            <div className="relative overflow-hidden rounded-[32px] border border-white/70 bg-white/75 backdrop-blur-xl shadow-[0_40px_120px_-40px_rgba(10,58,62,0.45)] px-6 sm:px-10 pt-20 pb-9">
               <div
                 aria-hidden="true"
-                className="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-[#2FA39F]/30 blur-3xl pointer-events-none"
+                className="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-white/60 blur-3xl pointer-events-none"
               />
 
               <div className="relative">
@@ -219,7 +219,10 @@ export default function AuthShell({
           </div>
         </div>
 
-        <p className="text-center text-xs text-white/40">Protected by SentryID biometric verification</p>
+        <div className="text-center text-xs text-white/40 space-y-1">
+          <p>Protected by SentryID biometric verification</p>
+          {PHOTO_CREDITS[photo] && <p className="text-[11px] text-white/30">{PHOTO_CREDITS[photo]}</p>}
+        </div>
       </div>
     </div>
   );
