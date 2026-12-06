@@ -73,14 +73,18 @@ export default function CustomerOverview() {
     }
   }, [user]);
 
+  // Show a dash until the wallet has loaded, instead of a misleading $0.00.
+  const walletReady = Object.keys(walletData).length > 0;
   const usdWallet = walletData['USD'] || { balance: 0, reservedBalance: 0 };
   const zigWallet = walletData['ZIG'] || { balance: 0, reservedBalance: 0 };
+  const usd = (n: number) => (walletReady ? `$${Number(n).toFixed(2)}` : '—');
+  const zig = (n: number) => (walletReady ? `ZiG ${Number(n).toFixed(2)}` : 'Loading…');
 
   const statCards = [
     {
       label: 'Wallet Balance',
-      value: `$${usdWallet.balance.toFixed(2)}`,
-      sub: `ZiG ${zigWallet.balance.toFixed(2)}`,
+      value: usd(usdWallet.balance),
+      sub: zig(zigWallet.balance),
       badge: 'Active',
       icon: <Wallet className="w-6 h-6" />,
       gradient: 'linear-gradient(135deg, #11656A, #2FA39F)',
@@ -103,7 +107,7 @@ export default function CustomerOverview() {
     },
     {
       label: 'Escrow Balance',
-      value: `$${(usdWallet.reservedBalance || 0).toFixed(2)}`,
+      value: usd(usdWallet.reservedBalance || 0),
       sub: 'Protected funds',
       badge: 'Protected',
       icon: <Shield className="w-6 h-6" />,
@@ -156,8 +160,8 @@ export default function CustomerOverview() {
       <BentoIntro
         stat={{
           label: 'Wallet balance',
-          value: `$${usdWallet.balance.toFixed(2)}`,
-          note: `ZiG ${zigWallet.balance.toFixed(2)}`,
+          value: usd(usdWallet.balance),
+          note: zig(zigWallet.balance),
           icon: <Wallet className="w-5 h-5" />,
         }}
         title="IzyPay Wallet"

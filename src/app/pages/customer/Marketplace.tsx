@@ -295,6 +295,10 @@ export default function Marketplace() {
         )}
       </div>
 
+      <p className="text-center text-xs text-muted-foreground">
+        Product photos: Wikimedia Commons contributors (CC0, public domain, CC BY and CC BY-SA). Credits in /images/products/CREDITS.md
+      </p>
+
       {/* Load More */}
       <div className="text-center">
         <Button variant="outline" size="lg" onClick={() => toast.info('Loading more products...')}>

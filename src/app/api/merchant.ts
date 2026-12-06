@@ -1,4 +1,4 @@
-import { productPlaceholder } from '../lib/images';
+import { productPhoto, productPlaceholder } from '../lib/images';
 import { serviceRequest } from './gateway';
 
 /** Product as the pages use it. Built from the merchant-service catalogue (see mapOffer / mapInventory). */
@@ -91,7 +91,7 @@ function mapOffer(o: BackendOffer): InventoryResponse {
     category: o.category ?? 'Other',
     brand: o.brand ?? undefined,
     sizeLabel: o.sizeLabel ?? undefined,
-    imageUrl: o.imageUrl || productPlaceholder(`inv-${o.inventoryId}`),
+    imageUrl: productPhoto(o.productName) ?? o.imageUrl ?? productPlaceholder(`inv-${o.inventoryId}`),
   };
 }
 
@@ -109,7 +109,7 @@ function mapInventory(i: BackendInventory): InventoryResponse {
     category: i.category ?? 'Other',
     brand: i.brand ?? undefined,
     sizeLabel: i.sizeLabel ?? undefined,
-    imageUrl: i.imageUrl || productPlaceholder(`inv-${i.id}`),
+    imageUrl: productPhoto(i.productName) ?? i.imageUrl ?? productPlaceholder(`inv-${i.id}`),
   };
 }
 

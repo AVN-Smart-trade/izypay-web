@@ -47,3 +47,44 @@ export const PORTAL_PHOTO: Record<string, PhotoName> = {
 export function productPlaceholder(seed: string | number, w = 600, h = 450): string {
   return `https://picsum.photos/seed/${encodeURIComponent(String(seed))}/${w}/${h}`;
 }
+
+/**
+ * Product photographs in public/images/products (credits: public/images/products/CREDITS.md).
+ * Matched on words in the product name, first rule wins, so order matters
+ * ("sugar beans" must be tested before "sugar").
+ */
+const PRODUCT_PHOTO_RULES: Array<[RegExp, string]> = [
+  [/sugar beans|\bbeans?\b/, 'beans'],
+  [/green maize|maize cobs?|mealies? cobs?|sweet ?corn/, 'green-maize'],
+  [/maize meal|mealie|cornmeal|\bsadza\b/, 'maize-meal'],
+  [/tomato/, 'tomatoes'],
+  [/onion/, 'onions'],
+  [/cabbage/, 'cabbage'],
+  [/carrot/, 'carrots'],
+  [/butternut|squash|pumpkin/, 'butternut'],
+  [/\brice\b/, 'rice'],
+  [/cooking oil|vegetable oil|sunflower oil|\boil\b/, 'cooking-oil'],
+  [/\bsugar\b/, 'sugar'],
+  [/\bsalt\b/, 'salt'],
+  [/flour/, 'flour'],
+  [/groundnut|peanut|nyimo/, 'groundnuts'],
+  [/solar|lantern/, 'solar-lantern'],
+  [/power ?bank/, 'power-bank'],
+  [/charger/, 'phone-charger'],
+  [/usb|cable/, 'usb-cable'],
+  [/\bled\b|bulb/, 'led-bulbs'],
+  [/ear ?phones?|ear ?buds?|headphones?/, 'earphones'],
+  [/laundry soap|soap bar|\bsoap\b/, 'laundry-soap'],
+  [/washing powder|detergent/, 'washing-powder'],
+  [/\btea\b/, 'tea-bags'],
+  [/margarine|spread/, 'margarine'],
+];
+
+/** The matching product photograph for a product name, or null when there is no suitable one. */
+export function productPhoto(name: string): string | null {
+  const n = name.toLowerCase();
+  for (const [re, slug] of PRODUCT_PHOTO_RULES) {
+    if (re.test(n)) return `/images/products/${slug}.jpg`;
+  }
+  return null;
+}
