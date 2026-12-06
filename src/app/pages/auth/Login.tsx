@@ -139,6 +139,7 @@ export default function Login() {
               </button>
             ))}
           </div>
+          <p className="text-[11px] text-foreground/45">Role images are crops of Zimbabwean market and Harare photos (credits in /images/avatars/CREDITS.md).</p>
         </div>
       </form>
     </AuthShell>
