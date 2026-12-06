@@ -1,3 +1,5 @@
+import { stopDemo } from '../demo/demoSession';
+
 const LOCAL_KEY = 'izypay.jwt.local';
 const SESSION_KEY = 'izypay.jwt.session';
 
@@ -15,6 +17,7 @@ export function setToken(token: string, rememberMe: boolean): void {
 }
 
 export function clearToken(): void {
+  stopDemo();
   localStorage.removeItem(LOCAL_KEY);
   sessionStorage.removeItem(SESSION_KEY);
 }

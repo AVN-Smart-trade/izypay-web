@@ -2,9 +2,11 @@ import { Bell, LogOut, Menu, MessageSquare, Search, X } from 'lucide-react';
 import { ReactNode, useEffect, useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate } from 'react-router';
 import { useAuth } from '../../context/AuthContext';
+import { isDemo } from '../../demo/demoSession';
 import { PHOTOS, PORTAL_PHOTO } from '../../lib/images';
 import { isAdmin, portalFor } from '../../lib/roles';
 import { NamedPhoto } from '../ui/photo';
+import ChatWidget from '../chat/ChatWidget';
 import { UsizoLogo, UsizoMark } from '../brand/Logo';
 import {
   DropdownMenu,
@@ -103,7 +105,10 @@ export default function DashboardLayout({
             </Link>
             <div className="min-w-0">
               <h1 className="text-2xl lg:text-[2rem] font-semibold leading-tight truncate">{title}</h1>
-              <p className="text-sm lg:text-base text-muted-foreground truncate">{subtitle}</p>
+              <p className="text-sm lg:text-base text-muted-foreground truncate">
+                {subtitle}
+                {isDemo() && <span className="ml-2 rounded-full bg-accent/15 px-2 py-0.5 align-middle text-xs font-semibold text-accent">Demo mode</span>}
+              </p>
             </div>
           </div>
 
@@ -251,6 +256,8 @@ export default function DashboardLayout({
         )}
         {children}
       </main>
+
+      <ChatWidget portal={userType} />
     </div>
   );
 }

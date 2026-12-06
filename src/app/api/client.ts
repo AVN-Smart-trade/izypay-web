@@ -1,3 +1,5 @@
+import { demoRequest } from '../demo/demoApi';
+import { isDemo } from '../demo/demoSession';
 import { getToken } from './tokenStore';
 
 export class ApiError extends Error {
@@ -41,6 +43,12 @@ export interface ApiResponse<T> {
 }
 
 export async function request<T>(path: string, options: RequestOptions = {}): Promise<ApiResponse<T>> {
+  // A demo account is signed in: answer from the in-browser demo data and never touch the network.
+  if (isDemo()) {
+    const demo = await demoRequest<T>(path, options);
+    if (demo) return demo;
+    throw new ApiError('This feature needs the live server, which is not connected in demo mode.', 503, path);
+  }
   const baseUrl = resolveBaseUrl();
   const url = joinUrl(baseUrl, path);
   const token = getToken();

@@ -4,6 +4,9 @@ import { Link, useNavigate } from 'react-router';
 import { toast } from 'sonner';
 import { login } from '../../api/auth';
 import { useAuth } from '../../context/AuthContext';
+import { startDemo } from '../../demo/demoSession';
+import { DEMO_USERS, findDemoUser, type DemoUser } from '../../demo/demoUsers';
+import { portalFor } from '../../lib/roles';
 import AuthShell, { AuthInput } from '../../components/layout/AuthShell';
 import { Button } from '../../components/ui/button';
 import { Label } from '../../components/ui/label';
@@ -16,12 +19,25 @@ export default function Login() {
   const [submitting, setSubmitting] = useState(false);
   const { refreshUser } = useAuth();
 
+  /** Demo accounts sign in locally: no request is made to any server. */
+  const signInAsDemo = async (user: DemoUser) => {
+    startDemo(user.login);
+    await refreshUser();
+    toast.success(`Signed in as ${user.label} (demo)`);
+    navigate(portalFor(user.authorities));
+  };
+
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     if (submitting) return;
 
     try {
       setSubmitting(true);
+      const demo = findDemoUser(username, password);
+      if (demo) {
+        await signInAsDemo(demo);
+        return;
+      }
       await login({ username: username.trim(), password, rememberMe });
       const account = await refreshUser();
       if (!account) throw new Error('Signed in, but your account could not be loaded. Please try again.');
@@ -104,15 +120,26 @@ export default function Login() {
           {submitting ? 'Signing in…' : 'Sign in'}
         </Button>
 
-        {import.meta.env.DEV && (
-          <details className="rounded-xl border border-white/10 bg-white/[0.04] px-4 py-3 text-sm text-white/70">
-            <summary className="cursor-pointer font-medium text-white/80">Demo accounts</summary>
-            <ul className="mt-2 space-y-1">
-              <li><b>customer</b>, <b>vendor</b>, <b>agent</b>, <b>government</b>: password <code>Usizo@2026</code></li>
-              <li><b>admin</b>: password <code>admin</code></li>
-            </ul>
-          </details>
-        )}
+        <div className="space-y-2.5 border-t border-dashed border-black/10 pt-5">
+          <p className="text-sm font-semibold text-foreground">Try a demo account</p>
+          <p className="text-xs text-foreground/60">No sign-up and no server needed. Pick a role to explore its portal.</p>
+          <div className="grid grid-cols-2 gap-2">
+            {DEMO_USERS.map((u) => (
+              <button
+                key={u.login}
+                type="button"
+                onClick={() => void signInAsDemo(u)}
+                className="flex items-center gap-2.5 rounded-xl border border-black/10 bg-white/80 p-2 text-left transition-colors hover:border-[#11656A]/50 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#11656A]/40"
+              >
+                <img src={u.imageUrl ?? ''} alt="" className="h-9 w-9 flex-shrink-0 rounded-full bg-black/5 object-cover" referrerPolicy="no-referrer" />
+                <span className="min-w-0">
+                  <span className="block truncate text-sm font-semibold text-foreground">{u.label}</span>
+                  <span className="block truncate text-[11px] text-foreground/60">{u.blurb}</span>
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
       </form>
     </AuthShell>
   );

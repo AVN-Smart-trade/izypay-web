@@ -2,6 +2,8 @@ import { createContext, useCallback, useContext, useEffect, useState, type React
 import { getAccount } from '../api/account';
 import { clearToken, getToken } from '../api/tokenStore';
 import type { AdminUserDTO } from '../api/types';
+import { demoLogin } from '../demo/demoSession';
+import { demoUserByLogin, toAccount } from '../demo/demoUsers';
 
 interface AuthContextType {
   user: AdminUserDTO | null;
@@ -19,6 +21,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true);
 
   const refreshUser = useCallback(async () => {
+    // Demo accounts have no token and no server; their account is built locally.
+    const demo = demoUserByLogin(demoLogin());
+    if (demo) {
+      const account = toAccount(demo);
+      setUser(account);
+      setLoading(false);
+      return account;
+    }
     if (!getToken()) {
       setUser(null);
       setLoading(false);
