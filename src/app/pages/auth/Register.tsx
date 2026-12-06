@@ -54,6 +54,7 @@ export default function Register() {
 
   return (
     <AuthShell
+      photo="marketVendor"
       wide
       title="Create your account"
       subtitle="Choose how you will use Usizo Nexus. You can add another role later."

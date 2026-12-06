@@ -5,6 +5,8 @@ import { adminListUsers } from '../../api/admin';
 import type { AdminUserDTO } from '../../api/types';
 import { Badge } from '../../components/ui/badge';
 import { Button } from '../../components/ui/button';
+import { Photo } from '../../components/ui/photo';
+import { productPlaceholder } from '../../lib/images';
 import { Card } from '../../components/ui/card';
 import { Input } from '../../components/ui/input';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../../components/ui/table';
@@ -49,6 +51,9 @@ export default function UserManagement() {
   }, [query, users]);
 
   const displayTotal = totalCount ?? users.length;
+  const customerCount = users.filter((u) => userType(u) === 'Customer').length;
+  const vendorCount = users.filter((u) => userType(u) === 'Vendor').length;
+  const inactiveCount = users.filter((u) => !u.activated).length;
 
   function userLabel(u: AdminUserDTO) {
     const name = `${u.firstName ?? ''} ${u.lastName ?? ''}`.trim();
@@ -59,8 +64,9 @@ export default function UserManagement() {
     const auth = u.authorities ?? [];
     if (auth.includes('ROLE_ADMIN')) return 'Admin';
     if (auth.includes('ROLE_AGENT')) return 'Agent';
-    if (auth.includes('ROLE_VENDOR')) return 'Vendor';
-    return 'User';
+    if (auth.includes('ROLE_VENDOR') || auth.includes('ROLE_MERCHANT')) return 'Vendor';
+    if (auth.includes('ROLE_GOV')) return 'Government';
+    return 'Customer';
   }
 
   function trustScore(u: AdminUserDTO) {
@@ -87,15 +93,15 @@ export default function UserManagement() {
         </Card>
         <Card className="p-6">
           <p className="text-sm text-muted-foreground mb-2">Customers</p>
-          <p className="text-2xl font-bold">20,725</p>
+          <p className="text-2xl font-bold">{customerCount.toLocaleString()}</p>
         </Card>
         <Card className="p-6">
           <p className="text-sm text-muted-foreground mb-2">Vendors</p>
-          <p className="text-2xl font-bold">3,842</p>
+          <p className="text-2xl font-bold">{vendorCount.toLocaleString()}</p>
         </Card>
         <Card className="p-6">
-          <p className="text-sm text-muted-foreground mb-2">Suspended</p>
-          <p className="text-2xl font-bold text-destructive">8</p>
+          <p className="text-sm text-muted-foreground mb-2">Inactive</p>
+          <p className="text-2xl font-bold text-destructive">{inactiveCount}</p>
         </Card>
       </div>
 
@@ -143,12 +149,15 @@ export default function UserManagement() {
                 return (
               <TableRow key={user.login}>
                 <TableCell>
-                  <div>
-                    <p className="font-medium">{userLabel(user)}</p>
-                    <p className="text-xs text-muted-foreground">Login: {user.login}</p>
+                  <div className="flex items-center gap-3">
+                    <Photo src={user.imageUrl || productPlaceholder(`user-${user.login}`, 96, 96)} alt="" className="w-10 h-10 rounded-full object-cover bg-muted flex-shrink-0" />
+                    <div>
+                      <p className="font-medium">{userLabel(user)}</p>
+                      <p className="text-xs text-muted-foreground">Login: {user.login}</p>
+                    </div>
                   </div>
                 </TableCell>
-                <TableCell>{user.login}</TableCell>
+                <TableCell>{user.phoneNumber || '—'}</TableCell>
                 <TableCell>
                   <Badge variant="secondary">{userType(user)}</Badge>
                 </TableCell>

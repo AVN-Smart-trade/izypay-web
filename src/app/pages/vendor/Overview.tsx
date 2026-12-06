@@ -15,38 +15,87 @@ import {
 import { Link, useNavigate } from 'react-router';
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { Button } from '../../components/ui/button';
-import { aiInsights, salesChartData, zimbabweOrders } from '../../lib/data';
+import { aiInsights, zimbabweOrders } from '../../lib/data';
 import { toast } from 'sonner';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { getDashboard, getInventory, getMyMerchants, getSales, type DashboardResponse, type InventoryResponse } from '../../api/merchant';
 import { BentoIntro, PhotoBand } from '../../components/dashboard/Bento';
 import StatCard from '../../components/dashboard/StatCard';
 
-const statCards = [
-  {
-    label: 'Total Sales', value: '$35,800', sub: 'This month', badge: '+12.5%',
-    icon: <DollarSign className="w-6 h-6" />,
-    gradient: 'linear-gradient(135deg, #2FA39F, #11656A)',
-  },
-  {
-    label: 'Orders Today', value: '24', sub: '18 pending fulfilment', badge: 'Live',
-    icon: <ShoppingBag className="w-6 h-6" />,
-    gradient: 'linear-gradient(135deg, #11656A, #2FA39F)',
-  },
-  {
-    label: 'Total Products', value: '42', sub: '5 low stock', badge: 'Alert',
-    icon: <Package className="w-6 h-6" />,
-    gradient: 'linear-gradient(135deg, #55707D, #8FA1AC)',
-  },
-  {
-    label: 'Avg. Order Value', value: '$28.40', sub: '+8.2% vs last month', badge: '↑',
-    icon: <TrendingUp className="w-6 h-6" />,
-    gradient: 'linear-gradient(135deg, #4F86A6, #11656A)',
-  },
-];
+interface ShopData {
+  shop: string;
+  dash: DashboardResponse;
+  products: InventoryResponse[];
+  monthly: { month: string; sales: number }[];
+}
 
+const money = (n: number) => `$${n.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 })}`;
+
+function monthlySales(sales: { amount: number; timestamp: string }[]) {
+  const byMonth = new Map<string, number>();
+  for (const s of sales) {
+    const key = s.timestamp.slice(0, 7);
+    byMonth.set(key, (byMonth.get(key) ?? 0) + Number(s.amount));
+  }
+  return [...byMonth.entries()]
+    .sort(([a], [b]) => a.localeCompare(b))
+    .slice(-6)
+    .map(([key, total]) => ({
+      month: new Date(`${key}-01T00:00:00Z`).toLocaleString('en-US', { month: 'short', timeZone: 'UTC' }),
+      sales: Math.round(total * 100) / 100,
+    }));
+}
+
+function buildStatCards(d: ShopData | null) {
+  const lowStock = d ? d.products.filter((p) => p.quantity > 0 && p.quantity < 20).length : 0;
+  const avg = d && d.dash.totalTransactions > 0 ? d.dash.totalSales / d.dash.totalTransactions : 0;
+  return [
+    {
+      label: 'Total Sales', value: d ? money(d.dash.totalSales) : '—', sub: d ? `${d.dash.totalTransactions} transactions` : 'Loading…', badge: 'All time',
+      icon: <DollarSign className="w-6 h-6" />,
+      gradient: 'linear-gradient(135deg, #2FA39F, #11656A)',
+    },
+    {
+      label: 'Orders Today', value: d ? String(d.dash.dailyTransactions) : '—', sub: d ? `${d.dash.weeklyTransactions} this week` : 'Loading…', badge: 'Live',
+      icon: <ShoppingBag className="w-6 h-6" />,
+      gradient: 'linear-gradient(135deg, #11656A, #2FA39F)',
+    },
+    {
+      label: 'Total Products', value: d ? String(d.products.length) : '—', sub: d ? `${lowStock} low stock` : 'Loading…', badge: lowStock > 0 ? 'Alert' : 'OK',
+      icon: <Package className="w-6 h-6" />,
+      gradient: 'linear-gradient(135deg, #55707D, #8FA1AC)',
+    },
+    {
+      label: 'Avg. Order Value', value: d ? money(avg) : '—', sub: d ? `${money(d.dash.weeklySales)} sold this week` : 'Loading…', badge: '↑',
+      icon: <TrendingUp className="w-6 h-6" />,
+      gradient: 'linear-gradient(135deg, #4F86A6, #11656A)',
+    },
+  ];
+}
 export default function VendorOverview() {
   const navigate = useNavigate();
   const [restocked, setRestocked] = useState<string[]>([]);
+  const [shop, setShop] = useState<ShopData | null>(null);
+
+  useEffect(() => {
+    let live = true;
+    (async () => {
+      try {
+        const mine = await getMyMerchants();
+        if (mine.length === 0 || !live) return;
+        const [dash, products, sales] = await Promise.all([getDashboard(mine[0].id), getInventory(mine[0].id), getSales(mine[0].id)]);
+        if (live) setShop({ shop: mine[0].name, dash, products, monthly: monthlySales(sales) });
+      } catch {
+        toast.error('Could not load your shop data');
+      }
+    })();
+    return () => {
+      live = false;
+    };
+  }, []);
+
+  const statCards = buildStatCards(shop);
+  const chart = shop?.monthly ?? [];
   return (
     <div className="space-y-6">
       {/* Stats */}
@@ -62,7 +111,7 @@ export default function VendorOverview() {
             bars={i === 0}
             tint={i === 1}
             filled={i === statCards.length - 1}
-            spark={i === 0 ? salesChartData.map((d) => d.sales) : undefined}
+            spark={i === 0 && chart.length > 1 ? chart.map((d) => d.sales) : undefined}
             onClick={() => {
               if (s.label === 'Orders Today') navigate('/vendor/orders');
               else if (s.label === 'Total Products') navigate('/vendor/products');
@@ -75,14 +124,14 @@ export default function VendorOverview() {
       {/* Intro cards and shortcuts */}
       <BentoIntro
         stat={{
-          label: 'Total sales this month',
-          value: '$35,800',
-          note: 'Six-month trend',
-          badge: '+12.5%',
+          label: 'Sales this week',
+          value: shop ? money(shop.dash.weeklySales) : '—',
+          note: 'Recorded on the platform',
+          badge: shop ? ` sales` : '',
           icon: <DollarSign className="w-5 h-5" />,
-          spark: salesChartData.map((d) => d.sales),
+          spark: chart.length > 1 ? chart.map((d) => d.sales) : undefined,
         }}
-        title="Mbare Fresh Produce"
+        title={shop?.shop ?? 'Your shop'}
         text="Your shop's sales, orders and stock in one view."
         image="https://images.unsplash.com/photo-1751130562241-3323a0362831?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1200"
         cta={{ label: 'View analytics', to: '/vendor/analytics' }}
@@ -114,7 +163,7 @@ export default function VendorOverview() {
             <span className="text-xs font-semibold text-gray-400 bg-gray-50 px-3 py-1.5 rounded-2xl">Last 6 Months</span>
           </div>
           <ResponsiveContainer width="100%" height={260}>
-            <AreaChart data={salesChartData}>
+            <AreaChart data={chart}>
               <defs>
                 <linearGradient id="colorSales" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="5%" stopColor="#11656A" stopOpacity={0.25}/>

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
+import { Photo } from '../../components/ui/photo';
 import { Card } from '../../components/ui/card';
 import { Button } from '../../components/ui/button';
 import { Trash2, Plus, Minus, ShoppingCart, ArrowRight, ShoppingBag } from 'lucide-react';
@@ -35,15 +36,14 @@ export default function Cart() {
             {cart.map((item) => (
               <Card key={item.product.id} className="p-6">
                 <div className="flex gap-4">
-                  <img
-                    src="https://images.unsplash.com/photo-1759344114577-b6c32e4d68c8?w=200"
+                  <Photo
+                    src={item.product.imageUrl}
                     alt={item.product.name}
-                    className="w-24 h-24 rounded-2xl object-cover flex-shrink-0"
-                    onError={(e) => { (e.target as HTMLImageElement).src = 'https://placehold.co/96x96?text=Item'; }}
+                    className="w-24 h-24 rounded-2xl object-cover flex-shrink-0 bg-muted"
                   />
                   <div className="flex-1 min-w-0">
                     <h3 className="font-bold mb-1">{item.product.name}</h3>
-                    <p className="text-sm text-muted-foreground mb-3">Merchant ID: {item.product.merchantId}</p>
+                    <p className="text-sm text-muted-foreground mb-3">{item.product.merchantName ?? `Merchant ${item.product.merchantId}`}</p>
                     <div className="flex items-center justify-between flex-wrap gap-3">
                       <div className="flex items-center gap-3">
                         <Button

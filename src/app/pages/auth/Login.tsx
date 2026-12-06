@@ -2,18 +2,11 @@ import { Lock, UserRound } from 'lucide-react';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { toast } from 'sonner';
-// import { login } from '../../api/auth'; // TODO(auth): restore with the login call below
+import { login } from '../../api/auth';
+import { useAuth } from '../../context/AuthContext';
 import AuthShell, { AuthInput } from '../../components/layout/AuthShell';
 import { Button } from '../../components/ui/button';
 import { Label } from '../../components/ui/label';
-
-const PORTALS = [
-  { label: 'Customer', path: '/customer' },
-  { label: 'Vendor', path: '/vendor' },
-  { label: 'Agent', path: '/agent' },
-  { label: 'Admin', path: '/admin' },
-  { label: 'Government', path: '/government' },
-];
 
 export default function Login() {
   const navigate = useNavigate();
@@ -37,7 +30,7 @@ export default function Login() {
       toast.success('Login successful');
       navigate('/biometric');
     } catch (err: any) {
-      toast.error(err?.message || 'Login failed');
+      toast.error(err?.status === 401 ? 'Incorrect username or password' : err?.message || 'Login failed');
     } finally {
       setSubmitting(false);
     }
@@ -45,6 +38,7 @@ export default function Login() {
 
   return (
     <AuthShell
+      photo="shopkeeper"
       title="Welcome to Usizo Nexus"
       footer={
         <>
@@ -84,26 +78,7 @@ export default function Login() {
           />
         </div>
 
-        <fieldset className="space-y-2">
-          <legend className="text-base font-medium text-white">Open portal</legend>
-          <div className="grid grid-cols-3 gap-2 pt-2">
-            {PORTALS.map((p) => (
-              <button
-                key={p.path}
-                type="button"
-                aria-pressed={portal === p.path}
-                onClick={() => setPortal(p.path)}
-                className={`h-10 rounded-xl text-sm font-medium border transition-colors ${
-                  portal === p.path
-                    ? 'bg-[#11656A] border-[#3FA9A5] text-white'
-                    : 'bg-white/[0.06] border-white/10 text-white/70 hover:text-white hover:bg-white/[0.12]'
-                }`}
-              >
-                {p.label}
-              </button>
-            ))}
-          </div>
-        </fieldset>
+
 
         <div className="flex items-center justify-between gap-4 pt-1">
           <div className="flex items-center gap-2.5">

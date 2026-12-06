@@ -2,6 +2,8 @@ import { ArrowLeft, Eye, EyeOff, type LucideIcon } from 'lucide-react';
 import { useMemo, useState, type ComponentProps, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { UsizoMark } from '../brand/Logo';
+import { PHOTOS, type PhotoName } from '../../lib/images';
+import { NamedPhoto } from '../ui/photo';
 import { Input } from '../ui/input';
 import { cn } from '../ui/utils';
 
@@ -16,6 +18,8 @@ interface AuthShellProps {
   wide?: boolean;
   children: ReactNode;
   footer?: ReactNode;
+  /** Background photograph (under the teal wash). */
+  photo?: PhotoName;
 }
 
 /** Deterministic pseudo-random number in [0, 1) so the globe looks the same on every render. */
@@ -154,12 +158,16 @@ export default function AuthShell({
   wide = false,
   children,
   footer,
+  photo = 'shopkeeper',
 }: AuthShellProps) {
   const backClass = 'inline-flex items-center gap-2 text-sm text-white/60 hover:text-white transition-colors';
 
   return (
     // "dark" switches every themed control inside to the dark palette.
     <div className="dark relative min-h-screen overflow-hidden text-foreground bg-[radial-gradient(120%_80%_at_50%_0%,#0C4347_0%,#06262A_45%,#031517_100%)]">
+      {/* Real photograph, tinted with the same teal so the card and globe stay legible */}
+      <NamedPhoto photo={PHOTOS[photo]} className="absolute inset-0 h-full w-full object-cover opacity-45 mix-blend-luminosity" />
+      <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,rgba(6,38,42,0.55)_0%,rgba(6,38,42,0.78)_55%,rgba(3,21,23,0.95)_100%)]" />
       <NetworkGlobe />
 
       <div className="relative z-10 min-h-screen flex flex-col px-4 sm:px-8 py-6">

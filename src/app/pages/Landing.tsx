@@ -1,12 +1,15 @@
-﻿import {
+import {
   ArrowLeftRight,
   ArrowRight,
   BadgeCheck,
   BarChart3,
   Bike,
+  ChevronDown,
   CreditCard,
   Landmark,
+  Menu,
   QrCode,
+  Quote,
   Repeat,
   Shield,
   ShoppingBasket,
@@ -14,15 +17,21 @@
   TrendingUp,
   Users,
   Wallet,
+  X,
 } from 'lucide-react';
+import { type ReactNode, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { UsizoLogo } from '../components/brand/Logo';
 import { Button } from '../components/ui/button';
+import { ABOUT_IMAGE, HERO_IMAGE } from '../lib/images';
 
-const HERO_IMAGE =
-  'https://images.unsplash.com/photo-1662831328216-2c14f3c61939?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxaaW1iYWJ3ZSUyMEhhcmFyZSUyMHNreWxpbmUlMjBjaXR5fGVufDF8fHx8MTc3MjQ5NTU1MXww&ixlib=rb-4.1.0&q=80&w=1600';
-const ABOUT_IMAGE =
-  'https://images.unsplash.com/photo-1751130562241-3323a0362831?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxBZnJpY2FuJTIwd29tYW4lMjBtYXJrZXQlMjB2ZW5kb3IlMjBlbnRyZXByZW5ldXJ8ZW58MXx8fHwxNzcyNDk1NTUyfDA&ixlib=rb-4.1.0&q=80&w=1080';
+const navLinks = [
+  { href: '#home', label: 'Home' },
+  { href: '#products', label: 'Products' },
+  { href: '#about', label: 'About us' },
+  { href: '#portals', label: 'Portals' },
+  { href: '#contact', label: 'Contact us' },
+];
 
 const products = [
   {
@@ -62,227 +71,398 @@ const portals = [
 ];
 
 const stats = [
-  { value: '24,567', label: 'Active users' },
-  { value: '3,842', label: 'Active vendors' },
-  { value: '$2.8M+', label: 'Transaction volume' },
+  { value: '240', label: 'Active users' },
+  { value: '384', label: 'Active vendors' },
+  { value: '$2800', label: 'Transaction volume' },
   { value: '10', label: 'Provinces covered' },
 ];
 
-const sectionTitle = 'font-display font-bold uppercase tracking-wide text-3xl sm:text-4xl text-center';
+const eyebrow = 'font-display text-xs font-semibold uppercase tracking-[0.22em] text-primary';
+const sectionTitle = 'font-display font-bold uppercase tracking-tight text-3xl sm:text-4xl lg:text-[2.75rem] leading-[1.1]';
+
+/** Fades and lifts content in once as it scrolls into view. Shows immediately for reduced-motion users. */
+function Reveal({ children, className = '', delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [shown, setShown] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (typeof IntersectionObserver === 'undefined' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setShown(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShown(true);
+          io.disconnect();
+        }
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  return (
+    <div
+      ref={ref}
+      style={{ transitionDelay: `${delay}ms` }}
+      className={`transition-all duration-700 ease-out motion-reduce:transition-none ${
+        shown ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'
+      } ${className}`}
+    >
+      {children}
+    </div>
+  );
+}
 
 export default function Landing() {
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  // Smooth in-page anchors, restored when leaving the page and skipped for reduced-motion users.
+  useEffect(() => {
+    const root = document.documentElement;
+    const previous = root.style.scrollBehavior;
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) root.style.scrollBehavior = 'smooth';
+    return () => {
+      root.style.scrollBehavior = previous;
+    };
+  }, []);
+
   return (
-    <div id="home" className="min-h-screen bg-white text-foreground overflow-x-hidden">
+    <div id="home" className="min-h-screen bg-white text-foreground overflow-x-hidden antialiased">
+      <a
+        href="#products"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-primary focus:px-5 focus:py-2 focus:text-white"
+      >
+        Skip to content
+      </a>
+
       {/* Navbar */}
-      <header className="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-border">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-4">
-          <Link to="/" aria-label="Usizo Nexus home">
+      <header
+        className={`sticky top-0 z-50 border-b transition-all duration-300 ${
+          scrolled ? 'border-border bg-white/80 shadow-[0_8px_30px_-18px_rgba(14,42,46,0.35)] backdrop-blur-xl' : 'border-transparent bg-white'
+        }`}
+      >
+        <div className={`mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 transition-all duration-300 sm:px-8 ${scrolled ? 'h-16' : 'h-20'}`}>
+          <Link to="/" aria-label="Usizo Nexus home" className="rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50">
             <UsizoLogo size={13} />
           </Link>
-          <nav className="hidden md:flex items-center gap-9 text-[15px] font-medium text-gray-600">
-            <a href="#home" className="hover:text-primary transition-colors">Home</a>
-            <a href="#products" className="hover:text-primary transition-colors">Products</a>
-            <a href="#about" className="hover:text-primary transition-colors">About us</a>
-            <a href="#portals" className="hover:text-primary transition-colors">Portals</a>
-            <a href="#contact" className="hover:text-primary transition-colors">Contact us</a>
+
+          <nav aria-label="Primary" className="hidden items-center gap-1 text-[15px] font-medium text-gray-600 md:flex">
+            {navLinks.map((l) => (
+              <a
+                key={l.href}
+                href={l.href}
+                className="rounded-full px-4 py-2 transition-colors hover:bg-primary/5 hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
+              >
+                {l.label}
+              </a>
+            ))}
           </nav>
+
           <div className="flex items-center gap-2">
             <Link to="/login">
-              <Button variant="ghost" className="font-semibold">Log in</Button>
+              <Button variant="ghost" className="font-semibold">
+                Log in
+              </Button>
             </Link>
             <Link to="/register" className="hidden sm:block">
-              <Button className="font-semibold rounded-full px-6">Sign up</Button>
+              <Button className="rounded-full px-6 font-semibold shadow-md shadow-primary/25 transition-transform hover:-translate-y-0.5">Sign up</Button>
             </Link>
+            <button
+              type="button"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full text-gray-700 transition-colors hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 md:hidden"
+              aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
+              onClick={() => setMenuOpen((v) => !v)}
+            >
+              {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
           </div>
+        </div>
+
+        {/* Mobile menu */}
+        <div
+          id="mobile-menu"
+          className={`grid overflow-hidden transition-[grid-template-rows] duration-300 md:hidden ${menuOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
+        >
+          <nav aria-label="Mobile" className="min-h-0 overflow-hidden border-t border-border bg-white">
+            <div className="flex flex-col px-5 py-3">
+              {navLinks.map((l) => (
+                <a key={l.href} href={l.href} onClick={() => setMenuOpen(false)} className="rounded-xl px-3 py-3 text-base font-medium text-gray-700 hover:bg-primary/5 hover:text-primary">
+                  {l.label}
+                </a>
+              ))}
+              <Link to="/register" onClick={() => setMenuOpen(false)} className="mt-2 pb-2 sm:hidden">
+                <Button className="w-full rounded-full font-semibold">Sign up</Button>
+              </Link>
+            </div>
+          </nav>
         </div>
       </header>
 
-      {/* Hero: photo under a teal wash, everything centred */}
+      {/* Hero: photo under the teal wash, everything centred */}
       <section className="relative isolate">
-        <img src={HERO_IMAGE} alt="" className="absolute inset-0 -z-20 w-full h-full object-cover" />
+        <img src={HERO_IMAGE} alt="" className="absolute inset-0 -z-20 h-full w-full object-cover" />
         <div className="absolute inset-0 -z-10 bg-brand-teal/80 mix-blend-multiply" />
         <div className="absolute inset-0 -z-10 bg-brand-deep/45" />
+        <div className="absolute inset-x-0 bottom-0 -z-10 h-40 bg-gradient-to-t from-brand-deep/50 to-transparent" />
 
-        <div className="max-w-4xl mx-auto px-5 sm:px-8 py-28 sm:py-36 text-center text-white">
-          <h1 className="font-display font-bold uppercase tracking-wide text-4xl sm:text-5xl lg:text-6xl leading-[1.08]">
-            We help your business trade
-          </h1>
-          <p className="mt-6 text-lg text-white/85 max-w-2xl mx-auto leading-relaxed">
-            Usizo Nexus gives vendors, customers and field agents across Zimbabwe one place to sell, pay and
-            get paid: a marketplace with escrow, a three-currency wallet and fee-free transfers.
-          </p>
-          <div className="mt-10 flex flex-wrap justify-center gap-3">
-            <a href="#products">
-              <Button
-                size="lg"
-                className="h-14 px-10 rounded-2xl bg-white text-brand-teal hover:bg-white/90 font-display font-semibold uppercase tracking-wider text-base shadow-xl shadow-black/20"
-              >
-                Learn more
-              </Button>
-            </a>
-            <Link to="/register">
-              <Button
-                size="lg"
-                variant="outline"
-                className="h-14 px-10 rounded-2xl bg-transparent border-white/50 text-white hover:bg-white/10 hover:text-white font-display font-semibold uppercase tracking-wider text-base"
-              >
-                Create account
-              </Button>
-            </Link>
-          </div>
+        <div className="mx-auto max-w-4xl px-5 pb-40 pt-24 text-center text-white sm:px-8 sm:pb-48 sm:pt-32">
+          <Reveal>
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-xs font-medium tracking-wide text-white/90 backdrop-blur">
+              <span className="h-1.5 w-1.5 rounded-full bg-white" />
+              Marketplace · Wallet · Escrow
+            </span>
+          </Reveal>
+          <Reveal delay={80}>
+            <h1 className="mt-6 text-balance font-display text-4xl font-bold uppercase leading-[1.05] tracking-tight sm:text-5xl lg:text-7xl">
+              We help your business trade
+            </h1>
+          </Reveal>
+          <Reveal delay={160}>
+            <p className="mx-auto mt-6 max-w-2xl text-pretty text-base leading-relaxed text-white/85 sm:text-lg">
+              Usizo Nexus gives vendors, customers and field agents across Zimbabwe one place to sell, pay and get paid: a marketplace with
+              escrow, a three-currency wallet and fee-free transfers.
+            </p>
+          </Reveal>
+          <Reveal delay={240}>
+            <div className="mt-10 flex flex-wrap justify-center gap-3">
+              <a href="#products">
+                <Button
+                  size="lg"
+                  className="h-14 rounded-2xl bg-white px-10 font-display text-base font-semibold uppercase tracking-wider text-brand-teal shadow-xl shadow-black/20 transition-all hover:-translate-y-0.5 hover:bg-white/90"
+                >
+                  Learn more
+                </Button>
+              </a>
+              <Link to="/register">
+                <Button
+                  size="lg"
+                  variant="outline"
+                  className="h-14 rounded-2xl border-white/50 bg-white/5 px-10 font-display text-base font-semibold uppercase tracking-wider text-white backdrop-blur transition-all hover:-translate-y-0.5 hover:bg-white/15 hover:text-white"
+                >
+                  Create account
+                </Button>
+              </Link>
+            </div>
+          </Reveal>
         </div>
+
+        <a
+          href="#products"
+          aria-label="Scroll to products"
+          className="absolute bottom-24 left-1/2 hidden -translate-x-1/2 text-white/70 transition-colors hover:text-white sm:block"
+        >
+          <ChevronDown className="h-6 w-6 animate-bounce motion-reduce:animate-none" />
+        </a>
       </section>
 
-      {/* Our products: tall rounded cards with the icon badge riding the top edge */}
-      <section id="products" className="py-24">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8">
-          <h2 className={sectionTitle}>Our products</h2>
-          <div className="mt-20 grid md:grid-cols-3 gap-x-8 gap-y-16">
-            {products.map(({ icon: Icon, name, desc }) => (
-              <div key={name} className="relative bg-gray-100 rounded-[2.5rem] px-8 pt-16 pb-10 text-center">
-                <span className="absolute -top-10 left-1/2 -translate-x-1/2 w-20 h-20 rounded-full bg-primary text-white flex items-center justify-center ring-8 ring-white">
-                  <Icon className="w-8 h-8" />
-                </span>
-                <h3 className="font-display font-semibold uppercase tracking-wider text-lg text-gray-600">{name}</h3>
-                <p className="mt-4 text-sm text-gray-500 leading-relaxed">{desc}</p>
+      {/* Stats strip overlapping the hero edge */}
+      <section aria-label="Platform at a glance" className="relative z-10 -mt-24 px-5 sm:-mt-28 sm:px-8">
+        <Reveal>
+          <dl className="mx-auto grid max-w-5xl grid-cols-2 divide-y divide-gray-100 overflow-hidden rounded-3xl border border-gray-100 bg-white shadow-[0_30px_60px_-30px_rgba(14,42,46,0.45)] md:grid-cols-4 md:divide-x md:divide-y-0">
+            {stats.map((s) => (
+              <div key={s.label} className="px-6 py-7 text-center">
+                <dd className="font-display text-3xl font-bold tracking-tight text-primary sm:text-4xl">{s.value}</dd>
+                <dt className="mt-1 text-sm text-gray-500">{s.label}</dt>
               </div>
+            ))}
+          </dl>
+        </Reveal>
+      </section>
+
+      {/* Our products */}
+      <section id="products" className="scroll-mt-24 py-24 sm:py-28">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+          <Reveal className="text-center">
+            <p className={eyebrow}>What we offer</p>
+            <h2 className={`${sectionTitle} mt-3`}>Our products</h2>
+          </Reveal>
+
+          <div className="mt-14 grid gap-6 md:grid-cols-3">
+            {products.map(({ icon: Icon, name, desc }, i) => (
+              <Reveal key={name} delay={i * 90}>
+                <article className="group relative h-full overflow-hidden rounded-3xl border border-gray-200 bg-white p-8 transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/30 hover:shadow-[0_28px_50px_-28px_rgba(14,42,46,0.35)]">
+                  <div className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-primary/5 transition-transform duration-500 group-hover:scale-150" />
+                  <span className="relative flex h-14 w-14 items-center justify-center rounded-2xl bg-primary text-white shadow-lg shadow-primary/25">
+                    <Icon className="h-7 w-7" />
+                  </span>
+                  <h3 className="relative mt-6 font-display text-lg font-semibold uppercase tracking-wider text-foreground">{name}</h3>
+                  <p className="relative mt-3 text-sm leading-relaxed text-gray-500">{desc}</p>
+                </article>
+              </Reveal>
             ))}
           </div>
 
-          <div className="mt-20 grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-8">
-            {features.map(({ icon: Icon, title, desc }) => (
-              <div key={title} className="flex items-start gap-4">
-                <span className="w-11 h-11 rounded-full bg-primary/10 text-primary flex items-center justify-center flex-shrink-0">
-                  <Icon className="w-5 h-5" />
-                </span>
-                <div>
-                  <h4 className="font-semibold">{title}</h4>
-                  <p className="mt-1 text-sm text-gray-500 leading-relaxed">{desc}</p>
+          <div className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {features.map(({ icon: Icon, title, desc }, i) => (
+              <Reveal key={title} delay={(i % 3) * 70}>
+                <div className="group flex h-full items-start gap-4 rounded-2xl border border-gray-100 bg-gray-50/70 p-5 transition-all duration-300 hover:border-primary/20 hover:bg-white hover:shadow-lg hover:shadow-primary/5">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-white">
+                    <Icon className="h-5 w-5" />
+                  </span>
+                  <div>
+                    <h4 className="font-semibold">{title}</h4>
+                    <p className="mt-1 text-sm leading-relaxed text-gray-500">{desc}</p>
+                  </div>
                 </div>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
       {/* About us: solid teal band, copy left, rounded photo right */}
-      <section id="about" className="bg-primary text-white">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 py-24 grid lg:grid-cols-2 gap-14 items-center">
-          <div>
-            <h2 className="font-display font-bold uppercase tracking-wide text-3xl sm:text-4xl">About us</h2>
-            <p className="mt-6 text-white/85 leading-relaxed">
-              Usizo Nexus is a digital commerce and payments platform built for Zimbabwe. We connect informal
-              traders, established businesses and their customers on one network, with identity verification
-              and escrow built in so that people who have never met can trade with confidence.
+      <section id="about" className="relative scroll-mt-24 overflow-hidden bg-primary text-white">
+        <div className="pointer-events-none absolute -left-24 top-0 h-80 w-80 rounded-full bg-white/5 blur-3xl" />
+        <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-5 py-24 sm:px-8 lg:grid-cols-2">
+          <Reveal>
+            <p className="font-display text-xs font-semibold uppercase tracking-[0.22em] text-white/70">Who we are</p>
+            <h2 className="mt-3 font-display text-3xl font-bold uppercase leading-[1.1] tracking-tight sm:text-4xl lg:text-[2.75rem]">About us</h2>
+            <p className="mt-6 leading-relaxed text-white/85">
+              Usizo Nexus is a digital commerce and payments platform built for Zimbabwe. We connect informal traders, established businesses and
+              their customers on one network, with identity verification and escrow built in so that people who have never met can trade with
+              confidence.
             </p>
-            <p className="mt-4 text-white/85 leading-relaxed">
-              58% of the vendors on the platform are women-owned businesses, and 42% are run by entrepreneurs
-              under 35.
+            <p className="mt-4 leading-relaxed text-white/85">
+              58% of the vendors on the platform are women-owned businesses, and 42% are run by entrepreneurs under 35.
             </p>
-            <dl className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-6">
-              {stats.map((s) => (
-                <div key={s.label}>
-                  <dd className="font-display font-bold text-2xl sm:text-3xl">{s.value}</dd>
-                  <dt className="mt-1 text-xs text-white/70">{s.label}</dt>
-                </div>
-              ))}
+            <dl className="mt-10 grid grid-cols-2 gap-4">
+              <div className="rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur-sm">
+                <dd className="font-display text-4xl font-bold">58%</dd>
+                <dt className="mt-1 text-sm text-white/75">Women-owned vendors</dt>
+              </div>
+              <div className="rounded-2xl border border-white/15 bg-white/10 p-5 backdrop-blur-sm">
+                <dd className="font-display text-4xl font-bold">42%</dd>
+                <dt className="mt-1 text-sm text-white/75">Entrepreneurs under 35</dt>
+              </div>
             </dl>
-          </div>
-          <img
-            src={ABOUT_IMAGE}
-            alt="A market vendor at her stall"
-            className="w-full h-[380px] object-cover rounded-[2.5rem] bg-brand-deep"
-          />
+          </Reveal>
+          <Reveal delay={120}>
+            <div className="relative">
+              <div className="absolute -inset-3 rounded-[2.75rem] bg-white/10" />
+              <img
+                src={ABOUT_IMAGE}
+                alt="A market vendor at her stall"
+                className="relative h-[300px] w-full rounded-[2.5rem] bg-brand-deep object-cover shadow-2xl shadow-black/25 sm:h-[420px]"
+              />
+            </div>
+          </Reveal>
         </div>
       </section>
 
       {/* Testimonial */}
-      <section className="py-24">
-        <figure className="max-w-3xl mx-auto px-5 sm:px-8 text-center">
-          <span className="mx-auto w-20 h-20 rounded-full bg-primary text-white flex items-center justify-center font-display font-bold text-2xl">
-            SM
-          </span>
-          <blockquote className="mt-8 font-display font-semibold text-2xl sm:text-3xl leading-snug">
-            "Finally, a platform built for us."
-          </blockquote>
-          <figcaption className="mt-5">
-            <p className="font-semibold text-primary">Sithembile M.</p>
-            <p className="text-sm text-gray-500">Vendor, Bulawayo</p>
-          </figcaption>
-        </figure>
+      <section className="py-24 sm:py-28">
+        <Reveal>
+          <figure className="relative mx-auto max-w-3xl rounded-[2rem] border border-gray-100 bg-gray-50/70 px-6 py-14 text-center sm:px-14">
+            <span className="absolute -top-7 left-1/2 flex h-14 w-14 -translate-x-1/2 items-center justify-center rounded-2xl bg-primary text-white shadow-lg shadow-primary/25">
+              <Quote className="h-6 w-6" />
+            </span>
+            <blockquote className="text-balance font-display text-2xl font-semibold leading-snug sm:text-3xl">
+              "Finally, a platform built for us."
+            </blockquote>
+            <figcaption className="mt-6 flex items-center justify-center gap-3">
+              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-primary font-display text-sm font-bold text-white">SM</span>
+              <span className="text-left">
+                <span className="block font-semibold text-primary">Sithembile M.</span>
+                <span className="block text-sm text-gray-500">Vendor, Bulawayo</span>
+              </span>
+            </figcaption>
+          </figure>
+        </Reveal>
       </section>
 
       {/* Portals */}
-      <section id="portals" className="py-24 bg-gray-50">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8">
-          <h2 className={sectionTitle}>Choose your portal</h2>
-          <div className="mt-20 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-16">
-            {portals.map(({ icon: Icon, title, path, desc }) => (
-              <div key={title} className="relative bg-white rounded-[2.5rem] px-6 pt-14 pb-8 text-center flex flex-col shadow-[0_14px_36px_-18px_rgba(14,42,46,0.18)]">
-                <span className="absolute -top-8 left-1/2 -translate-x-1/2 w-16 h-16 rounded-full bg-primary text-white flex items-center justify-center ring-8 ring-gray-50">
-                  <Icon className="w-6 h-6" />
-                </span>
-                <h3 className="font-display font-semibold uppercase tracking-wider text-gray-600">{title}</h3>
-                <p className="mt-3 mb-6 text-sm text-gray-500 leading-relaxed flex-1">{desc}</p>
-                <Link to={path}>
-                  <Button variant="outline" className="rounded-full px-6 font-semibold border-primary/30 text-primary hover:bg-primary hover:text-white">
+      <section id="portals" className="scroll-mt-24 bg-gray-50 py-24 sm:py-28">
+        <div className="mx-auto max-w-6xl px-5 sm:px-8">
+          <Reveal className="text-center">
+            <p className={eyebrow}>Get started</p>
+            <h2 className={`${sectionTitle} mt-3`}>Choose your portal</h2>
+          </Reveal>
+          <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {portals.map(({ icon: Icon, title, path, desc }, i) => (
+              <Reveal key={title} delay={i * 80}>
+                <Link
+                  to={path}
+                  className="group flex h-full flex-col rounded-3xl border border-transparent bg-white p-7 shadow-[0_14px_36px_-18px_rgba(14,42,46,0.18)] transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/25 hover:shadow-[0_28px_50px_-24px_rgba(14,42,46,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/50"
+                >
+                  <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/10 text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-white">
+                    <Icon className="h-6 w-6" />
+                  </span>
+                  <h3 className="mt-5 font-display text-lg font-semibold uppercase tracking-wider">{title}</h3>
+                  <p className="mb-6 mt-2 flex-1 text-sm leading-relaxed text-gray-500">{desc}</p>
+                  <span className="inline-flex items-center gap-2 text-sm font-semibold text-primary">
                     Open portal
-                  </Button>
+                    <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                  </span>
                 </Link>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
       {/* Call to action */}
-      <section id="contact" className="bg-primary text-white">
-        <div className="max-w-4xl mx-auto px-5 sm:px-8 py-20 text-center">
-          <h2 className="font-display font-bold uppercase tracking-wide text-3xl sm:text-4xl">
-            Open your free account
-          </h2>
-          <p className="mt-4 text-white/85 max-w-xl mx-auto">
-            No monthly fees and no charge for transfers between people.
-          </p>
-          <div className="mt-9 flex flex-wrap justify-center gap-3">
-            <Link to="/register">
-              <Button
-                size="lg"
-                className="h-14 px-10 rounded-2xl bg-white text-brand-teal hover:bg-white/90 font-display font-semibold uppercase tracking-wider text-base gap-2"
-              >
-                Sign up <ArrowRight className="w-4 h-4" />
-              </Button>
-            </Link>
-            <Link to="/login">
-              <Button
-                size="lg"
-                variant="outline"
-                className="h-14 px-10 rounded-2xl bg-transparent border-white/50 text-white hover:bg-white/10 hover:text-white font-display font-semibold uppercase tracking-wider text-base"
-              >
-                Log in
-              </Button>
-            </Link>
+      <section id="contact" className="relative scroll-mt-24 overflow-hidden bg-primary text-white">
+        <div className="pointer-events-none absolute -right-20 -top-24 h-96 w-96 rounded-full bg-white/10 blur-3xl" />
+        <div className="pointer-events-none absolute -bottom-32 -left-16 h-80 w-80 rounded-full bg-brand-deep/40 blur-3xl" />
+        <Reveal>
+          <div className="relative mx-auto max-w-4xl px-5 py-20 text-center sm:px-8 sm:py-24">
+            <h2 className="font-display text-3xl font-bold uppercase leading-[1.1] tracking-tight sm:text-4xl lg:text-5xl">Open your free account</h2>
+            <p className="mx-auto mt-4 max-w-xl text-white/85">No monthly fees and no charge for transfers between people.</p>
+            <div className="mt-9 flex flex-wrap justify-center gap-3">
+              <Link to="/register">
+                <Button
+                  size="lg"
+                  className="h-14 gap-2 rounded-2xl bg-white px-10 font-display text-base font-semibold uppercase tracking-wider text-brand-teal shadow-xl shadow-black/15 transition-all hover:-translate-y-0.5 hover:bg-white/90"
+                >
+                  Sign up <ArrowRight className="h-4 w-4" />
+                </Button>
+              </Link>
+              <Link to="/login">
+                <Button
+                  size="lg"
+                  variant="outline"
+                  className="h-14 rounded-2xl border-white/50 bg-transparent px-10 font-display text-base font-semibold uppercase tracking-wider text-white transition-all hover:-translate-y-0.5 hover:bg-white/10 hover:text-white"
+                >
+                  Log in
+                </Button>
+              </Link>
+            </div>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* Footer */}
       <footer className="bg-brand-ink text-white">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8 py-12 flex flex-col md:flex-row items-center justify-between gap-8">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-8 px-5 py-12 sm:px-8 md:flex-row">
           <UsizoLogo tone="light" size={14} tagline />
-          <nav className="flex flex-wrap justify-center gap-x-8 gap-y-2 text-sm text-brand-steel">
-            <Link to="/register" className="hover:text-white transition-colors">For vendors</Link>
-            <Link to="/register" className="hover:text-white transition-colors">For customers</Link>
-            <Link to="/agent" className="hover:text-white transition-colors">Field agents</Link>
-            <Link to="/government" className="hover:text-white transition-colors">Government</Link>
-            <Link to="/admin" className="hover:text-white transition-colors">Admin</Link>
+          <nav aria-label="Footer" className="flex flex-wrap justify-center gap-x-8 gap-y-2 text-sm text-brand-steel">
+            <Link to="/register" className="transition-colors hover:text-white">For vendors</Link>
+            <Link to="/register" className="transition-colors hover:text-white">For customers</Link>
+            <Link to="/agent" className="transition-colors hover:text-white">Field agents</Link>
+            <Link to="/government" className="transition-colors hover:text-white">Government</Link>
+            <Link to="/admin" className="transition-colors hover:text-white">Admin</Link>
           </nav>
         </div>
         <div className="border-t border-white/10">
-          <div className="max-w-6xl mx-auto px-5 sm:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-sm text-brand-steel/70">
+          <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-5 py-5 text-sm text-brand-steel/70 sm:flex-row sm:px-8">
             <p>&copy; 2026 Usizo Nexus</p>
             <p className="flex items-center gap-1.5">
-              <BadgeCheck className="w-4 h-4" /> RBZ compliant
+              <BadgeCheck className="h-4 w-4" /> RBZ compliant
             </p>
           </div>
         </div>

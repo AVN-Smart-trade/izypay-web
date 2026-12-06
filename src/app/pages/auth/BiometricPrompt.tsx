@@ -3,17 +3,9 @@ import { Button } from '../../components/ui/button';
 import AuthShell from '../../components/layout/AuthShell';
 import { Fingerprint, Shield, CheckCircle2 } from 'lucide-react';
 import { getAccount } from '../../api/account';
+import { portalFor } from '../../lib/roles';
 import { useState } from 'react';
 import { toast } from 'sonner';
-
-function getDashboardByRole(authorities: string[]): string {
-  if (authorities.includes('ROLE_ADMIN')) return '/admin';
-  if (authorities.includes('ROLE_VENDOR')) return '/vendor';
-  if (authorities.includes('ROLE_AGENT')) return '/agent';
-  if (authorities.includes('ROLE_GOV')) return '/government';
-  // default: customer / ROLE_USER
-  return '/customer';
-}
 
 export default function BiometricPrompt() {
   const navigate = useNavigate();
@@ -23,19 +15,10 @@ export default function BiometricPrompt() {
     try {
       setLoading(true);
       const account = await getAccount();
-      const authorities: string[] = Array.isArray(account.authorities)
-        ? account.authorities
-        : [];
-      const dashboard = getDashboardByRole(authorities);
-      navigate(dashboard);
+      navigate(portalFor(account.authorities));
     } catch {
-      // TODO(auth): login is temporarily unwired, so there is no session to look up.
-      // Go to the portal picked on the login screen. Restore the redirect to re-enable it:
-      // toast.error('Session error. Please log in again.');
-      // navigate('/login');
-      const allowed = ['/customer', '/vendor', '/agent', '/admin', '/government'];
-      const picked = sessionStorage.getItem('demoPortal') ?? '';
-      navigate(allowed.includes(picked) ? picked : '/customer');
+      toast.error('Session expired. Please sign in again.');
+      navigate('/login');
     } finally {
       setLoading(false);
     }

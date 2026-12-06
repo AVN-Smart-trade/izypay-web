@@ -1,11 +1,15 @@
-import React, { createContext, useContext, useEffect, useState, ReactNode } from 'react';
+import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
 import { getAccount } from '../api/account';
+import { clearToken, getToken } from '../api/tokenStore';
 import type { AdminUserDTO } from '../api/types';
 
 interface AuthContextType {
   user: AdminUserDTO | null;
   loading: boolean;
-  refreshUser: () => Promise<void>;
+  /** Re-reads the signed-in account from the backend (call after login). */
+  refreshUser: () => Promise<AdminUserDTO | null>;
+  /** Forgets the token and the cached account. */
+  signOut: () => void;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -14,26 +18,36 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<AdminUserDTO | null>(null);
   const [loading, setLoading] = useState(true);
 
-  const refreshUser = async () => {
+  const refreshUser = useCallback(async () => {
+    if (!getToken()) {
+      setUser(null);
+      setLoading(false);
+      return null;
+    }
     try {
       const data = await getAccount();
       setUser(data);
-    } catch (error) {
+      return data;
+    } catch {
+      // An expired or rejected token is the same as being signed out.
+      clearToken();
       setUser(null);
+      return null;
     } finally {
       setLoading(false);
     }
-  };
-
-  useEffect(() => {
-    refreshUser();
   }, []);
 
-  return (
-    <AuthContext.Provider value={{ user, loading, refreshUser }}>
-      {children}
-    </AuthContext.Provider>
-  );
+  const signOut = useCallback(() => {
+    clearToken();
+    setUser(null);
+  }, []);
+
+  useEffect(() => {
+    void refreshUser();
+  }, [refreshUser]);
+
+  return <AuthContext.Provider value={{ user, loading, refreshUser, signOut }}>{children}</AuthContext.Provider>;
 }
 
 export function useAuth() {

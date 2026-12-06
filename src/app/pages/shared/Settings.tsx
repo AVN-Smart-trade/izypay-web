@@ -19,6 +19,8 @@ import { changePassword, getAccount, updateAccount } from '../../api/account';
 import type { AdminUserDTO } from '../../api/types';
 import { Badge } from '../../components/ui/badge';
 import { Button } from '../../components/ui/button';
+import { Photo } from '../../components/ui/photo';
+import { productPlaceholder } from '../../lib/images';
 import { Card } from '../../components/ui/card';
 import { Input } from '../../components/ui/input';
 import { Label } from '../../components/ui/label';
@@ -142,6 +144,13 @@ export default function Settings() {
               <User className="w-5 h-5" />
               Personal Information
             </h3>
+            <div className="flex items-center gap-4 mb-6">
+              <Photo src={account?.imageUrl || productPlaceholder(`user-${account?.login ?? 'me'}`, 160, 160)} alt="Your profile photo" className="w-20 h-20 rounded-full object-cover bg-muted" />
+              <div>
+                <p className="font-semibold">{fullName || account?.login}</p>
+                <p className="text-sm text-muted-foreground">{account?.login}</p>
+              </div>
+            </div>
             <div className="grid md:grid-cols-2 gap-6">
               <div className="space-y-2">
                 <Label htmlFor="fullName">Full Name</Label>

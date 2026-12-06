@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import { Card } from '../../components/ui/card';
 import { Button } from '../../components/ui/button';
 import { Badge } from '../../components/ui/badge';
@@ -15,8 +15,7 @@ import CurrencyCard from '../../components/dashboard/CurrencyCard';
 import ActionTiles from '../../components/dashboard/ActionTiles';
 import { toast } from 'sonner';
 import { useAuth } from '../../context/AuthContext';
-import { getWallets, WalletResponse } from '../../api/wallet';
-import { useEffect, useCallback } from 'react';
+import { getWallets, getTransactions, WalletResponse } from '../../api/wallet';
 
 export default function IzyPayWallet() {
   const { user } = useAuth();
@@ -26,12 +25,13 @@ export default function IzyPayWallet() {
   const [loading, setLoading] = useState(true);
 
   const fetchWallets = useCallback(async () => {
-    if (!user?.id) return;
+    if (typeof user?.id !== 'number') return;
+    const userId = user.id;
     try {
       setLoading(true);
       const [data, txs] = await Promise.all([
-        getWallets(user.id),
-        import('../../api/wallet').then(m => m.getTransactions(user.id))
+        getWallets(userId),
+        getTransactions(userId)
       ]);
       setWalletData(data);
       setTxData(txs);

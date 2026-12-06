@@ -21,6 +21,7 @@ export interface AdminUserDTO {
   lastName?: string | null;
   email?: string | null;
   imageUrl?: string | null;
+  phoneNumber?: string | null;
   activated?: boolean;
   langKey?: string | null;
   createdBy?: string | null;

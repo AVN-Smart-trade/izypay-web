@@ -1,7 +1,10 @@
 import { Bell, LogOut, Menu, MessageSquare, Search, X } from 'lucide-react';
 import { ReactNode, useEffect, useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router';
-import { logout } from '../../api/auth';
+import { Link, Navigate, useLocation, useNavigate } from 'react-router';
+import { useAuth } from '../../context/AuthContext';
+import { PHOTOS, PORTAL_PHOTO } from '../../lib/images';
+import { isAdmin, portalFor } from '../../lib/roles';
+import { NamedPhoto } from '../ui/photo';
 import { UsizoLogo, UsizoMark } from '../brand/Logo';
 import {
   DropdownMenu,
@@ -50,15 +53,22 @@ export default function DashboardLayout({
   // Only used below the lg breakpoint, where the rail becomes a drawer.
   const [drawerOpen, setDrawerOpen] = useState(false);
   const cfg = userTypeConfig[userType];
+  const { user, loading, signOut } = useAuth();
 
   useEffect(() => {
     setDrawerOpen(false);
   }, [location.pathname]);
 
-  const handleLogout = async () => {
-    await logout();
+  const handleLogout = () => {
+    signOut();
     navigate('/');
   };
+
+  // Portal access is decided by the signed-in account's roles (an admin may open any portal).
+  if (loading) return null;
+  if (!user) return <Navigate to="/login" replace />;
+  const ownPortal = portalFor(user.authorities);
+  if (!isAdmin(user.authorities) && ownPortal !== cfg.home) return <Navigate to={ownPortal} replace />;
 
   const isHome = location.pathname === cfg.home;
   const current = navigation.find((n) => n.path === location.pathname);
@@ -214,9 +224,13 @@ export default function DashboardLayout({
             <span className={labelClass}>Sign out</span>
           </button>
           <div className="flex items-center gap-3">
-            <span className="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0 font-display font-bold text-sm bg-primary text-primary-foreground">
-              {getInitials(userName)}
-            </span>
+            {user.imageUrl ? (
+              <img src={user.imageUrl} alt="" className="w-12 h-12 rounded-full object-cover flex-shrink-0" referrerPolicy="no-referrer" />
+            ) : (
+              <span className="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0 font-display font-bold text-sm bg-primary text-primary-foreground">
+                {getInitials(userName)}
+              </span>
+            )}
             <span className={`${labelClass} min-w-0`}>
               <span className="block font-semibold text-foreground truncate">{userName}</span>
               <span className="block text-xs text-muted-foreground truncate">{userPhone}</span>
@@ -227,6 +241,14 @@ export default function DashboardLayout({
 
       {/* Page content: slides right to make room when the rail widens */}
       <main className="px-4 lg:pl-[120px] lg:pr-6 pb-8 transition-[padding] duration-300 ease-out lg:peer-hover:pl-[304px] lg:peer-focus-within:pl-[304px]">
+        {isHome && (userType === 'agent' || userType === 'admin') && (
+          <div className="relative isolate mb-6 h-36 overflow-hidden rounded-[2rem] sm:h-44">
+            <NamedPhoto photo={PHOTOS[PORTAL_PHOTO[userType]]} className="absolute inset-0 -z-20 h-full w-full object-cover" />
+            <div className="absolute inset-0 -z-10 bg-brand-teal/70 mix-blend-multiply" />
+            <div className="absolute inset-0 -z-10 bg-brand-deep/45" />
+            <p className="absolute bottom-4 left-6 font-display text-sm font-semibold uppercase tracking-[0.2em] text-white/90">{cfg.label}</p>
+          </div>
+        )}
         {children}
       </main>
     </div>

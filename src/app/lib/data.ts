@@ -48,9 +48,9 @@ export const zimbabweProvinces = [
 ];
 
 export const systemStats = {
-  totalUsers: 24567,
-  activeVendors: 3842,
-  transactionVolume: 2847652,
+  totalUsers: 240,
+  activeVendors: 384,
+  transactionVolume: 2800,
   escrowValue: 184320,
   fraudAlerts: 12,
   womenOwnedBusinesses: 58,

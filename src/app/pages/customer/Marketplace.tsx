@@ -14,20 +14,12 @@ import {
   SlidersHorizontal,
 } from 'lucide-react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../../components/ui/select';
-import { zimbabweUsers } from '../../lib/data';
+import { Photo } from '../../components/ui/photo';
+import { productPlaceholder } from '../../lib/images';
 import { toast } from 'sonner';
 import { useEffect, useState, useMemo } from 'react';
 import { getMarketplaceProducts, InventoryResponse } from '../../api/merchant';
 import { useCart } from '../../context/CartContext';
-
-const productImages: Record<string, string> = {
-  'market-vegetables': 'https://images.unsplash.com/photo-1759344114577-b6c32e4d68c8?w=400',
-  'grains': 'https://images.unsplash.com/photo-1701326786998-3688beceadda?w=400',
-  'cooking-oil': 'https://images.unsplash.com/photo-1757801333069-f7b3cabaec4a?w=400',
-  'beans': 'https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400',
-  'rice': 'https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400',
-  'onions': 'https://images.unsplash.com/photo-1518977956812-cd3dbadaaf31?w=400',
-};
 
 export default function Marketplace() {
   const navigate = useNavigate();
@@ -62,13 +54,27 @@ export default function Marketplace() {
     return products.filter(product => {
       const matchesSearch =
         searchQuery === '' ||
-        product.name.toLowerCase().includes(searchQuery.toLowerCase());
+        product.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        (product.merchantName ?? '').toLowerCase().includes(searchQuery.toLowerCase());
       const matchesCategory =
         selectedCategory === 'all-categories' ||
         product.category?.toLowerCase() === selectedCategory.toLowerCase();
       return matchesSearch && matchesCategory;
     });
   }, [products, searchQuery, selectedCategory]);
+
+  const vendors = useMemo(() => {
+    const byId = new Map<number, { id: number; name: string; products: number; categories: Set<string> }>();
+    for (const p of products) {
+      const v = byId.get(p.merchantId) ?? { id: p.merchantId, name: p.merchantName ?? `Merchant ${p.merchantId}`, products: 0, categories: new Set<string>() };
+      v.products += 1;
+      v.categories.add(p.category);
+      byId.set(p.merchantId, v);
+    }
+    return [...byId.values()];
+  }, [products]);
+
+  const categories = useMemo(() => [...new Set(products.map((p) => p.category))].sort(), [products]);
 
   const handleAddToCart = (product: InventoryResponse) => {
     addToCart(product);
@@ -128,10 +134,11 @@ export default function Marketplace() {
             </SelectTrigger>
             <SelectContent>
               <SelectItem value="all-categories">All Categories</SelectItem>
-              <SelectItem value="vegetables">Vegetables</SelectItem>
-              <SelectItem value="grains">Grains</SelectItem>
-              <SelectItem value="groceries">Groceries</SelectItem>
-              <SelectItem value="pulses">Pulses</SelectItem>
+              {categories.map((c) => (
+                <SelectItem key={c} value={c.toLowerCase()}>
+                  {c}
+                </SelectItem>
+              ))}
             </SelectContent>
           </Select>
           <Select value={selectedLocation} onValueChange={setSelectedLocation}>
@@ -166,45 +173,49 @@ export default function Marketplace() {
       <div>
         <h2 className="text-xl font-bold mb-4">Featured Vendors</h2>
         <div className="grid md:grid-cols-3 gap-6">
-          {zimbabweUsers.vendors.slice(0, 3).map((vendor) => (
-            <Card key={vendor.id} className="p-6 hover:shadow-lg transition-shadow cursor-pointer group">
-              <div className="flex items-start justify-between mb-4">
-                <div className="flex items-center gap-3">
+          {vendors.slice(0, 3).map((vendor) => (
+            <Card key={vendor.id} className="overflow-hidden hover:shadow-lg transition-shadow group">
+              <div className="relative h-32 bg-muted overflow-hidden">
+                <Photo
+                  src={productPlaceholder(`shop-${vendor.id}`, 640, 240)}
+                  alt={`${vendor.name} shop`}
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <Badge variant="secondary" className="absolute top-3 right-3 bg-white/90 text-success gap-1">
+                  <CheckCircle2 className="w-3 h-3" />
+                  Verified
+                </Badge>
+              </div>
+              <div className="p-6">
+                <div className="flex items-center gap-3 mb-4">
                   <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center group-hover:scale-105 transition-transform">
                     <Store className="w-6 h-6 text-primary" />
                   </div>
-                  <div>
-                    <h3 className="font-bold">{vendor.business}</h3>
+                  <div className="min-w-0">
+                    <h3 className="font-bold truncate">{vendor.name}</h3>
                     <div className="flex items-center gap-1 text-sm text-muted-foreground">
                       <MapPin className="w-3 h-3" />
-                      {vendor.location}
+                      {vendor.products} products · {[...vendor.categories].slice(0, 2).join(', ')}
                     </div>
                   </div>
                 </div>
-                {vendor.verified && (
-                  <Badge variant="secondary" className="bg-success/10 text-success gap-1">
-                    <CheckCircle2 className="w-3 h-3" />
-                    Verified
-                  </Badge>
-                )}
-              </div>
-              <div className="flex items-center gap-2 mb-4">
-                <div className="flex">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="w-4 h-4 fill-accent text-accent" />
-                  ))}
+                <div className="flex items-center gap-2 mb-4">
+                  <div className="flex">
+                    {[...Array(5)].map((_, i) => (
+                      <Star key={i} className="w-4 h-4 fill-accent text-accent" />
+                    ))}
+                  </div>
+                  <span className="text-sm text-muted-foreground">(124 reviews)</span>
                 </div>
-                <span className="text-sm text-muted-foreground">(124 reviews)</span>
+                <Button
+                  variant="outline"
+                  className="w-full"
+                  onClick={() => setSearchQuery(vendor.name)}
+                >
+                  View Products
+                </Button>
               </div>
-              <Button
-                variant="outline"
-                className="w-full"
-                onClick={() => toast.info(`Browsing ${vendor.business} products...`)}
-              >
-                View Products
-              </Button>
-            </Card>
-          ))}
+            </Card>          ))}
         </div>
       </div>
 
@@ -241,11 +252,11 @@ export default function Marketplace() {
             {filteredProducts.map((product) => (
               <Card key={product.id} className="overflow-hidden hover:shadow-lg transition-shadow group">
                 <div className="aspect-square bg-muted relative overflow-hidden">
-                  <img
-                    src={productImages[product.category?.toLowerCase() || ''] || productImages['market-vegetables']}
+                  <Photo
+                    src={product.imageUrl}
+                    fallback={productPlaceholder(`fallback-${product.id}`)}
                     alt={product.name}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                    onError={(e) => { (e.target as HTMLImageElement).src = 'https://placehold.co/300x300?text=Product'; }}
                   />
                   <Badge className="absolute top-2 right-2 bg-white text-foreground">
                     In Stock: {product.quantity}
@@ -254,7 +265,7 @@ export default function Marketplace() {
                 <div className="p-4 space-y-3">
                   <div>
                     <h3 className="font-bold">{product.name}</h3>
-                    <p className="text-sm text-muted-foreground">Merchant ID: {product.merchantId}</p>
+                    <p className="text-sm text-muted-foreground">{product.merchantName ?? `Merchant ${product.merchantId}`}</p>
                   </div>
                   <div className="flex items-center gap-2">
                     <Badge variant="secondary">{product.category}</Badge>

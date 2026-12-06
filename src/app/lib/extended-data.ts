@@ -223,9 +223,9 @@ export const salesAnalytics = {
 
 // PLATFORM ADMIN METRICS
 export const platformMetrics = {
-  totalRevenue: 2847652,
+  totalRevenue: 2800,
   monthlyGrowth: 12.5,
-  activeVendors: 3842,
+  activeVendors: 384,
   newVendors: 124,
   pendingApprovals: 23,
   fraudAlerts: 12,
