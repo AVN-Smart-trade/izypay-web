@@ -72,9 +72,9 @@ export default function DashboardLayout({
   } lg:opacity-0 lg:group-hover/rail:opacity-100 lg:group-focus-within/rail:opacity-100`;
 
   return (
-    <div className="dash-bg min-h-screen bg-background">
+    <div className="min-h-screen bg-background">
       {/* Header */}
-      <header className="sticky top-0 z-30 h-[88px] lg:h-[104px] bg-background/60 backdrop-blur-md">
+      <header className="sticky top-0 z-30 h-[88px] lg:h-[104px] bg-background/85 backdrop-blur-md">
         <div className="h-full flex items-center justify-between gap-4 px-4 lg:px-6">
           <div className="flex items-center gap-4 min-w-0">
             <button

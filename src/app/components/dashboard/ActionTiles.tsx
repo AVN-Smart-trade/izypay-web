@@ -25,33 +25,33 @@ interface ActionTilesProps {
 const TONES: Record<Tone, { badge: string; wash: string; border: string; glow: string }> = {
   teal: {
     badge: 'bg-brand-deep',
-    wash: 'from-white/80 via-[#E6F5F3]/80 to-[#BFE4E0]/80',
-    border: 'border-[#3FA9A5]/35',
-    glow: 'shadow-[0_18px_36px_-22px_rgba(17,101,106,0.55)]',
+    wash: 'from-white to-white',
+    border: 'border-border',
+    glow: 'shadow-[0_14px_30px_-22px_rgba(14,42,46,0.3)]',
   },
   green: {
     badge: 'bg-[#1E8E5A]',
-    wash: 'from-white/80 via-[#E8F6EE]/80 to-[#C4E8D3]/80',
-    border: 'border-[#1E8E5A]/30',
-    glow: 'shadow-[0_18px_36px_-22px_rgba(30,142,90,0.5)]',
+    wash: 'from-white to-white',
+    border: 'border-border',
+    glow: 'shadow-[0_14px_30px_-22px_rgba(14,42,46,0.3)]',
   },
   blue: {
     badge: 'bg-[#2F5F8A]',
-    wash: 'from-white/80 via-[#E9F1F8]/80 to-[#C5D9EC]/80',
-    border: 'border-[#4F86A6]/35',
-    glow: 'shadow-[0_18px_36px_-22px_rgba(47,95,138,0.5)]',
+    wash: 'from-white to-white',
+    border: 'border-border',
+    glow: 'shadow-[0_14px_30px_-22px_rgba(14,42,46,0.3)]',
   },
   steel: {
     badge: 'bg-[#55707D]',
-    wash: 'from-white/80 via-[#EDF1F3]/80 to-[#CDD6DC]/80',
-    border: 'border-[#8FA1AC]/45',
-    glow: 'shadow-[0_18px_36px_-22px_rgba(85,112,125,0.55)]',
+    wash: 'from-white to-white',
+    border: 'border-border',
+    glow: 'shadow-[0_14px_30px_-22px_rgba(14,42,46,0.3)]',
   },
 };
 
 const ORDER: Tone[] = ['teal', 'green', 'blue', 'steel'];
 
-/** A headed row of glass tiles, each one action: icon badge, name, a line of help, chevron. */
+/** A headed row of white tiles, each one action: icon badge, name, a line of help, chevron. */
 export default function ActionTiles({
   title = 'Quick actions',
   subtitle = 'Get things done, fast and securely.',
@@ -71,7 +71,7 @@ export default function ActionTiles({
       <div className="mt-6 grid sm:grid-cols-2 xl:grid-cols-4 gap-4">
         {actions.map((a, i) => {
           const tone = TONES[a.tone ?? ORDER[i % ORDER.length]];
-          const className = `group w-full text-left flex items-center gap-4 p-4 rounded-3xl border backdrop-blur-md bg-gradient-to-br transition-transform hover:-translate-y-0.5 ${tone.wash} ${tone.border} ${tone.glow}`;
+          const className = `group w-full text-left flex items-center gap-4 p-4 rounded-3xl border bg-gradient-to-br transition-transform hover:-translate-y-0.5 ${tone.wash} ${tone.border} ${tone.glow}`;
           const body = (
             <>
               <span className={`w-14 h-14 rounded-full flex items-center justify-center flex-shrink-0 text-white ${tone.badge}`}>
@@ -81,7 +81,7 @@ export default function ActionTiles({
                 <span className="block font-display font-semibold text-lg leading-tight truncate">{a.title}</span>
                 <span className="block text-sm text-muted-foreground truncate">{a.text}</span>
               </span>
-              <span className="w-8 h-8 rounded-full bg-white/70 flex items-center justify-center flex-shrink-0 transition-transform group-hover:translate-x-0.5">
+              <span className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center flex-shrink-0 transition-transform group-hover:translate-x-0.5">
                 <ChevronRight className="w-4 h-4" />
               </span>
             </>
